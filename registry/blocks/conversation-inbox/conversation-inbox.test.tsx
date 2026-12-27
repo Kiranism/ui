@@ -744,6 +744,25 @@ test("the composer finds an emoji by keyword and sends it as plain text", async 
   ).toBeTruthy()
 })
 
+test("inbox emoji shortcuts insert the first suggestion with Enter", async () => {
+  const user = userEvent.setup()
+  const onSend = vi.fn()
+  render(<ConversationInbox onSend={onSend} />)
+  const input = screen.getByRole("textbox", { name: "Message" })
+  for (const [query, emoji] of [
+    ["party", "🎉"],
+    ["APPROVED", "👍"],
+    ["deploy", "🚀"],
+    ["white_check_mark", "✅"],
+  ]) {
+    await user.type(input, `:${query}`)
+    await screen.findByRole("option", { name: new RegExp(emoji) })
+    await user.keyboard("{Enter}")
+    expect(input.textContent).toContain(emoji)
+  }
+  expect(onSend).not.toHaveBeenCalled()
+})
+
 test("the touch composer uses Enter for a new line and keeps the send button available", async () => {
   const user = userEvent.setup()
   const onSend = vi.fn()

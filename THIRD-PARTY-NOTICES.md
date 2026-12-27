@@ -1,8 +1,8 @@
 # Third-party notices
 
-## coss UI particles and Chat showcase
+## coss UI particles
 
-The registry includes examples adapted from the [coss UI particles](https://github.com/cosscom/ui/tree/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/registry/default/particles) and the emoji catalog from its [Chat showcase](https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/registry/default/chat-demo/chat-demo-emoji.ts).
+The registry includes examples adapted from the [coss UI particles](https://github.com/cosscom/ui/tree/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/registry/default/particles).
 
 ```text
 MIT License
