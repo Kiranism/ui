@@ -1,0 +1,57 @@
+---
+title: Area Chart Card
+description: A card that plots one or more series as a gradient area chart.
+---
+
+<ComponentPreview name="area-chart-card-demo" />
+
+## Installation
+
+<ComponentInstallation name="area-chart-card" example="area-chart-card-demo" />
+
+## Usage
+
+```tsx
+import { type ChartConfig } from "@/components/ui/chart"
+import { AreaChartCard } from "@/components/area-chart-card"
+```
+
+Each key in `config` is a series. It must match a field in `data`, and its `color` becomes the `--color-<key>` variable used for the stroke and gradient.
+
+```tsx
+const config = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+<AreaChartCard
+  title="Visitors"
+  description="January to June 2026"
+  data={data}
+  config={config}
+  xKey="month"
+  xTickFormatter={(value) => value.slice(0, 3)}
+/>
+```
+
+Set `stacked={false}` to overlay series instead of stacking them, and pass a select or toggle group to `action` to add a range picker in the header.
+
+## API Reference
+
+Also accepts every prop of `Card`.
+
+<TypeTable
+  type={{
+    title: { type: "ReactNode", required: true },
+    description: { type: "ReactNode" },
+    action: { type: "ReactNode", description: "Rendered in the top-right corner of the header." },
+    footer: { type: "ReactNode" },
+    data: { type: "TData[]", required: true },
+    config: { type: "ChartConfig", description: "One entry per series, keyed by data field.", required: true },
+    xKey: { type: "keyof TData", description: "Field used for the x axis.", required: true },
+    stacked: { type: "boolean", default: "true" },
+    showLegend: { type: "boolean", default: "false" },
+    xTickFormatter: { type: "(value: string) => string" },
+    chartClassName: { type: "string", description: "Class for the chart container. Height defaults to 250px." },
+  }}
+/>

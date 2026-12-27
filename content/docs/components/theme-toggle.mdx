@@ -1,0 +1,30 @@
+---
+title: Theme Toggle
+description: A light/dark toggle that reveals the new theme as a circle from the click point.
+---
+
+<ComponentPreview name="theme-toggle-demo" />
+
+## Installation
+
+<ComponentInstallation name="theme-toggle" example="theme-toggle-demo" />
+
+The CLI also adds the reveal keyframes to your global CSS. The component needs a [next-themes](https://github.com/pacocoursey/next-themes) `ThemeProvider` with `attribute="class"`.
+
+## Usage
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle"
+
+<ThemeToggle />
+```
+
+<kbd>⌘⇧D</kbd> / <kbd>Ctrl+Shift+D</kbd> toggles too. The reveal uses the View Transitions API: browsers without it, and users who prefer reduced motion, get an instant switch.
+
+Animate your own theme changes, like a color theme picker, with the exported helper:
+
+```tsx
+import { startThemeTransition } from "@/components/theme-toggle"
+
+<button onClick={(event) => startThemeTransition(() => setPalette("zen"), event)} />
+```

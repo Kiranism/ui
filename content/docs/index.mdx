@@ -1,0 +1,21 @@
+---
+title: Introduction
+description: Dashboard components built on shadcn/ui's UI SDK base, distributed through a shadcn registry.
+---
+
+**kiranism/ui** is a registry of UI SDK components and variations for dashboards. Browse live examples, inspect their actions in Agent View, and install the source with shadcn or copy it into your project.
+
+This is not a component library you install from npm. Every component is source code that the [shadcn CLI](https://ui.shadcn.com/docs/cli) copies into your project, so you own it and can change anything.
+
+## Principles
+
+- **Built on shadcn/ui.** Components compose shadcn/ui's official [UI SDK](https://ui-sdk.dev) components (`card`, `dropdown-menu`, `sheet`...) and declare them as registry dependencies, so the CLI installs whatever is missing into your `components/ui/`.
+- **Ready for agents.** Every control has a name, so an assistant can read and drive a page through UI SDK's agent bridge.
+- **Theme aware.** Everything uses your CSS variables (`--card`, `--chart-1`...), so components match your theme with zero config.
+
+## Get started
+
+<Cards>
+  <Card title="Installation" href="/docs/installation" description="Install a component with one command, or set up the namespace." />
+  <Card title="Component variations" href="/variations" description="Browse live variations by component and use case." />
+</Cards>

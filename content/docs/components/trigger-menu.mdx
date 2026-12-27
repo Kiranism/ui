@@ -1,0 +1,37 @@
+---
+title: Trigger Menu
+description: Mention and slash menus inside a text field, @ for people, / for commands, # for records.
+---
+
+<ComponentPreview name="trigger-menu-demo" />
+
+## Installation
+
+<ComponentInstallation name="trigger-menu" example="trigger-menu-demo" />
+
+## Variations
+
+<Variations component="trigger-menu" />
+
+## Usage
+
+```tsx
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuInput,
+  TriggerMenuStatus,
+} from "@/components/trigger-menu"
+```
+
+```tsx
+<TriggerMenu triggers={[{ char: "@", items: people }]}>
+  <TriggerMenuInput aria-label="Note" placeholder="Type @ to mention someone" />
+  <TriggerMenuContent />
+  <TriggerMenuStatus />
+</TriggerMenu>
+```
+
+Built on the UI SDK [Trigger Menu](https://ui-sdk.dev/docs/components/trigger-menu). Each trigger has a `char` and its `items`: strings, `{ value, label }` objects, groups, or a loader that gets the query and an `AbortSignal`. Choosing one replaces the trigger and the typed text with the label, like `@Ava Patel `.
+
+`TriggerMenuContent` without children lists the current trigger's items; compose `TriggerMenuItem`s yourself for avatars, icons or descriptions. Set `boundary: "start"` for commands that only work at the start, `arguments` for commands like `/status <status>` with `TriggerMenuHint` showing what's left, and `render={<input />}` on the input for a single line.

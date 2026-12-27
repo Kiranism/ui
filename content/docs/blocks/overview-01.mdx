@@ -1,0 +1,28 @@
+---
+title: Overview
+description: The dashboard overview page from the starter, as one installable block.
+---
+
+<BlockPreview name="overview-01" />
+
+[Try the free dashboard workflow](/showcase/overview)
+
+## Installation
+
+<ComponentInstallation name="overview-01" />
+
+This also installs [Stat Card](/docs/components/stat-card), [Area Chart Card](/docs/components/area-chart-card) and [Recent Sales](/docs/components/recent-sales).
+
+## Usage
+
+In **Traffic report**, select a period to update both traffic charts and the visitor total. **Download CSV** exports the same rows. The live showcase also lets an agent select Q2 through the UI SDK bridge.
+
+```tsx title="app/dashboard/page.tsx"
+import { Overview01 } from "@/components/overview-01"
+
+export default function DashboardPage() {
+  return <Overview01 />
+}
+```
+
+The data lives at the top of `components/overview-01.tsx`. Replace it with your queries; the layout below it doesn't need to change.

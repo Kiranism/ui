@@ -1,0 +1,33 @@
+---
+title: Shortcuts dialog
+description: A help screen that lists the keyboard shortcuts that can run right now, read from UI SDK's shortcut registry.
+---
+
+<ComponentPreview name="shortcuts-dialog-demo" />
+
+## Installation
+
+<ComponentInstallation name="shortcuts-dialog" example="shortcuts-dialog-demo" />
+
+## Variations
+
+<Variations component="shortcuts-dialog" />
+
+## Usage
+
+```tsx
+import { useShortcut } from "@ui-sdk/react/shortcuts"
+
+import { ShortcutsDialog } from "@/components/shortcuts-dialog"
+```
+
+```tsx
+useShortcut("c", createIssue, { description: "New issue" })
+useShortcut("mod+k", openSearch, { description: "Search" })
+
+<ShortcutsDialog trigger={<Button variant="outline">Shortcuts</Button>} />
+```
+
+Register shortcuts anywhere with UI SDK's [`useShortcut`](https://ui-sdk.dev/docs/hooks/shortcuts) and give each a `description`. The dialog opens on <kbd>?</kbd> (set `keys` to change it), reads `shortcuts.list()` as it opens, and groups the result by `scope`. Because the registry leaves out shortcuts that are paused, out of scope or failing their `when`, the list always matches what the keys will do. Hints are formatted per platform: <kbd>⌘K</kbd> on a Mac, <kbd>Ctrl+K</kbd> elsewhere.
+
+Pass `trigger` for a button that opens it too; it gets the matching `aria-keyshortcuts` and a title with the hint.

@@ -1,0 +1,66 @@
+---
+title: Installation
+description: Add kiranism/ui components to any project that uses shadcn/ui.
+---
+
+## Prerequisites
+
+Components are built on shadcn/ui's [UI SDK base](https://ui.shadcn.com/docs/installation), so your project needs it. Start a new one:
+
+<PackageManagerCommand command="shadcn@latest init --base ui-sdk" />
+
+The CLI writes `"style": "ui-sdk-nova"` to `components.json`, installs `@ui-sdk/react` and `@ui-sdk/core`, and puts `@layer ui-sdk;` first in your global stylesheet, so your Tailwind classes always win over UI SDK's runtime CSS.
+
+UI SDK is in beta and its APIs may change between releases. Pin `@ui-sdk/react` and `@ui-sdk/core` to the exact version in your `package.json` (no `^`) and upgrade on purpose.
+
+## Manual project setup
+
+Use a Next.js project with React 19 or newer, Tailwind CSS 4, and the `@/` import alias pointing to the directory that contains your `components` folder. The manual guides list the packages and local files each example needs.
+
+Install the packages used by the shared stylesheet.
+
+<PackageManagerCommand kind="add" command="shadcn tw-animate-css" />
+
+Merge these lines into the top of your global stylesheet. Keep `@layer ui-sdk;` first, and keep each import only once.
+
+```css title="app/globals.css"
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+```
+
+Add the [shadcn theme variables](https://ui.shadcn.com/docs/theming) for colors and radius if your stylesheet does not already define them. Then follow the **Manual** tab for the component you want to use.
+
+## Install a component
+
+Pass the component URL to `shadcn add`. The CLI also installs its npm dependencies and the shadcn/ui components it builds on.
+
+<PackageManagerCommand command="shadcn@latest add https://ui.kiranism.dev/r/stat-card.json" />
+
+## Namespace [#namespace]
+
+Register the `@kiranism` namespace once in `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@kiranism": "https://ui.kiranism.dev/r/{name}.json"
+  }
+}
+```
+
+Then install components by name:
+
+<PackageManagerCommand command="shadcn@latest add @kiranism/stat-card @kiranism/area-chart-card" />
+
+The namespace also lets you browse the registry from the terminal, and lets AI assistants that use the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) find these components:
+
+<PackageManagerCommand command="shadcn@latest view @kiranism/stat-card" />
+
+## Where files go
+
+Components land in your `components` alias (for example `components/stat-card.tsx`). The shadcn/ui components they build on (button, popover, tabs and so on) are the official UI SDK ones, installed to `components/ui/` like any other shadcn/ui component, so the ones you already have are reused. Imports such as `@/components/ui/button` and `@/lib/utils` are rewritten to match the aliases in your `components.json`.

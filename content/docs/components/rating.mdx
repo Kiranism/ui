@@ -1,0 +1,28 @@
+---
+title: Rating
+description: A star rating that works like a radio group, with half stars and read-only averages.
+---
+
+<ComponentPreview name="rating-demo" />
+
+## Installation
+
+<ComponentInstallation name="rating" example="rating-demo" />
+
+## Variations
+
+<Variations component="rating" />
+
+## Usage
+
+```tsx
+import { Rating, RatingItem } from "@/components/rating"
+```
+
+```tsx
+<Rating aria-label="Rating" defaultValue={3} className="text-amber-500" />
+```
+
+Built on the UI SDK [Rating](https://ui-sdk.dev/docs/components/rating). It's a radio group: Tab moves in, arrow keys pick the score, and each star is named like "3 stars". A pointer previews the score before you press.
+
+Stars take the text color, so set it with `className`. Use `step={0.5}` for half stars, `readOnly` to show an average like 4.3 (it fills partway), `deselectable` to let a second press clear it, and `name` with `required` in forms. Put your own icon in `RatingItem`, or a function of its state to draw each one, like numbers or faces.

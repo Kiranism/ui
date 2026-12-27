@@ -1,0 +1,89 @@
+---
+title: Command Menu
+description: A ⌘K palette with grouped navigation, key sequences and theme commands.
+---
+
+<BlockPreview name="command-menu" />
+
+## Installation
+
+<ComponentInstallation name="command-menu" />
+
+## Usage
+
+Wrap your layout in the provider and drop the trigger in your header. Items either navigate (`href`) or run a callback (`onSelect`).
+
+```tsx title="app/dashboard/layout.tsx"
+"use client"
+
+import { useRouter } from "next/navigation"
+import { LayoutDashboardIcon, PackageIcon } from "lucide-react"
+
+import {
+  CommandMenuProvider,
+  CommandMenuTrigger,
+  useThemeCommands,
+} from "@/components/command-menu"
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+  const theme = useThemeCommands()
+
+  return (
+    <CommandMenuProvider
+      navigate={router.push}
+      groups={[
+        {
+          heading: "Navigation",
+          items: [
+            { id: "dashboard", title: "Dashboard", icon: LayoutDashboardIcon, shortcut: ["g", "d"], href: "/dashboard" },
+            { id: "products", title: "Products", icon: PackageIcon, shortcut: ["g", "p"], href: "/dashboard/product" },
+          ],
+        },
+        theme,
+      ]}
+    >
+      <header>
+        <CommandMenuTrigger />
+      </header>
+      {children}
+    </CommandMenuProvider>
+  )
+}
+```
+
+### Shortcuts
+
+- <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> toggles the menu.
+- An item's `shortcut` is a key sequence typed outside of inputs: `["g", "d"]` means press <kbd>g</kbd> then <kbd>d</kbd>. The keys show in the menu as hints.
+- `useThemeCommands()` adds light, dark and system, plus <kbd>d</kbd> <kbd>d</kbd> to toggle.
+
+Open the menu from your own button with `useCommandMenu().setOpen(true)`.
+
+## API Reference
+
+### CommandMenuProvider
+
+<TypeTable
+  type={{
+    groups: { type: "CommandMenuGroup[]", description: "{ heading, items }", required: true },
+    navigate: { type: "(href: string) => void", description: "How href items navigate.", default: "window.location.assign" },
+    enableShortcuts: { type: "boolean", default: "true" },
+    placeholder: { type: "string", default: '"Type a command or search..."' },
+  }}
+/>
+
+### CommandMenuItem
+
+<TypeTable
+  type={{
+    id: { type: "string", required: true },
+    title: { type: "string", required: true },
+    description: { type: "string" },
+    icon: { type: "ElementType" },
+    shortcut: { type: "string[]", description: "Key sequence, e.g. [\"g\", \"d\"]." },
+    keywords: { type: "string[]", description: "Extra search terms." },
+    href: { type: "string" },
+    onSelect: { type: "() => void", description: "Runs instead of navigating." },
+  }}
+/>

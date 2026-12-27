@@ -1,0 +1,18 @@
+---
+title: Loading Button
+description: A button that shows a spinner without shifting its layout.
+---
+
+<ComponentPreview name="loading-button-demo" />
+
+## Installation
+
+<ComponentInstallation name="loading-button" example="loading-button-demo" />
+
+## Usage
+
+```tsx
+import { LoadingButton } from "@/components/loading-button"
+```
+
+A [Button](https://ui.shadcn.com/docs/components/button) that overlays a spinner while `loading`. The label stays in layout, so the size never changes. For buttons whose `onClick` returns a promise, UI SDK's Button already shows a pending state on its own.

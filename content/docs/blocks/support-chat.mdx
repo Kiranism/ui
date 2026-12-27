@@ -1,0 +1,16 @@
+---
+title: Support Chat
+description: A support conversation in a side panel with replies, reactions, delivery status, and retry.
+---
+
+<BlockPreview name="support-chat" />
+
+## Installation
+
+<ComponentInstallation name="support-chat" />
+
+## Usage
+
+The default export opens the conversation in a side panel. The named `SupportChat` export renders the conversation inline in a flex container with a bounded height.
+
+Supply `initialMessages` and an async `onSend` to connect the block to your transport. A rejected send shows a retry button. A retry sends the same message ID so your transport can deduplicate it. The preview stores its example messages and reactions locally.

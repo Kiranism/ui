@@ -1,0 +1,59 @@
+---
+title: Scheduler
+description: Spans on tracks, like a roadmap or a week calendar, that people draw, move and resize by dragging or with the keyboard.
+---
+
+<ComponentPreview name="scheduler-demo" />
+
+## Installation
+
+<ComponentInstallation name="scheduler" example="scheduler-demo" />
+
+## Variations
+
+<Variations component="scheduler" />
+
+## Usage
+
+```tsx
+import {
+  Scheduler,
+  SchedulerSpan,
+  SchedulerSpanEdge,
+  SchedulerTrack,
+} from "@/components/scheduler"
+```
+
+```tsx
+<Scheduler
+  aria-label="Roadmap"
+  value={phases}
+  onValueChange={setPhases}
+  min={0}
+  max={8}
+  overlap={false}
+  create={(span) => ({ ...span, id: crypto.randomUUID(), title: "New phase" })}
+>
+  {teams.map((team) => (
+    <SchedulerTrack key={team} value={team} aria-label={team} className="h-12">
+      {(spans) =>
+        spans.map((phase) => (
+          <SchedulerSpan key={phase.id} value={phase.id} aria-label={phase.title} className="top-2 h-8">
+            <SchedulerSpanEdge side="start" />
+            {phase.title}
+            <SchedulerSpanEdge side="end" />
+          </SchedulerSpan>
+        ))
+      }
+    </SchedulerTrack>
+  ))}
+</Scheduler>
+```
+
+Each span has an `id`, the `track` it sits on, and a `start` and `end` in your units: weeks, minutes, seconds. A track runs from `min` to `max`, and spans place themselves along it, so lay the tracks out as rows (`axis="x"`, the default) or as columns (`axis="y"`, like a calendar's days). `SchedulerTrack` renders its spans as they look right now, so a span follows the pointer mid-drag.
+
+Built on UI SDK's [`createSpans`](https://ui-sdk.dev/docs/core/behaviors). Drag across an empty stretch to draw a span (with `create`), or click for one `size` long. Drag a span along its track or onto another, and pull a `SchedulerSpanEdge` to resize it. Starts and ends snap to `step` and stay between `minSize` and `maxSize`. A drag near the edge of a scrolling container scrolls it, and <kbd>Escape</kbd> puts the span back.
+
+From the keyboard, the arrows along a track move a focused span one `step`, the arrows across move it to the next track, <kbd>Shift</kbd> with an arrow moves its end, and <kbd>Delete</kbd> removes it. Screen readers hear each change, with the span named by `label`.
+
+Spans overlap by default, and overlapping spans sit side by side (`stackSpans`). Set `overlap={false}` for bookings and anything that needs its own time: a drag stops where it would run into a neighbour. Pass `disabled` with the ids of spans people can't change.

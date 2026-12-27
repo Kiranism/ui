@@ -1,0 +1,31 @@
+---
+title: Wheel picker
+description: Wheels you spin, flick or drag to pick a value, like a phone's time picker, that are still listboxes for keys and screen readers.
+---
+
+<ComponentPreview name="wheel-picker-demo" />
+
+## Installation
+
+<ComponentInstallation name="wheel-picker" example="wheel-picker-demo" />
+
+## Variations
+
+<Variations component="wheel-picker" />
+
+## Usage
+
+```tsx
+import { WheelPicker, WheelPickerGroup } from "@/components/wheel-picker"
+```
+
+```tsx
+<WheelPickerGroup aria-label="Report time">
+  <WheelPicker aria-label="Hour" options={hours} value={hour} onValueChange={setHour} />
+  <WheelPicker aria-label="Minute" options={minutes} value={minute} onValueChange={setMinute} />
+</WheelPickerGroup>
+```
+
+Each wheel is a UI SDK [Listbox](https://ui-sdk.dev/docs/components/listbox) with one selection, and [`bindScrollPicker`](https://ui-sdk.dev/docs/core/behaviors) ties its value to scrolling: a mouse wheel, a flick or a drag selects whatever passes the middle, and it settles on the nearest enabled option. A click, <kbd>↑</kbd> / <kbd>↓</kbd>, <kbd>Home</kbd> / <kbd>End</kbd> or typing select through the listbox, and the wheel glides there (it jumps with reduced motion). Snapping is the browser's own, so it works before JavaScript loads.
+
+The wheel is CSS only: each option gets `--picker-offset`, its distance from the middle, and turns and fades with it. Options can be strings or `{ value, label, disabled }`.

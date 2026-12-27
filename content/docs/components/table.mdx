@@ -1,0 +1,32 @@
+---
+title: Table
+description: Present data in semantic tables with card styles, selection, sorting, and pagination.
+---
+
+<ComponentPreview name="table-basic" />
+
+## Installation
+
+<ComponentInstallation name="table-basic" />
+
+## Using the table
+
+The examples share a `DataTable` built with UI SDK. Give each row a stable string `id` and each column a unique `key`. Choose a heading to sort, or open **Columns** to hide a column. The first column stays visible so rows remain identifiable.
+
+Tab into the table body and use the arrow keys to move between cells. Hold Shift while moving to select a range. Row checkboxes work independently of the cell range. The header checkbox selects the current page, and checked rows stay selected across pages.
+
+## Agent actions
+
+Open [Flight departures](/variation-preview/table-framed-flights) in Agent View to try all five actions. Edit the JSON arguments or run the suggested values. The snapshot lists the current page’s row IDs under `items` and column keys under `columns`.
+
+| Action | Arguments | Result |
+| --- | --- | --- |
+| `sortBy` | `["flightCode", "asc"]` | Sort by flight code and return to page one. Omit the direction to toggle it. |
+| `selectRow` | `["1", true]` | Check row 1 when it is on the current page. |
+| `selectAll` | `[false]` | Clear only the current page’s checkboxes. |
+| `goToPage` | `[2]` | Show the second page. |
+| `toggleColumn` | `["gate"]` | Hide or restore the gate column. |
+
+## Variations
+
+<Variations component="table" />

@@ -1,0 +1,24 @@
+---
+title: Textarea (UI SDK)
+description: shadcn/ui's Textarea on UI SDK's textarea, so agents can read and fill it.
+---
+
+<ComponentPreview name="ui-sdk-textarea-demo" />
+
+## Installation
+
+<ComponentInstallation name="ui-sdk-textarea" example="ui-sdk-textarea-demo" />
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui-sdk-textarea"
+```
+
+```tsx
+<Textarea aria-label="Note" placeholder="Add a note" />
+```
+
+It looks exactly like shadcn's Textarea. The difference is underneath: shadcn's `ui-sdk-nova` base renders a plain `<textarea>`, which the [agent bridge](https://ui-sdk.dev/docs/agents) can't see, while this one is UI SDK's [Textarea](https://ui-sdk.dev/docs/components/textarea). An assistant finds it by its label and fills it with `setValue`, and your `onChange` runs as it would for typing.
+
+Use it wherever an agent should be able to write: notes, replies, descriptions. Every Pro page uses it.

@@ -1,0 +1,34 @@
+---
+title: Segmented Control
+description: Pick one of a few options, with a background that slides to the choice.
+---
+
+<ComponentPreview name="segmented-control-demo" />
+
+## Installation
+
+<ComponentInstallation name="segmented-control" example="segmented-control-demo" />
+
+## Variations
+
+<Variations component="segmented-control" />
+
+## Usage
+
+```tsx
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/segmented-control"
+```
+
+```tsx
+<SegmentedControl aria-label="View" defaultValue="list">
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+</SegmentedControl>
+```
+
+Built on the UI SDK [Segmented Control](https://ui-sdk.dev/docs/components/segmented-control). It looks like a Tabs list but works like a radio group: one value, one tab stop, and arrow keys move the choice. Use it to switch a view or a setting; use [Tabs](https://ui.shadcn.com/docs/components/tabs) when each option shows its own panel.
+
+Name the control with `aria-label` or a field label, and give icon-only items an `aria-label` each.

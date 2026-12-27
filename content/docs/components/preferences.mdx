@@ -1,0 +1,50 @@
+---
+title: Preferences
+description: Saved user choices, like view or density, on data attributes that styles follow from the first paint.
+---
+
+<ComponentPreview name="preferences-demo" />
+
+## Installation
+
+<ComponentInstallation name="preferences" example="preferences-demo" />
+
+## Variations
+
+<Variations component="preferences" />
+
+## Usage
+
+```tsx
+import {
+  createLocalStorage,
+  createPreference,
+  PreferenceSegmentedControl,
+  Preferences,
+} from "@/components/preferences"
+
+const density = createPreference({
+  values: ["compact", "comfortable"],
+  defaultValue: "comfortable",
+  attribute: "data-density",
+  storage: createLocalStorage("table-density"),
+})
+```
+
+```tsx
+<Preferences preferences={[density]}>
+  <PreferenceSegmentedControl
+    aria-label="Row density"
+    preference={density}
+    options={[
+      { value: "compact", label: "Compact" },
+      { value: "comfortable", label: "Comfortable" },
+    ]}
+  />
+  <td className="py-2 in-data-[density=compact]:py-1">…</td>
+</Preferences>
+```
+
+Built on the UI SDK [Preferences](https://ui-sdk.dev/docs/components/preferences). It puts each preference on a `data-*` attribute of its own `display: contents` element, so children style by it with Tailwind's `in-data-[…]:` variants. On the server it renders a small script that applies saved values before the page paints, so there's no flash.
+
+Add `global: true` to put the attribute on `<html>`, `storage` to keep the choice (local, session or a cookie the server can read), and `usePreference(preference)` when a component renders differently, not just styles. `PreferenceSegmentedControl` shows and saves a preference with a [Segmented Control](/docs/components/segmented-control).

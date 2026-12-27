@@ -1,0 +1,44 @@
+---
+title: Timeline
+description: Events in order with markers and a line, for activity, history and progress.
+---
+
+<ComponentPreview name="timeline-demo" />
+
+## Installation
+
+<ComponentInstallation name="timeline" example="timeline-demo" />
+
+## Variations
+
+<Variations component="timeline" />
+
+## Usage
+
+```tsx
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineDescription,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/timeline"
+```
+
+```tsx
+<Timeline aria-label="Activity">
+  <TimelineItem>
+    <TimelineMarker />
+    <TimelineConnector />
+    <TimelineTitle>Deployed to production</TimelineTitle>
+    <TimelineTime dateTime="2026-12-10T14:32">2:32 PM</TimelineTime>
+    <TimelineDescription>Version 2.4.1 is live.</TimelineDescription>
+  </TimelineItem>
+</Timeline>
+```
+
+Built on the UI SDK [Timeline](https://ui-sdk.dev/docs/components/timeline). It's a list with one tab stop: arrow keys move between events, and Tab moves on to the links and buttons inside one. Screen readers read each event's title, then its time and description.
+
+The marker is a dot until you put an icon or avatar in it. Set `status` on items to `complete`, `current` or `upcoming` for a process like an order, `orientation="horizontal"` for a roadmap, and `feed` with `busy` for an activity feed that loads more.

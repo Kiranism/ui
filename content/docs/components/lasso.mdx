@@ -1,0 +1,34 @@
+---
+title: Lasso
+description: A surface of items people select several at a time by dragging a rectangle, clicking or with the keyboard.
+---
+
+<ComponentPreview name="lasso-demo" />
+
+## Installation
+
+<ComponentInstallation name="lasso" example="lasso-demo" />
+
+## Variations
+
+<Variations component="lasso" />
+
+## Usage
+
+```tsx
+import { Lasso, LassoItem } from "@/components/lasso"
+```
+
+```tsx
+<Lasso aria-label="Files" value={selected} onValueChange={setSelected} className="grid grid-cols-4 gap-2">
+  {files.map((file) => (
+    <LassoItem key={file.id} value={file.id} aria-label={file.name}>
+      {file.name}
+    </LassoItem>
+  ))}
+</Lasso>
+```
+
+Built on UI SDK behaviours. [`createLasso`](https://ui-sdk.dev/docs/core/behaviors) draws a rectangle from a drag that starts anywhere, items included (a press that doesn't travel 3px stays a click). Hold <kbd>Shift</kbd> as you start to add to the selection, and press <kbd>Escape</kbd> before letting go to cancel. Items light up while the rectangle touches them, and `onValueChange` hears the selection once, on release.
+
+Clicks and keys go through `createSelection`: a click picks one item, <kbd>Shift</kbd>-click extends, <kbd>⌘</kbd> / <kbd>Ctrl</kbd>-click toggles, <kbd>Space</kbd> toggles the focused item and <kbd>⌘A</kbd> selects everything. The arrows walk the items in their layout (`createRovingFocus` with `spatialMove`), and a click on empty space clears. Pass `disabled` for items nothing can select, and `message` for what screen readers hear.

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Generated files are committed: fail when they're stale.
+      - run: bun scripts/sync-variations.ts --check
+      - run: bun scripts/registry-deps.ts --check
+      - run: bun scripts/check-coss-coverage.ts --complete
+      - run: bun scripts/build-registry-index.ts && git diff --exit-code registry/__index__.tsx
+      - run: bunx next typegen
+      - run: bunx tsc --noEmit --incremental false
+      - run: bun run lint
+      - run: bun run test
+      - run: bunx shadcn build && bun scripts/postbuild-registry.ts
+      - run: bun scripts/check-coss-coverage.ts --built
+      - run: test ! -e public/r/saas-analytics.json

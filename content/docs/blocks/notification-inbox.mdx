@@ -1,0 +1,48 @@
+---
+title: Notification Inbox
+description: A full-page inbox with All, Unread and Read tabs and bulk mark as read.
+---
+
+<BlockPreview name="notification-inbox" />
+
+## Installation
+
+<ComponentInstallation name="notification-inbox" />
+
+## Usage
+
+Pair it with [Notification Center](/docs/blocks/notification-center): point the center's `viewAllHref` at the page that renders the inbox, and feed both from the same state.
+
+```tsx title="app/notifications/page.tsx"
+"use client"
+
+import { NotificationInbox } from "@/components/notification-inbox"
+import { useNotifications } from "@/hooks/use-notifications"
+
+export default function NotificationsPage() {
+  const { notifications, markAsRead, markAllAsRead } = useNotifications(initial)
+
+  return (
+    <NotificationInbox
+      notifications={notifications}
+      onMarkAsRead={markAsRead}
+      onMarkAllAsRead={markAllAsRead}
+    />
+  )
+}
+```
+
+## API Reference
+
+Also accepts every prop of `div`.
+
+<TypeTable
+  type={{
+    notifications: { type: "Notification[]", required: true },
+    title: { type: "ReactNode", default: '"Notifications"' },
+    description: { type: "ReactNode" },
+    onMarkAsRead: { type: "(id: string) => void" },
+    onMarkAllAsRead: { type: "() => void" },
+    onAction: { type: "(notificationId: string, action: NotificationAction) => void" },
+  }}
+/>

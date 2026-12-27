@@ -1,0 +1,26 @@
+---
+title: Tree
+description: A tree of folders and files with keyboard navigation, typeahead and single or multiple selection.
+---
+
+<ComponentPreview name="tree-demo" />
+
+## Installation
+
+<ComponentInstallation name="tree" example="tree-demo" />
+
+## Usage
+
+```tsx
+import {
+  Tree,
+  TreeGroup,
+  TreeItem,
+  TreeItemIndicator,
+  TreeItemLabel,
+} from "@/components/tree"
+```
+
+Built on UI SDK's [Tree](https://ui-sdk.dev/docs/react/components/tree). Every prop of the underlying part is passed through.
+
+When the tree renders on the server with nested branches, also pass the hierarchy as `items` (each `{ value, label, children? }`) next to your JSX, as the demo does. The tree then knows every level up front and the server and browser markup match.

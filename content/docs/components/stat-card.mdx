@@ -1,0 +1,53 @@
+---
+title: Stat Card
+description: A KPI card with a headline value, trend badge and footnote.
+---
+
+<ComponentPreview name="stat-card-demo" />
+
+## Installation
+
+<ComponentInstallation name="stat-card" example="stat-card-demo" />
+
+## Usage
+
+```tsx
+import { StatCard } from "@/components/stat-card"
+```
+
+```tsx
+<StatCard
+  label="Total revenue"
+  value="$45,231.89"
+  delta={12.5}
+  summary="Trending up this month"
+  description="Revenue for the last 6 months"
+/>
+```
+
+### Inverted trends
+
+Some metrics improve when they go down. Pass `invertTrend` so a negative `delta` reads as good news.
+
+```tsx
+<StatCard label="Churn rate" value="2.4%" delta={-0.8} invertTrend />
+```
+
+### Responsive value
+
+The value grows from `text-2xl` to `text-3xl` once the card is wider than `250px`, using a container query, so it adapts to grid columns rather than the viewport.
+
+## API Reference
+
+Also accepts every prop of `Card`.
+
+<TypeTable
+  type={{
+    label: { type: "ReactNode", description: "What the metric measures.", required: true },
+    value: { type: "ReactNode", description: "The headline value, already formatted.", required: true },
+    delta: { type: "number", description: "Percentage change versus the previous period. Hidden when omitted." },
+    invertTrend: { type: "boolean", description: "Treat a decrease as positive (green).", default: "false" },
+    summary: { type: "ReactNode", description: "First footer line, shown next to the trend icon." },
+    description: { type: "ReactNode", description: "Muted second footer line." },
+  }}
+/>

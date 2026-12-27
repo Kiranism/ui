@@ -1,0 +1,44 @@
+---
+title: Image Cropper
+description: Choose the part of a photo to keep, for avatars, covers and uploads.
+---
+
+<ComponentPreview name="image-cropper-demo" />
+
+## Installation
+
+<ComponentInstallation name="image-cropper" example="image-cropper-demo" />
+
+## Variations
+
+<Variations component="image-cropper" />
+
+## Usage
+
+```tsx
+import { cropImage } from "@ui-sdk/react/image"
+
+import {
+  ImageCropper,
+  ImageCropperHandle,
+  ImageCropperImage,
+  ImageCropperSelection,
+  ImageCropperViewport,
+  ImageCropperZoom,
+} from "@/components/image-cropper"
+```
+
+```tsx
+<ImageCropper aria-label="Photo" src={src} aspectRatio={4 / 3} onCropChange={setCrop}>
+  <ImageCropperViewport>
+    <ImageCropperImage alt="Your photo" />
+    <ImageCropperSelection />
+    <ImageCropperHandle position="se" />
+  </ImageCropperViewport>
+  <ImageCropperZoom />
+</ImageCropper>
+```
+
+Built on the UI SDK [Image Cropper](https://ui-sdk.dev/docs/components/image-cropper). Drag the selection or move it with the arrow keys, resize it from the handles, and press R to rotate. The crop is a box in the image's own pixels: pass it to `cropImage(src, crop, { width })` to get a file you can upload.
+
+Set `mode="frame"` and `shape="circle"` for an avatar editor, where you pan and zoom the image under a fixed circle (pass `shape: "circle"` to `cropImage` too). Leave `aspectRatio` out for a free crop.

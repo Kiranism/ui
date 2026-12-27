@@ -1,0 +1,28 @@
+---
+title: Time Input
+description: Type a time one part at a time, on the locale's clock.
+---
+
+<ComponentPreview name="time-input-demo" />
+
+## Installation
+
+<ComponentInstallation name="time-input" example="time-input-demo" />
+
+## Variations
+
+<Variations component="time-input" />
+
+## Usage
+
+```tsx
+import { TimeInput } from "@/components/time-input"
+```
+
+```tsx
+<TimeInput aria-label="Meeting time" locale="en-US" defaultValue="09:30" />
+```
+
+Built on the UI SDK [Time Input](https://ui-sdk.dev/docs/components/time-input). It works like [Date Input](/docs/components/date-input), with parts for the hour, the minute and, on a 12-hour clock, AM or PM. Type P or A in the last part to switch.
+
+The value is a 24-hour string like `"14:30"` whatever the clock shows. Set `hourCycle` to force a 12 or 24 hour clock, `granularity="second"` to add seconds, and `min` and `max` to keep it within opening hours.

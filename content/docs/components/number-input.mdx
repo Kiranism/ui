@@ -1,0 +1,40 @@
+---
+title: Number Input
+description: A number field with step buttons, formats and a scrub handle, styled like shadcn/ui's Input.
+---
+
+<ComponentPreview name="number-input-demo" />
+
+## Installation
+
+<ComponentInstallation name="number-input" example="number-input-demo" />
+
+## Variations
+
+<Variations component="number-input" />
+
+## Usage
+
+```tsx
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from "@/components/number-input"
+```
+
+```tsx
+<NumberInput defaultValue={5} min={1} max={50}>
+  <NumberInputGroup>
+    <NumberInputDecrement aria-label="Decrease seats" />
+    <NumberInputControl aria-label="Seats" />
+    <NumberInputIncrement aria-label="Increase seats" />
+  </NumberInputGroup>
+</NumberInput>
+```
+
+Built on the UI SDK [Number Input](https://ui-sdk.dev/docs/components/number-input). The value is a number, or `null` when empty. `format` takes `Intl.NumberFormat` options, so a currency field shows `$2,500.00` and still submits `2500`. Arrow keys step, Shift takes the large step, Home and End jump to the bounds.
+
+Pass a `locale` when the page renders on the server, so the formatted value matches before and after hydration. Name the step buttons after their field, like "Increase seats": every button on a page needs its own name for people and agents.

@@ -1,0 +1,24 @@
+---
+title: Kanban
+description: "Drag and drop board: columns and cards reorder and move across columns."
+---
+
+<ComponentPreview name="kanban-demo" />
+
+## Installation
+
+<ComponentInstallation name="kanban" example="kanban-demo" />
+
+## Usage
+
+```tsx
+import {
+  Kanban,
+  KanbanBoard,
+  KanbanColumn,
+  KanbanColumnHandle,
+  KanbanItem,
+} from "@/components/kanban"
+```
+
+Built on UI SDK's `createTransfer` and `createReorder` from `@ui-sdk/core`: cards move within and across columns, columns reorder by their handle, and keyboard dragging is announced to screen readers. `KanbanBoard` takes a function child that receives the board as it currently shows, a drag's draft included.

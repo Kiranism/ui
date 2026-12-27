@@ -1,0 +1,75 @@
+---
+title: Help Panel
+description: Per-page help in a side panel. An info button next to the page title opens it, ⌘I toggles it.
+---
+
+<BlockPreview name="help-panel" />
+
+## Installation
+
+<ComponentInstallation name="help-panel" />
+
+## Usage
+
+Put the provider around your content area, render `HelpPanel` next to it, and give each page an `info` object. The info button registers that content when the page mounts, so <kbd>⌘I</kbd> works right away.
+
+```tsx title="app/dashboard/layout.tsx"
+"use client"
+
+import { usePathname } from "next/navigation"
+
+import { InfobarInset, InfobarProvider } from "@/components/ui/infobar"
+import { HelpPanel } from "@/components/help-panel"
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  // Reset the panel when the route changes, so help never leaks across pages.
+  const pathname = usePathname()
+
+  return (
+    <InfobarProvider resetKey={pathname}>
+      <InfobarInset>{children}</InfobarInset>
+      <HelpPanel side="right" />
+    </InfobarProvider>
+  )
+}
+```
+
+```tsx title="app/dashboard/workspaces/page.tsx"
+import { PageHeader } from "@/components/help-panel"
+
+export default function WorkspacesPage() {
+  return (
+    <PageHeader
+      title="Workspaces"
+      description="Manage your workspaces and who can access them."
+      info={{
+        title: "Workspaces",
+        sections: [
+          {
+            title: "Overview",
+            description: "Workspaces keep projects, members and billing separate.",
+            links: [{ title: "Workspace guide", url: "https://example.com/docs" }],
+          },
+        ],
+      }}
+    />
+  )
+}
+```
+
+Use `InfoButton` directly if you have your own page header. If the panel sits below a fixed header, set `--infobar-top` on the provider (e.g. `style={{ "--infobar-top": "3.5rem" }}`) so it sticks under it.
+
+## API Reference
+
+### PageHeader
+
+<TypeTable
+  type={{
+    title: { type: "ReactNode", required: true },
+    description: { type: "ReactNode" },
+    info: { type: "InfobarData", description: "{ title, sections: { title, description?, links? }[] }" },
+    actions: { type: "ReactNode", description: "Rendered on the right." },
+  }}
+/>
+
+See [Infobar](/docs/components/infobar) for the provider and panel primitives.

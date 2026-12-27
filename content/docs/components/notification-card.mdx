@@ -1,0 +1,50 @@
+---
+title: Notification Card
+description: A notification with unread state, relative time and inline actions.
+---
+
+<ComponentPreview name="notification-card-demo" />
+
+## Installation
+
+<ComponentInstallation name="notification-card" example="notification-card-demo" />
+
+## Usage
+
+```tsx
+import { NotificationCard } from "@/components/notification-card"
+```
+
+```tsx
+<NotificationCard
+  id="invite"
+  title="Invitation to Acme Inc."
+  body="Sarah invited you to join the Design workspace."
+  createdAt={new Date()}
+  actions={[
+    { id: "accept", label: "Accept", type: "api_call", style: "primary" },
+    { id: "decline", label: "Decline", type: "api_call", style: "danger" },
+  ]}
+  onMarkAsRead={(id) => markAsRead(id)}
+  onAction={(id, action) => run(action)}
+  loadingActionId={pendingActionId}
+/>
+```
+
+Set `executed: true` on an action once it's done: it shows a check and can't be clicked again. While an action runs, pass its id as `loadingActionId` to show a spinner.
+
+## API Reference
+
+<TypeTable
+  type={{
+    id: { type: "string", required: true },
+    title: { type: "string", required: true },
+    body: { type: "string", required: true },
+    status: { type: '"unread" | "read" | "archived"', default: '"unread"' },
+    createdAt: { type: "string | Date", description: "Shown as relative time, e.g. 5m ago." },
+    actions: { type: "NotificationAction[]", description: "{ id, label, type, style?, executed? }" },
+    onMarkAsRead: { type: "(id: string) => void", description: "Shows the check button on unread cards." },
+    onAction: { type: "(notificationId: string, action: NotificationAction) => void" },
+    loadingActionId: { type: "string" },
+  }}
+/>

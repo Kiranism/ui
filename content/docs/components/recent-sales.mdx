@@ -1,0 +1,41 @@
+---
+title: Recent Sales
+description: A card listing recent transactions with avatar, customer and amount.
+---
+
+<ComponentPreview name="recent-sales-demo" />
+
+## Installation
+
+<ComponentInstallation name="recent-sales" example="recent-sales-demo" />
+
+## Usage
+
+```tsx
+import { RecentSales } from "@/components/recent-sales"
+```
+
+```tsx
+<RecentSales
+  description="You made 265 sales this month."
+  sales={[
+    { name: "Olivia Martin", email: "olivia.martin@email.com", amount: "+$1,999.00" },
+    { name: "Jackson Lee", email: "jackson.lee@email.com", amount: "+$39.00" },
+  ]}
+/>
+```
+
+When `avatar` is missing or fails to load, the avatar falls back to the customer's initials.
+
+## API Reference
+
+Also accepts every prop of `Card`.
+
+<TypeTable
+  type={{
+    sales: { type: "Sale[]", description: "{ id?, name, email, amount, avatar? }", required: true },
+    title: { type: "ReactNode", default: '"Recent sales"' },
+    description: { type: "ReactNode" },
+    action: { type: "ReactNode", description: "Rendered in the top-right corner of the header." },
+  }}
+/>

@@ -1,0 +1,28 @@
+---
+title: Conversation inbox
+description: Direct and group messaging with reactions, receipts, and participant controls.
+---
+
+<BlockPreview name="conversation-inbox" />
+
+## Installation
+
+<ComponentInstallation name="conversation-inbox" />
+
+Pass `initialConversations` and the current `userId` to initialize the inbox. `onSend` receives a structured draft, its attachments, and a stable message ID. Reject the promise to offer a retry with the same ID. Pass delivery and read updates through `deliveryEvents` with UTC ISO timestamps. `subscribeToMessages` connects incoming messages and returns an unsubscribe function. `onRead` reports the last message in the conversation when the user marks it as read or sends a reply.
+
+The preview simulates receipt events locally. Connect `onSend`, `deliveryEvents`, and `onRead` to your chat transport. Reactions, pins, deletions, and member changes are local to the block.
+
+Use `access` on an initial conversation to start with an invitation, lost access, removal, a ban, or a conversation the current user has left. Join, rejoin, and confirmed leave update the local block state. Use `connection` to switch between online, offline, and reconnecting. The current draft stays in the composer while sending is paused.
+
+The **Unread messages** scenario opens at the first unread marker. Use **Receive a message** to check that the viewport holds its place. **Jump to latest** resumes following, and `onRead` reports the last message once the end is in view. Replying lifts the source above the composer. Cancel or press Escape to dismiss the preview while keeping the draft.
+
+Choose **Responsive drawer** to open Chat from the bottom on mobile or from the right on desktop. Import `ConversationInboxDrawer` from `@/components/conversation-inbox/conversation-inbox-drawer` to use this presentation. It takes the same conversation and transport props as the inline inbox and preserves the draft when closed.
+
+Consecutive messages from the same author share a visual group. Date changes, unread markers, and deleted messages start a new group. Pinned messages and quote links focus and briefly highlight their destination.
+
+Pass `historyByConversation` to show a loading or error state for a conversation while keeping its draft. `onRetryHistory` receives the conversation ID when the user retries. The preview simulates the retry and restores the history.
+
+Type `@` to mention a participant or a colon followed by at least two letters to search emoji. The editor inserts the selected emoji as plain text. On desktop, Enter sends and Shift+Enter adds a line. On touch inputs, Enter adds a line and the send button submits the draft.
+
+**Delivery and retry** shows Sending, Sent, Delivered, Read, and Failed messages. A failed send keeps its message ID when retried. Switch to Offline, then use **Reconnect** to see retry resume after the connection recovers. The preview simulates message transport, replies, and receipt events locally. Pass `onReconnect` to connect the button to your own transport.

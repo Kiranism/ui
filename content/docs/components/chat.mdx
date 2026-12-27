@@ -1,0 +1,44 @@
+---
+title: Chat
+description: A conversation that follows new messages and lets go when you scroll up, with a composer that brings back what you sent.
+---
+
+<ComponentPreview name="chat-demo" />
+
+## Installation
+
+<ComponentInstallation name="chat" example="chat-demo" />
+
+## Variations
+
+<Variations component="chat" />
+
+For replies, delivery status, and retry, try the [Inline Support Conversation variation](/variation-preview/chat-inline-support). For suggestions triggered by `@`, see the [mentions variation](/docs/components/trigger-menu).
+
+## Usage
+
+```tsx
+import {
+  Chat,
+  ChatComposer,
+  ChatLog,
+  ChatMessage,
+} from "@/components/chat"
+```
+
+```tsx
+<Chat className="h-96 rounded-xl border">
+  <ChatLog aria-label="Conversation" busy={streaming}>
+    {messages.map((m) => (
+      <ChatMessage key={m.id} from={m.from}>
+        {m.text}
+      </ChatMessage>
+    ))}
+  </ChatLog>
+  <ChatComposer history={sentTexts} onSend={send} />
+</Chat>
+```
+
+Built on UI SDK behaviours. `ChatLog` uses [`createStickToBottom`](https://ui-sdk.dev/docs/core/behaviors): it opens at the newest message and follows new ones, including an answer that grows a word at a time. Scroll up (wheel, swipe, or <kbd>Page Up</kbd> with the log focused) and it lets go and holds still; a "New messages" button appears when something arrives out of sight. Set `busy` while an answer streams so screen readers wait for all of it.
+
+`ChatComposer` sends on <kbd>Enter</kbd> through the shortcut registry, so <kbd>Shift</kbd> <kbd>Enter</kbd> adds a line and an input method's Enter never sends. Pass `history` (what the person sent, oldest first) and [`createInputHistory`](https://ui-sdk.dev/docs/core/behaviors) brings it back with <kbd>↑</kbd> and <kbd>↓</kbd> when the caret is on the first or last line, keeping what they were typing.

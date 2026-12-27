@@ -1,0 +1,48 @@
+---
+title: Autocomplete
+description: A text field with suggestions. The value is the text; suggestions help fill it in.
+---
+
+<ComponentPreview name="autocomplete-demo" />
+
+## Installation
+
+<ComponentInstallation name="autocomplete" example="autocomplete-demo" />
+
+## Variations
+
+<Variations component="autocomplete" />
+
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteItemText,
+  AutocompleteLabel,
+  AutocompleteList,
+} from "@/components/autocomplete"
+```
+
+```tsx
+<Autocomplete>
+  <AutocompleteLabel>Company</AutocompleteLabel>
+  <AutocompleteInput showClear showTrigger triggerLabel="Show companies" />
+  <AutocompleteContent>
+    <AutocompleteEmpty>No match</AutocompleteEmpty>
+    <AutocompleteList>
+      <AutocompleteItem value="Acme Robotics">
+        <AutocompleteItemText />
+      </AutocompleteItem>
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>
+```
+
+Built on the UI SDK [Autocomplete](https://ui-sdk.dev/docs/components/autocomplete) and styled like shadcn/ui's [Combobox](https://ui.shadcn.com/docs/components/combobox). The difference is the value: here it's the text, and anything typed is valid, so use it for search boxes, addresses and free-form fields. Use Combobox when the value must be one of the options.
+
+`AutocompleteItemText` bolds the part that matches. Pass `items` with a function as the list's children for long or grouped lists, `useAsyncOptions` from `@ui-sdk/react/async-options` for server results, and `emptyItems` with `openOnFocus` for recent searches.

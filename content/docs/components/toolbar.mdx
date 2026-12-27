@@ -1,0 +1,47 @@
+---
+title: Toolbar
+description: Buttons, toggles and menus behind one tab stop, moved between with the arrow keys.
+---
+
+<ComponentPreview name="toolbar-demo" />
+
+## Installation
+
+<ComponentInstallation name="toolbar" example="toolbar-demo" />
+
+## Variations
+
+<Variations component="toolbar" />
+
+## Usage
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+} from "@/components/toolbar"
+```
+
+```tsx
+<Toolbar aria-label="Selected rows">
+  <ToolbarButton>Clear</ToolbarButton>
+  <ToolbarSeparator />
+  <DropdownMenu>
+    <ToolbarButton variant="outline" render={<DropdownMenuTrigger />}>
+      Assign
+    </ToolbarButton>
+    <DropdownMenuContent>...</DropdownMenuContent>
+  </DropdownMenu>
+  <ToolbarButton variant="destructive">Delete</ToolbarButton>
+</Toolbar>
+```
+
+`ToolbarButton` takes the same `variant` and `size` as `Button` (ghost and sm by default). Render a menu, popover or select trigger through it with `render` so it joins the arrow-key navigation. Toggles and toggle groups join on their own.
+
+Use a toolbar for a small set of actions. A row with a search field and filter popups that wraps onto several lines is easier as ordinary tab stops in a named group.
+
+Built on UI SDK's [Toolbar](https://ui-sdk.dev/docs/react/components/toolbar). Every prop of the underlying parts is passed through.

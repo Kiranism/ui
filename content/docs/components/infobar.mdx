@@ -1,0 +1,84 @@
+---
+title: Infobar
+description: A collapsible side panel with switchable views. Becomes a sheet on mobile, or a bottom drawer for views that stay open.
+---
+
+<ComponentPreview name="infobar-demo" />
+
+## Installation
+
+<ComponentInstallation name="infobar" example="infobar-demo" />
+
+Infobar follows the anatomy of the shadcn/ui sidebar and places contextual content on the opposite side of the page.
+
+<ExpandedCatalog>
+  <BlockPreview name="help-panel" />
+</ExpandedCatalog>
+
+## Anatomy
+
+```tsx
+<InfobarProvider resetKey={pathname}>
+  <InfobarInset>{/* page */}</InfobarInset>
+  <Infobar side="right">
+    <InfobarHeader>
+      <InfobarTrigger />
+    </InfobarHeader>
+    <InfobarContent>
+      <InfobarGroup>
+        <InfobarGroupLabel />
+        <InfobarGroupContent />
+      </InfobarGroup>
+    </InfobarContent>
+    <InfobarFooter />
+    <InfobarRail />
+  </Infobar>
+</InfobarProvider>
+```
+
+`useInfobar()` returns `open`, `setOpen`, `toggleInfobar`, `isMobile`, the current `data` with `setData`, and the view state below.
+
+## Views
+
+The panel shows one view at a time. `"help"` is the default and is what [Info Button](/docs/components/info-button) and the `⌘I` shortcut open. Add your own, like an assistant, and switch with `setView` or `toggleView`:
+
+```tsx
+function AssistantButton() {
+  const { toggleView } = useInfobar()
+  return <Button onClick={() => toggleView("assistant")}>Assistant</Button>
+}
+
+function Panel() {
+  const { view } = useInfobar()
+  return <Infobar>{view === "assistant" ? <Assistant /> : <Help />}</Infobar>
+}
+```
+
+Views listed in `persistentViews` stay open when `resetKey` changes, so an assistant can keep working while the page changes under it. On mobile they open as a non-modal bottom drawer instead of a sheet, and the page stays usable above it. The drawer has two rest points, read and set through `dock` and `setDock`: `"expanded"` (60% of the screen) and `"peek"` (just a status bar). Drop it to `"peek"` while the assistant acts on the page, and back to `"expanded"` when it's done.
+
+## API Reference
+
+### InfobarProvider
+
+<TypeTable
+  type={{
+    defaultOpen: { type: "boolean", default: "false" },
+    open: { type: "boolean" },
+    onOpenChange: { type: "(open: boolean) => void" },
+    resetKey: { type: "string", description: "Changing it clears the data and, unless the view is persistent, closes the panel. Pass the pathname." },
+    view: { type: "string", default: '"help"', description: "Controlled view." },
+    onViewChange: { type: "(view: string) => void" },
+    persistentViews: { type: "string[]", default: "[]", description: "Views that survive resetKey and open as a bottom drawer on mobile." },
+    shortcut: { type: "string | null", default: '"mod+i"', description: "Toggles the help view. null turns it off." },
+  }}
+/>
+
+### Infobar
+
+<TypeTable
+  type={{
+    side: { type: '"left" | "right"', default: '"right"' },
+  }}
+/>
+
+Width is `22rem` via `--infobar-width`, and the panel sticks below `--infobar-top` (default `0px`). Override both on the provider's `style`.

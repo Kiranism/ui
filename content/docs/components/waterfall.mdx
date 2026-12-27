@@ -1,0 +1,53 @@
+---
+title: Waterfall
+description: Spans on a shared time axis, for traces, network requests and build steps.
+---
+
+<ComponentPreview name="waterfall-demo" />
+
+## Installation
+
+<ComponentInstallation name="waterfall" example="waterfall-demo" />
+
+## Variations
+
+<Variations component="waterfall" />
+
+## Usage
+
+```tsx
+import {
+  Waterfall,
+  WaterfallAxis,
+  WaterfallBar,
+  WaterfallColumnHeader,
+  WaterfallHeaderRow,
+  WaterfallIndicator,
+  WaterfallRow,
+  WaterfallRowHeader,
+} from "@/components/waterfall"
+```
+
+```tsx
+<Waterfall aria-label="Checkout trace" items={spans} locale="en-US">
+  <WaterfallHeaderRow>
+    <WaterfallColumnHeader>Span</WaterfallColumnHeader>
+    <WaterfallColumnHeader aria-label="Timeline">
+      <WaterfallAxis />
+    </WaterfallColumnHeader>
+  </WaterfallHeaderRow>
+  {rows.map((span) => (
+    <WaterfallRow key={span.value} value={span.value}>
+      <WaterfallRowHeader>
+        {span.children && <WaterfallIndicator />}
+        {span.label}
+      </WaterfallRowHeader>
+      <WaterfallBar />
+    </WaterfallRow>
+  ))}
+</Waterfall>
+```
+
+Built on the UI SDK [Waterfall](https://ui-sdk.dev/docs/components/waterfall). Each span in `items` has a `value`, `label`, `start` and `duration` in milliseconds, and the spans it started as `children`. Render a row per span (all of them, or `visibleWaterfallRows(items, expanded)` for the open ones). It's a treegrid: arrow keys walk the spans, Right and Left expand and collapse, Enter selects, and each bar reads its start and duration.
+
+Columns come from `--waterfall-columns`; add a width for each `WaterfallCell` you add. Bars use `--waterfall-bar`, the primary color by default, so set it per row for a kind or a status. Pass `range` to zoom, `format` for times, and a fixed `locale` so the server and browser agree.

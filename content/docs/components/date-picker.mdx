@@ -1,0 +1,43 @@
+---
+title: Date Picker
+description: A typed date field with a calendar popup, for a date or a range.
+---
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+<ComponentInstallation name="date-picker" example="date-picker-demo" />
+
+## Variations
+
+<Variations component="date-picker" />
+
+## Usage
+
+```tsx
+import {
+  DatePicker,
+  DatePickerClear,
+  DatePickerContent,
+  DatePickerControl,
+  DatePickerHint,
+  DatePickerInput,
+  DatePickerPreset,
+  DatePickerTrigger,
+} from "@/components/date-picker"
+```
+
+Built on UI SDK's [Date Picker](https://ui-sdk.dev/docs/react/components/date-picker). Every prop of the underlying part is passed through.
+
+## Values
+
+Dates are ISO strings such as `"2026-10-16"`, with no time or time zone, and a range is `[start, end]`. Convert to and from `Date` with UI SDK's helpers:
+
+```ts
+import { dateParts, toISODate } from "@ui-sdk/react/date"
+
+toISODate(new Date()) // "2026-11-25", from the local year, month and day
+const { year, month, day } = dateParts("2026-11-25")!
+new Date(year, month - 1, day)
+```

@@ -1,0 +1,53 @@
+---
+title: File Input
+description: Pick, drop or paste files, with checks, previews and a removable list.
+---
+
+<ComponentPreview name="file-input-demo" />
+
+## Installation
+
+<ComponentInstallation name="file-input" example="file-input-demo" />
+
+## Usage
+
+```tsx
+import {
+  describeFileRejection,
+  FileInput,
+  FileInputDropzone,
+  FileInputItem,
+  FileInputItemRemove,
+  FileInputList,
+  FileInputTrigger,
+  FilePreview,
+  formatFileSize,
+} from "@/components/file-input"
+```
+
+Built on UI SDK's [File Input](https://ui-sdk.dev/docs/react/components/file-input). Every prop of the underlying part is passed through.
+
+## Rejections
+
+`onReject` receives each rejected file with its reasons (`file-type`, `file-too-large`, `file-too-small`, `too-many-files`, or what your `validate` returned). `describeFileRejection` turns them into a sentence; pass it the same rules the input got:
+
+```tsx
+<FileInput
+  accept="image/*"
+  maxSize={2 * 1024 * 1024}
+  maxFiles={4}
+  onReject={(rejected) =>
+    rejected.forEach((rejection) =>
+      toast.error(rejection.file.name, {
+        description: describeFileRejection(rejection, {
+          accept: "image/*",
+          maxSize: 2 * 1024 * 1024,
+          maxFiles: 4,
+        }),
+      })
+    )
+  }
+/>
+```
+
+This shows "Only images are accepted", "File is larger than 2 MB" or "You can upload up to 4 files".

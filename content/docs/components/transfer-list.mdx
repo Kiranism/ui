@@ -1,0 +1,54 @@
+---
+title: Transfer list
+description: Lists people move items between by dragging, with the keyboard or a button per row, with limits and announcements.
+---
+
+<ComponentPreview name="transfer-list-demo" />
+
+## Installation
+
+<ComponentInstallation name="transfer-list" example="transfer-list-demo" />
+
+## Variations
+
+<Variations component="transfer-list" />
+
+## Usage
+
+```tsx
+import {
+  TransferList,
+  TransferListBoard,
+  TransferListItem,
+  TransferListList,
+  TransferListMove,
+} from "@/components/transfer-list"
+```
+
+```tsx
+<TransferList
+  value={columns}
+  onValueChange={setColumns}
+  getItemValue={(column) => column.id}
+  listLabels={{ hidden: "Hidden columns", shown: "Shown columns" }}
+>
+  <TransferListBoard<Column>>
+    {(lists) =>
+      Object.entries(lists).map(([list, items]) => (
+        <TransferListList key={list} value={list} aria-label={list}>
+          {items.map((column) => (
+            <TransferListItem key={column.id} value={column.id}>
+              {column.label}
+              <TransferListMove to={list === "shown" ? "hidden" : "shown"} aria-label="Move" />
+            </TransferListItem>
+          ))}
+        </TransferListList>
+      ))
+    }
+  </TransferListBoard>
+</TransferList>
+```
+
+Built on the UI SDK behaviours [`createTransfer`](https://ui-sdk.dev/docs/core/behaviors) and `createRovingFocus` with `spatialMove`. Drag an item to another list (a copy follows the pointer and the item waits where it will land), or focus it and press Space: Left and Right carry it to the next list, Up and Down place it, Space drops it and Escape puts it back. `onValueChange` hears each move once, and screen readers hear every step.
+
+`accepts` turns an item away from a list, like a team at its limit; that list fades while the item moves and the keyboard skips it. `TransferListMove` sends its item to another list in one press. `isItemLocked` keeps an item from being picked up.

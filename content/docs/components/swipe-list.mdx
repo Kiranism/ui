@@ -1,0 +1,45 @@
+---
+title: Swipe list
+description: Rows that swipe aside to show actions, or run one on a long swipe, with keyboard access to every action.
+---
+
+<ComponentPreview name="swipe-list-demo" />
+
+## Installation
+
+<ComponentInstallation name="swipe-list" example="swipe-list-demo" />
+
+## Variations
+
+<Variations component="swipe-list" />
+
+## Usage
+
+```tsx
+import {
+  SwipeAction,
+  SwipeActions,
+  SwipeContent,
+  SwipeList,
+  SwipeRow,
+} from "@/components/swipe-list"
+```
+
+```tsx
+<SwipeList aria-label="Alerts" onFullSwipe={(id, side) => side === "end" && archive(id)}>
+  {alerts.map((alert) => (
+    <SwipeRow key={alert.id} value={alert.id} aria-label={alert.title}>
+      <SwipeActions side="end">
+        <SwipeAction variant="destructive" onClick={() => remove(alert.id)}>
+          Delete
+        </SwipeAction>
+      </SwipeActions>
+      <SwipeContent>{alert.title}</SwipeContent>
+    </SwipeRow>
+  ))}
+</SwipeList>
+```
+
+Built on UI SDK's [`createSwipeActions`](https://ui-sdk.dev/docs/core/behaviors). A row follows the pointer once it moves 8px more across than up or down, so the list still scrolls on a phone. Let go past half the actions and they stay open; a flick opens or closes sooner. With `onFullSwipe`, a swipe that keeps going (60% of the row, set with `fullSwipe`) runs the action; return `false` to refuse a side. One row opens at a time and a press elsewhere closes it.
+
+From the keyboard, <kbd>↑</kbd> / <kbd>↓</kbd> move between rows, <kbd>←</kbd> / <kbd>→</kbd> open a row's actions and move between them, and <kbd>Escape</kbd> closes them. Actions stay out of the Tab order and are `inert` while hidden. `start` actions sit where the row swipes from in the reading direction, so the layout follows right-to-left pages. Pass `disabled` for rows that stay put.

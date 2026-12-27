@@ -1,0 +1,66 @@
+---
+title: Notification Center
+description: A bell with an unread count that opens a popover of actionable notifications.
+---
+
+<BlockPreview name="notification-center" />
+
+## Installation
+
+<ComponentInstallation name="notification-center" />
+
+## Usage
+
+The block is controlled: pass notifications in, get events out. `useNotifications` gives you local state to start with. Swap it for your store or server data later.
+
+```tsx
+"use client"
+
+import { useRouter } from "next/navigation"
+
+import { NotificationCenter } from "@/components/notification-center"
+import { useNotifications } from "@/hooks/use-notifications"
+
+export function HeaderNotifications() {
+  const router = useRouter()
+  const { notifications, markAsRead, markAllAsRead } = useNotifications([
+    {
+      id: "1",
+      title: "Deploy needs approval",
+      body: "Release v2.4.0 is waiting for your review.",
+      createdAt: new Date(),
+      actions: [{ id: "review", label: "Review", type: "redirect", style: "primary" }],
+    },
+  ])
+
+  return (
+    <NotificationCenter
+      notifications={notifications}
+      onMarkAsRead={markAsRead}
+      onMarkAllAsRead={markAllAsRead}
+      onAction={(id, action) => {
+        markAsRead(id)
+        if (action.id === "review") router.push("/deploys")
+      }}
+      viewAllHref="/notifications"
+    />
+  )
+}
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    notifications: { type: "Notification[]", required: true },
+    onMarkAsRead: { type: "(id: string) => void" },
+    onMarkAllAsRead: { type: "() => void", description: "Shows the Mark all as read button when set." },
+    onAction: { type: "(notificationId: string, action: NotificationAction) => void" },
+    viewAllHref: { type: "string", description: "Turns the panel title into a link to your inbox." },
+    maxVisible: { type: "number", default: "5" },
+    "open / defaultOpen / onOpenChange": { type: "Popover state", description: "Control the popover from outside." },
+    contentProps: { type: "PopoverContent props", description: "Extra props for the popup, e.g. alignment." },
+  }}
+/>
+
+See [Notification Card](/docs/components/notification-card) for the `Notification` shape.

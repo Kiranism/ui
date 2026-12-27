@@ -1,0 +1,43 @@
+---
+title: Faceted
+description: Multi-select filter popover on the UI SDK Combobox, for data table facets.
+---
+
+<ComponentPreview name="faceted-demo" />
+
+## Installation
+
+<ComponentInstallation name="faceted" example="faceted-demo" />
+
+## Usage
+
+```tsx
+import {
+  Faceted,
+  FacetedBadge,
+  FacetedBadgeList,
+  FacetedClear,
+  FacetedContent,
+  FacetedEmpty,
+  FacetedGroup,
+  FacetedInput,
+  FacetedItem,
+  FacetedItemIndicator,
+  FacetedList,
+  FacetedSeparator,
+  FacetedTrigger,
+  FacetedValue,
+} from "@/components/faceted"
+```
+
+A multi or single select filter built on the UI SDK [Combobox](https://ui.shadcn.com/docs/components/combobox), with the search field inside the popup. The data table uses it for column facets.
+
+Because the selection is the combobox's own value, people get its keyboard and focus behavior, and an agent can read the value, set it by label, and list the options with `query`. Pass `items` with labels so options can be found by name.
+
+An item with `onSelect` runs that handler instead of toggling the value, for actions like "Clear filters" inside the list:
+
+```tsx
+<FacetedItem value="clear" onSelect={() => setValue([])}>
+  Clear filters
+</FacetedItem>
+```
