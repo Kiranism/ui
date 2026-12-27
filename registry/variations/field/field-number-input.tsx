@@ -31,7 +31,7 @@ export default function Example() {
         </NumberInputGroup>
       </NumberInput>
       <FieldDescription id={hint}>
-        Choose a value between 1 and 100.
+        Order up to 100 units at a time.
       </FieldDescription>
     </Field>
   )

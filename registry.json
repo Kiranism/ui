@@ -8147,8 +8147,7 @@
       "description": "Show the currency code next to the editable price.",
       "registryDependencies": [
         "button-group",
-        "input",
-        "label"
+        "input"
       ],
       "files": [
         {
@@ -8250,8 +8249,7 @@
       "description": "Show a fixed protocol before the editable domain.",
       "registryDependencies": [
         "button-group",
-        "input",
-        "label"
+        "input"
       ],
       "files": [
         {
@@ -8355,7 +8353,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
         "button-group",
         "popover"
@@ -8550,8 +8547,7 @@
       "description": "Show a fixed domain extension after the editable name.",
       "registryDependencies": [
         "button-group",
-        "input",
-        "label"
+        "input"
       ],
       "files": [
         {
@@ -9337,9 +9333,6 @@
       "type": "registry:component",
       "title": "Input group with end help",
       "description": "Show password requirements from an inline help trigger.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "@kiranism/input-group-control",
         "button",
@@ -9387,14 +9380,9 @@
       "type": "registry:component",
       "title": "Input group with an inner label",
       "description": "Place a clickable email label and help within the group.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "@kiranism/input-group-control",
-        "button",
-        "label",
-        "popover"
+        "label"
       ],
       "files": [
         {
@@ -9801,7 +9789,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@kiranism/menu-switch-item",
         "button",
         "dropdown-menu"
       ],
@@ -12549,8 +12536,7 @@
       "title": "Slider with label and value",
       "description": "Show the current opacity next to the label.",
       "registryDependencies": [
-        "@kiranism/slider-control",
-        "field"
+        "@kiranism/slider-control"
       ],
       "files": [
         {
@@ -12616,9 +12602,6 @@
       "type": "registry:component",
       "title": "Object position sliders with reset",
       "description": "Adjust three axes and reset them to the origin.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "@kiranism/number-input",
         "@kiranism/slider-control",
@@ -12756,14 +12739,9 @@
       "type": "registry:component",
       "title": "Slider with increment and decrement buttons",
       "description": "Step a credit allowance with decrement and increment buttons.",
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "lucide-react"
-      ],
       "registryDependencies": [
         "@kiranism/slider-control",
-        "button",
-        "field"
+        "button"
       ],
       "files": [
         {
@@ -12851,8 +12829,7 @@
       "title": "Slider with ticks",
       "description": "Show ticks at each step and label alternate steps.",
       "registryDependencies": [
-        "@kiranism/slider-control",
-        "utils"
+        "@kiranism/slider-control"
       ],
       "files": [
         {

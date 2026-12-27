@@ -5,68 +5,61 @@
  */
 "use client"
 
-import {
-  ArchiveIcon,
-  EditIcon,
-  EllipsisIcon,
-  FilesIcon,
-  FilmIcon,
-  ShareIcon,
-  TrashIcon,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
-  DropdownMenuItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ChevronDown } from "lucide-react"
 
-export default function Particle() {
+export default function DraftActions() {
+  const [selection, choose] = useState("")
   return (
-    <ButtonGroup aria-label="File actions">
-      <Button variant="outline">
-        <FilesIcon aria-hidden="true" />
-        Files
-      </Button>
-      <ButtonGroupSeparator />
-      <Button disabled variant="outline">
-        <FilmIcon aria-hidden="true" />
-        Media
-      </Button>
-      <ButtonGroupSeparator />
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              aria-label="More file actions"
-              size="icon"
-              variant="outline"
-            />
-          }
+    <div className="grid justify-items-center gap-2">
+      <ButtonGroup aria-label="Draft actions">
+        <Button
+          variant="outline"
+          size="default"
+          onClick={() => choose("Save draft")}
         >
-          <EllipsisIcon aria-hidden="true" className="size-4" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem>
-            <EditIcon aria-hidden="true" />
-            Edit
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <ArchiveIcon aria-hidden="true" />
-            Archive
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <ShareIcon aria-hidden="true" />
-            Share
-          </DropdownMenuItem>
-          <DropdownMenuItem variant="destructive">
-            <TrashIcon aria-hidden="true" />
-            Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </ButtonGroup>
+          Save draft
+        </Button>
+        <ButtonGroupSeparator />
+        <Button variant="outline" size="default" disabled>
+          Publish
+        </Button>
+        <ButtonGroupSeparator />
+
+        <DropdownMenu onAction={choose}>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="More draft actions"
+              />
+            }
+          >
+            <ChevronDown aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {["Preview draft", "Discard draft"].map((action) => (
+              <DropdownMenuItem key={action} value={action}>
+                {action}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+      {selection && (
+        <output className="text-xs text-muted-foreground">
+          Selected: {selection}
+        </output>
+      )}
+    </div>
   )
 }

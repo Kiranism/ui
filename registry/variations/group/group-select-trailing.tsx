@@ -5,38 +5,38 @@
  */
 "use client"
 
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { ButtonGroup } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
 import {
   Select,
-  SelectItem,
-  SelectContent,
   SelectTrigger,
   SelectValue,
+  SelectContent,
+  SelectItem,
 } from "@/components/ui/select"
 
-const domains = [
-  { label: ".com", value: "com" },
-  { label: ".org", value: "org" },
-  { label: ".net", value: "net" },
-]
-
-export default function Particle() {
+const choices = [".dev", ".app", ".io", ".org"].map((value) => ({
+  value,
+  label: value,
+}))
+export default function DomainFinder() {
   return (
-    <ButtonGroup aria-label="Domain input">
-      <Input aria-label="Domain name" placeholder="example" type="text" />
-      <ButtonGroupSeparator />
-      <Select defaultValue="com" items={domains}>
-        <SelectTrigger
-          aria-label="Domain extension"
-          className="min-w-none w-fit"
-        >
+    <ButtonGroup aria-label="Web address" className="w-full">
+      <Input
+        name="host"
+        aria-label="Host name"
+        autoCapitalize="none"
+        placeholder="studio"
+        spellCheck={false}
+      />
+      <Select items={choices} defaultValue={choices[0].value} name="trailing">
+        <SelectTrigger className="w-fit" aria-label="Domain extension">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {domains.map(({ label, value }) => (
-            <SelectItem key={value} value={value}>
-              {label}
+          {choices.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
             </SelectItem>
           ))}
         </SelectContent>

@@ -5,20 +5,24 @@
  */
 "use client"
 
-import { SearchIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { Building2 } from "lucide-react"
 
-export default function Particle() {
+export default function WorkspaceName() {
   return (
     <InputGroup>
-      <InputGroupInput aria-label="Search" placeholder="Search" type="search" />
-      <InputGroupAddon>
-        <SearchIcon aria-hidden="true" />
+      <InputGroupAddon align="inline-start">
+        <Building2 aria-hidden="true" />
       </InputGroupAddon>
+      <InputGroupInput
+        type="text"
+        aria-label="Workspace name"
+        placeholder="Northwind Studio"
+      />
     </InputGroup>
   )
 }

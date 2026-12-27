@@ -6,67 +6,58 @@
 "use client"
 
 import { useState } from "react"
-import { EllipsisIcon } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   InputGroup,
-  InputGroupAddon,
   InputGroupInput,
+  InputGroupAddon,
 } from "@/registry/components/input-group-control"
 import {
   DropdownMenu,
-  DropdownMenuItem,
   DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
-  const [email, setEmail] = useState("hello@example.com")
-  const [status, setStatus] = useState("")
+const contacts = ["billing@studio.test", "accounts@studio.test"]
+export default function PrimaryContact() {
+  const [active, setActive] = useState(contacts[0])
   return (
-    <div className="grid w-full max-w-sm gap-2">
-      <InputGroup>
-        <InputGroupInput
-          aria-label="Primary email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.currentTarget.value)
-            setStatus("")
-          }}
-          placeholder="Enter email"
-          type="email"
-        />
-        <InputGroupAddon align="inline-end">
-          {email && <Badge variant="secondary">Primary</Badge>}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  aria-label="Email actions"
-                  size="icon-xs"
-                  variant="ghost"
-                />
-              }
-            >
-              <EllipsisIcon />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" alignOffset={-4} sideOffset={8}>
-              <DropdownMenuItem disabled>Make Primary</DropdownMenuItem>
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={() => {
-                  setEmail("")
-                  setStatus("Primary email removed from the draft.")
-                }}
-              >
-                Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </InputGroupAddon>
-      </InputGroup>
-      <output className="text-sm text-muted-foreground">{status}</output>
-    </div>
+    <InputGroup>
+      <InputGroupInput
+        aria-label="Primary email"
+        readOnly
+        value={active}
+        type="email"
+      />
+      <InputGroupAddon align="inline-end">
+        <Badge variant="secondary">Primary</Badge>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                size="icon-xs"
+                variant="ghost"
+                aria-label="Change primary email"
+              />
+            }
+          >
+            <ChevronDown aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuRadioGroup value={active} onValueChange={setActive}>
+              {contacts.map((email) => (
+                <DropdownMenuRadioItem key={email} value={email}>
+                  {email}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </InputGroupAddon>
+    </InputGroup>
   )
 }

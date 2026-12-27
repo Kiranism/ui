@@ -14,24 +14,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
+export default function AccountOptions() {
   const [action, setAction] = useState("")
   return (
     <div className="grid w-full justify-items-center gap-2">
       <DropdownMenu onAction={setAction}>
         <DropdownMenuTrigger render={<Button variant="outline" />}>
-          Open menu
+          Account options
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem closeOnSelect value="Profile">
-            Profile
-          </DropdownMenuItem>
-          <DropdownMenuItem closeOnSelect value="Settings">
-            Settings
-          </DropdownMenuItem>
-          <DropdownMenuItem closeOnSelect value="Log out">
-            Log out
-          </DropdownMenuItem>
+          {["Manage devices", "Security settings", "Sign out"].map((label) => (
+            <DropdownMenuItem key={label} closeOnSelect value={label}>
+              {label}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
       <output className="text-xs text-muted-foreground">

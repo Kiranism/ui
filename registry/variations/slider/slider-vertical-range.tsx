@@ -7,13 +7,17 @@
 
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
+export default function TemperatureLimits() {
   return (
-    <div className="flex h-40 items-center justify-center">
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm font-medium">Temperature</span>
       <Slider
-        thumbLabels={["Minimum value", "Maximum value"]}
-        defaultValue={[25, 75]}
         orientation="vertical"
+        min={-10}
+        max={40}
+        defaultValue={[16, 24]}
+        aria-label="Temperature"
+        thumbLabels={["Start", "End"]}
       />
     </div>
   )

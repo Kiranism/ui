@@ -6,38 +6,34 @@
 "use client"
 
 import { useState } from "react"
+import { Slider } from "@/registry/components/slider-control"
 import {
   NumberInput,
   NumberInputGroup,
   NumberInputControl,
 } from "@/registry/components/number-input"
-import { Slider } from "@/registry/components/slider-control"
 
-const min = 0
-const max = 100
-
-export default function Particle() {
-  const [value, setValue] = useState(25)
-
+export default function GainSetting() {
+  const [amount, setAmount] = useState(-3)
+  const limits = { min: -12, max: 12 }
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm">Gain</span>
       <Slider
-        thumbLabels={["Slider value"]}
-        max={max}
-        min={min}
-        onValueChange={setValue}
+        {...limits}
         orientation="vertical"
-        value={value}
+        thumbLabels={["Gain"]}
+        value={amount}
+        onValueChange={setAmount}
       />
       <NumberInput
-        className="w-16"
-        max={max}
-        min={min}
-        onValueChange={(v) => setValue(v ?? min)}
-        value={value}
+        {...limits}
+        value={amount}
+        className="w-16 shrink-0"
+        onValueChange={(v) => setAmount(v ?? limits.min)}
       >
         <NumberInputGroup>
-          <NumberInputControl aria-label="Enter slider value" />
+          <NumberInputControl aria-label="Enter gain" />
         </NumberInputGroup>
       </NumberInput>
     </div>

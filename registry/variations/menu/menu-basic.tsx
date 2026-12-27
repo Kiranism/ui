@@ -6,127 +6,80 @@
 "use client"
 
 import { useState } from "react"
-import { MenuSwitchItem } from "@/registry/components/menu-switch-item"
-import {
-  PauseIcon,
-  PlayIcon,
-  SkipBackIcon,
-  SkipForwardIcon,
-  TrashIcon,
-} from "lucide-react"
+import { Headphones } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuItem,
-  DropdownMenuContent,
+  DropdownMenuShortcut,
+  DropdownMenuCheckboxItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuSub,
-  DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
-  const [action, setAction] = useState("")
+const playback = [
+  { label: "Rewind 10 seconds", hint: "J" },
+  { label: "Play or pause", hint: "K" },
+  { label: "Skip 10 seconds", hint: "L" },
+]
+export default function PodcastControls() {
+  const [lastAction, report] = useState("")
   return (
-    <div className="grid w-full justify-items-center gap-2">
-      <DropdownMenu onAction={setAction}>
+    <div className="grid justify-items-center gap-2">
+      <DropdownMenu onAction={report}>
         <DropdownMenuTrigger render={<Button variant="outline" />}>
-          Open menu
+          <Headphones aria-hidden="true" />
+          Episode controls
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent className="w-56">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Playback</DropdownMenuLabel>
-            <DropdownMenuItem value="Play">
-              <PlayIcon aria-hidden="true" />
-              Play
-              <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled value="Pause">
-              <PauseIcon aria-hidden="true" />
-              Pause
-              <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem value="Previous">
-              <SkipBackIcon aria-hidden="true" />
-              Previous
-              <DropdownMenuShortcut>⌘[</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem value="Next">
-              <SkipForwardIcon aria-hidden="true" />
-              Next
-              <DropdownMenuShortcut>⌘]</DropdownMenuShortcut>
-            </DropdownMenuItem>
+            <DropdownMenuLabel>Listen</DropdownMenuLabel>
+            {playback.map(({ label, hint }) => (
+              <DropdownMenuItem key={hint} value={label}>
+                {label}
+                <DropdownMenuShortcut>{hint}</DropdownMenuShortcut>
+              </DropdownMenuItem>
+            ))}
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuCheckboxItem>Shuffle</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>Repeat</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem disabled>
-            Enhanced Audio
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-            <DropdownMenuRadioGroup>
-              <DropdownMenuRadioItem value="artist">
-                Artist
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="album">Album</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="title">Title</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <MenuSwitchItem value="auto-save">Auto save</MenuSwitchItem>
-          <DropdownMenuSeparator />
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Add to Playlist</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>Add to playlist</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
-              <DropdownMenuItem value="Jazz">Jazz</DropdownMenuItem>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>Rock</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem value="Hard Rock">
-                    Hard Rock
-                  </DropdownMenuItem>
-                  <DropdownMenuItem value="Soft Rock">
-                    Soft Rock
-                  </DropdownMenuItem>
-                  <DropdownMenuItem value="Classic Rock">
-                    Classic Rock
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem value="Metal">Metal</DropdownMenuItem>
-                  <DropdownMenuItem value="Punk">Punk</DropdownMenuItem>
-                  <DropdownMenuItem value="Grunge">Grunge</DropdownMenuItem>
-                  <DropdownMenuItem value="Alternative">
-                    Alternative
-                  </DropdownMenuItem>
-                  <DropdownMenuItem value="Indie">Indie</DropdownMenuItem>
-                  <DropdownMenuItem value="Electronic">
-                    Electronic
-                  </DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuItem value="Pop">Pop</DropdownMenuItem>
+              {["Commute", "Weekend", "Research"].map((list) => (
+                <DropdownMenuItem key={list} value={"Added to " + list}>
+                  {list}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" value="Delete">
-            <TrashIcon aria-hidden="true" />
-            Delete
-            <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Playback speed</DropdownMenuLabel>
+            <DropdownMenuRadioGroup defaultValue="1">
+              {[0.75, 1, 1.5].map((speed) => (
+                <DropdownMenuRadioItem key={speed} value={String(speed)}>
+                  {speed}×
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuCheckboxItem defaultChecked>
+            Play next episode
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem>Skip silence</DropdownMenuCheckboxItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <output className="text-xs text-muted-foreground">
-        {action && `Selected: ${action}`}
-      </output>
+      {lastAction && (
+        <output className="text-sm text-muted-foreground">{lastAction}</output>
+      )}
     </div>
   )
 }

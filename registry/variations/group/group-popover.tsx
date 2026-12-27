@@ -5,43 +5,40 @@
  */
 "use client"
 
-import { ChevronDownIcon, GitForkIcon } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { useState } from "react"
+import { GitFork, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { ButtonGroup } from "@/components/ui/button-group"
 import {
   Popover,
-  PopoverDescription,
+  PopoverTrigger,
   PopoverContent,
   PopoverTitle,
-  PopoverTrigger,
+  PopoverDescription,
 } from "@/components/ui/popover"
 
-export default function Particle() {
+export default function RepositoryFork() {
+  const [copied, setCopied] = useState(false)
   return (
-    <ButtonGroup aria-label="Repository actions">
-      <Button variant="outline">
-        <GitForkIcon aria-hidden="true" />
-        Fork
-        <Badge variant="secondary">48</Badge>
+    <ButtonGroup aria-label="Fork project">
+      <Button disabled={copied} onClick={() => setCopied(true)}>
+        <GitFork aria-hidden="true" />
+        {copied ? "Fork created" : "Fork project"}
       </Button>
-      <ButtonGroupSeparator />
       <Popover>
         <PopoverTrigger
           render={
-            <Button
-              aria-label="Show existing forks"
-              size="icon"
-              variant="outline"
-            />
+            <Button size="icon" variant="outline" aria-label="Fork details" />
           }
         >
-          <ChevronDownIcon aria-hidden="true" />
+          <Info aria-hidden="true" />
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-64">
-          <PopoverTitle className="text-base">Existing forks</PopoverTitle>
+        <PopoverContent className="w-60">
+          <PopoverTitle>Personal workspace</PopoverTitle>
           <PopoverDescription>
-            You don&apos;t have any forks of this repository.
+            {copied
+              ? "Your copy is ready in Personal / Studio."
+              : "This demo copies the default branch into your personal workspace."}
           </PopoverDescription>
         </PopoverContent>
       </Popover>

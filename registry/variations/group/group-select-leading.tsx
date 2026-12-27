@@ -5,40 +5,42 @@
  */
 "use client"
 
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { ButtonGroup } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
 import {
   Select,
-  SelectItem,
-  SelectContent,
   SelectTrigger,
   SelectValue,
+  SelectContent,
+  SelectItem,
 } from "@/components/ui/select"
 
-const protocols = [
-  { label: "https://", value: "https" },
-  { label: "http://", value: "http" },
-  { label: "ftp://", value: "ftp" },
-  { label: "sftp://", value: "sftp" },
-]
-
-export default function Particle() {
+const choices = ["https://", "http://", "wss://"].map((value) => ({
+  value,
+  label: value,
+}))
+export default function ServiceEndpoint() {
   return (
-    <ButtonGroup aria-label="URL input">
-      <Select defaultValue="https" items={protocols}>
-        <SelectTrigger aria-label="Protocol" className="min-w-none w-fit">
+    <ButtonGroup aria-label="Web address" className="w-full">
+      <Select items={choices} defaultValue={choices[0].value} name="leading">
+        <SelectTrigger className="w-fit" aria-label="Protocol">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {protocols.map(({ label, value }) => (
-            <SelectItem key={value} value={value}>
-              {label}
+          {choices.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
             </SelectItem>
           ))}
         </SelectContent>
       </Select>
-      <ButtonGroupSeparator />
-      <Input aria-label="IP address" placeholder="192.168.1.1" type="text" />
+      <Input
+        name="host"
+        aria-label="Host name"
+        autoCapitalize="none"
+        placeholder="status.example.org"
+        spellCheck={false}
+      />
     </ButtonGroup>
   )
 }

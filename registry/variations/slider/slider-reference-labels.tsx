@@ -5,25 +5,28 @@
  */
 "use client"
 
+import { useState } from "react"
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
+export default function StorageScale() {
+  const [level, setLevel] = useState(128)
   return (
-    <div className="w-full max-w-sm">
+    <div className="grid gap-2">
+      <div className="flex justify-between text-sm font-medium">
+        Storage<output className="tabular-nums">{level} GB</output>
+      </div>
+
       <Slider
-        thumbLabels={["Storage size in GB"]}
-        defaultValue={15}
-        max={35}
-        min={5}
+        max={256}
+        step={8}
+        thumbLabels={["Storage"]}
+        value={level}
+        onValueChange={setLevel}
       />
-      <div
-        aria-label="Storage size reference values"
-        className="mt-4 flex w-full items-center justify-between gap-1 text-xs font-medium text-muted-foreground"
-        role="group"
-      >
-        <span>5 GB</span>
-        <span>20 GB</span>
-        <span>35 GB</span>
+      <div className="flex justify-between text-xs text-muted-foreground">
+        {[0, 64, 128, 192, 256].map((n) => (
+          <span key={n}>{n} GB</span>
+        ))}
       </div>
     </div>
   )

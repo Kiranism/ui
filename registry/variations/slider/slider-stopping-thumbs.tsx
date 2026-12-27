@@ -7,12 +7,17 @@
 
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
+export default function ClipBounds() {
   return (
-    <Slider
-      thumbLabels={["Minimum value", "Maximum value"]}
-      defaultValue={[25, 75]}
-      aria-label="Range with stopping thumbs"
-    />
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm font-medium">Trim clip</span>
+      <Slider
+        min={0}
+        max={60}
+        defaultValue={[8, 46]}
+        aria-label="Trim clip"
+        thumbLabels={["Start", "End"]}
+      />
+    </div>
   )
 }

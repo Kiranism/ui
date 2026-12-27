@@ -42,7 +42,7 @@ export default function Particle() {
         </InputOTPGroup>
       </InputOTP>
       <FieldDescription id={`${id}-description`}>
-        Placeholder hints stay visible until the focused slot is active.
+        Enter the six digits from your authenticator.
       </FieldDescription>
     </Field>
   )

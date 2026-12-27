@@ -6,25 +6,20 @@
 "use client"
 
 import { useId } from "react"
-import {
-  ButtonGroup,
-  ButtonGroupSeparator,
-  ButtonGroupText,
-} from "@/components/ui/button-group"
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 
-export default function Particle() {
-  const id = useId()
+export default function ProjectDomain() {
+  const hint = useId()
   return (
-    <ButtonGroup aria-label="Domain input">
-      <Input aria-label="Domain" defaultValue="example" id={id} type="text" />
-      <ButtonGroupSeparator />
-      <ButtonGroupText
-        render={<Label aria-label="Domain suffix" htmlFor={id} />}
-      >
-        .com
-      </ButtonGroupText>
+    <ButtonGroup className="w-full" aria-label="Project domain">
+      <Input
+        aria-describedby={hint}
+        aria-label="Project domain"
+        placeholder="north"
+        inputMode="url"
+      />
+      <ButtonGroupText id={hint}>.studio</ButtonGroupText>
     </ButtonGroup>
   )
 }

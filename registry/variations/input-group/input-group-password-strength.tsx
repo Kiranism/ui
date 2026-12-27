@@ -5,122 +5,88 @@
  */
 "use client"
 
-import { CheckIcon, XIcon } from "lucide-react"
-import { useId, useState } from "react"
-import { Meter, MeterIndicator, MeterTrack } from "@ui-sdk/react/meter"
+import {
+  InputGroup,
+  InputGroupAddon,
+} from "@/registry/components/input-group-control"
+import { useState, useId } from "react"
+import { CircleCheck, CircleDashed } from "lucide-react"
+import { Meter, MeterTrack, MeterIndicator } from "@ui-sdk/react/meter"
 import { PasswordInput } from "@ui-sdk/react/password-input"
-import { InputGroup, InputGroupAddon } from "@/registry/components/input-group-control"
 import {
   PasswordInputControl,
   PasswordInputToggle,
 } from "@/registry/components/password-input"
 import { Label } from "@/components/ui/label"
 
-const requirements = [
-  { regex: /.{8,}/, text: "At least 8 characters" },
-  { regex: /[0-9]/, text: "At least 1 number" },
-  { regex: /[a-z]/, text: "At least 1 lowercase letter" },
-  { regex: /[A-Z]/, text: "At least 1 uppercase letter" },
-]
-
-export default function Particle() {
-  const id = useId()
-  const [password, setPassword] = useState("")
-  const [isVisible, setIsVisible] = useState(false)
-
-  const strength = requirements.map((req) => ({
-    met: req.regex.test(password),
-    text: req.text,
-  }))
-
-  const strengthScore = strength.filter(({ met }) => met).length
-
-  const getStrengthColor = (score: number) => {
-    if (score === 0) return "bg-border"
-    if (score <= 1) return "bg-destructive"
-    if (score <= 2) return "bg-destructive/70"
-    if (score === 3) return "bg-primary/60"
-    return "bg-primary"
-  }
-
-  const getStrengthText = (score: number) => {
-    if (score === 0) return "Enter a password"
-    if (score <= 2) return "Few requirements met"
-    if (score === 3) return "Most requirements met"
-    return "All requirements met"
-  }
-
+export default function AccountPassword() {
+  const field = useId()
+  const [secret, setSecret] = useState("")
+  const [revealed, setRevealed] = useState(false)
+  const criteria = [
+    { name: "8 characters", pass: secret.length >= 8 },
+    { name: "Uppercase", pass: /[A-Z]/.test(secret) },
+    { name: "Lowercase", pass: /[a-z]/.test(secret) },
+    { name: "Number", pass: /[0-9]/.test(secret) },
+  ]
+  const total = criteria.reduce((sum, rule) => sum + Number(rule.pass), 0)
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={id}>Password</Label>
-        <PasswordInput
-          render={<InputGroup />}
-          autoComplete="new-password"
-          value={password}
-          onValueChange={setPassword}
-          visible={isVisible}
-          onVisibleChange={setIsVisible}
+    <section className="grid w-full gap-2">
+      <div className="flex items-center justify-between">
+        <Label htmlFor={field}>Password</Label>
+        <span
+          id={field + "-summary"}
+          aria-live="polite"
+          className="text-xs text-muted-foreground"
         >
-          <PasswordInputControl
-            aria-describedby={`${id}-description`}
-            id={id}
-            data-agent-secret
-            data-slot="input-group-control"
-            placeholder="Password"
-          />
-          <InputGroupAddon align="inline-end">
-            <PasswordInputToggle
-              aria-label={isVisible ? "Hide password" : "Show password"}
-            />
-          </InputGroupAddon>
-        </PasswordInput>
+          {total} of {criteria.length} met
+        </span>
       </div>
-
-      <Meter
-        aria-label="Password strength"
-        value={strengthScore}
-        max={requirements.length}
+      <PasswordInput
+        render={<InputGroup />}
+        value={secret}
+        onValueChange={setSecret}
+        visible={revealed}
+        onVisibleChange={setRevealed}
+        autoComplete="new-password"
       >
-        <MeterTrack className="h-1 w-full overflow-hidden rounded-full bg-border">
-          <MeterIndicator
-            className={`h-full ${getStrengthColor(strengthScore)} duration-500 ease-out motion-safe:transition-[width]`}
+        <PasswordInputControl
+          id={field}
+          data-slot="input-group-control"
+          data-agent-secret
+          aria-describedby={field + "-summary " + field + "-checks"}
+          placeholder="Create a password"
+        />
+        <InputGroupAddon align="inline-end">
+          <PasswordInputToggle
+            aria-label={revealed ? "Hide password" : "Show password"}
           />
+        </InputGroupAddon>
+      </PasswordInput>
+      <Meter
+        value={total}
+        max={criteria.length}
+        aria-label="Password strength"
+      >
+        <MeterTrack className="h-1.5 overflow-hidden rounded-md bg-muted">
+          <MeterIndicator className="h-full rounded-md bg-primary motion-safe:transition-[width]" />
         </MeterTrack>
       </Meter>
-
-      <p
-        className="text-sm font-medium text-foreground"
-        id={`${id}-description`}
-      >
-        {getStrengthText(strengthScore)}. Must contain:
-      </p>
-
-      <ul aria-label="Password requirements" className="flex flex-col gap-1.5">
-        {strength.map((req) => (
-          <li className="flex items-center gap-2" key={req.text}>
-            {req.met ? (
-              <CheckIcon
-                aria-hidden="true"
-                className="size-4 text-emerald-500"
-              />
-            ) : (
-              <XIcon
-                aria-hidden="true"
-                className="size-4 text-muted-foreground/80"
-              />
-            )}
-            <span
-              className={`text-xs ${req.met ? "text-success-foreground" : "text-muted-foreground"}`}
+      <ul id={field + "-checks"} className="grid grid-cols-2 gap-1 text-xs">
+        {criteria.map(({ name, pass }) => {
+          const Icon = pass ? CircleCheck : CircleDashed
+          return (
+            <li
+              key={name}
+              className={pass ? "text-foreground" : "text-muted-foreground"}
             >
-              {req.text}
-              <span className="sr-only">
-                {req.met ? " - Requirement met" : " - Requirement not met"}
-              </span>
-            </span>
-          </li>
-        ))}
+              <Icon aria-hidden="true" className="me-1 inline size-3.5" />
+              {name}
+              <span className="sr-only">{pass ? " met" : " missing"}</span>
+            </li>
+          )
+        })}
       </ul>
-    </div>
+    </section>
   )
 }

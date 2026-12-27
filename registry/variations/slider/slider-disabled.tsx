@@ -7,6 +7,16 @@
 
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
-  return <Slider thumbLabels={["Brightness"]} defaultValue={50} disabled />
+export default function LockedLimit() {
+  return (
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm font-medium">Monthly cap</span>
+      <Slider
+        disabled
+        defaultValue={65}
+        aria-label="Monthly cap"
+        thumbLabels={["Monthly cap"]}
+      />
+    </div>
+  )
 }

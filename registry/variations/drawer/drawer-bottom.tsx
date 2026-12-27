@@ -5,34 +5,38 @@
  */
 "use client"
 
+import { Button } from "@/components/ui/button"
 import {
   Drawer,
-  DrawerClose,
-  DrawerDescription,
-  DrawerFooter,
+  DrawerTrigger,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
+  DrawerDescription,
+  DrawerClose,
 } from "@/components/ui/drawer"
 import { DrawerSurface } from "@/registry/components/drawer-surface"
-import { Button } from "@/components/ui/button"
 
-export default function Example() {
+export default function NotificationSummary() {
   return (
     <Drawer showSwipeHandle>
-      <DrawerTrigger render={<Button variant="outline" />}>
+      <DrawerTrigger render={<Button variant="secondary" />}>
         Open drawer
       </DrawerTrigger>
       <DrawerSurface>
-        <DrawerHeader className="text-center">
-          <DrawerTitle>Notifications</DrawerTitle>
-          <DrawerDescription>
-            Review and manage updates from your workspace.
-          </DrawerDescription>
-        </DrawerHeader>
-        <DrawerFooter className="items-center pt-4">
-          <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
-        </DrawerFooter>
+        <div className="mx-auto grid w-full max-w-md gap-3 px-5 pb-6">
+          <DrawerHeader>
+            <DrawerTitle>Notifications</DrawerTitle>
+            <DrawerDescription>Updates since your last visit</DrawerDescription>
+          </DrawerHeader>
+          <ul className="divide-y text-sm">
+            {["Leah requested a review", "Deployment completed"].map((item) => (
+              <li className="py-2" key={item}>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <DrawerClose render={<Button />}>Close</DrawerClose>
+        </div>
       </DrawerSurface>
     </Drawer>
   )

@@ -8,32 +8,29 @@
 import { useState } from "react"
 import { Slider } from "@/registry/components/slider-control"
 
-const min = 5
-const max = 1240
-
-export default function Particle() {
-  const [values, setValues] = useState([min, max])
-
-  const formatPrice = (price: number) =>
-    price === max
-      ? `$${price.toLocaleString("en-US")}+`
-      : `$${price.toLocaleString("en-US")}`
-
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+})
+export default function ProjectBudget() {
+  const [budget, setBudget] = useState([500, 2000])
   return (
-    <fieldset className="flex w-full flex-col gap-3">
-      <legend className="tabular-nums">
-        From {formatPrice(values[0] ?? min)} to {formatPrice(values[1] ?? max)}
-      </legend>
+    <div className="grid gap-1">
+      <div className="flex justify-between text-sm">
+        Budget
+        <output className="font-medium tabular-nums">
+          {budget.map((n) => usd.format(n)).join(" – ")}
+        </output>
+      </div>
       <Slider
-        aria-label="Price range"
+        min={0}
+        max={5000}
+        step={50}
+        value={budget}
         thumbLabels={["Minimum price", "Maximum price"]}
-        className="flex-1"
-        max={max}
-        min={min}
-        name="price-range"
-        onValueChange={setValues}
-        value={values}
+        onValueChange={setBudget}
       />
-    </fieldset>
+    </div>
   )
 }

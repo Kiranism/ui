@@ -15,17 +15,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
+export default function MenuLinksExample() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Open menu
+        Browse resources
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem render={<Link href="/docs" />}>Docs</DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/variations" />}>
-          Variations
-        </DropdownMenuItem>
+      <DropdownMenuContent className="min-w-44">
+        {[
+          ["Docs", "/docs"],
+          ["Component guides", "/docs/components/input"],
+          ["Variations", "/variations"],
+        ].map(([label, href]) => (
+          <DropdownMenuItem key={href} render={<Link href={href} />}>
+            {label}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   )

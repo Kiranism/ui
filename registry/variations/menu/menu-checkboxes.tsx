@@ -13,17 +13,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
+export default function MenuCheckboxesExample() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Open menu
+        Editor preferences
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuCheckboxItem defaultChecked>
-          Auto save
-        </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem>Notifications</DropdownMenuCheckboxItem>
+      <DropdownMenuContent className="min-w-44">
+        {["Save automatically", "Receive notifications"].map((label, index) => (
+          <DropdownMenuCheckboxItem
+            closeOnSelect={false}
+            key={label}
+            defaultChecked={index === 0}
+          >
+            {label}
+          </DropdownMenuCheckboxItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -7,11 +7,17 @@
 
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
+export default function TimeWindow() {
   return (
-    <Slider
-      thumbLabels={["Minimum value", "Maximum value"]}
-      defaultValue={[25, 75]}
-    />
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm font-medium">Available hours</span>
+      <Slider
+        min={0}
+        max={24}
+        defaultValue={[9, 17]}
+        aria-label="Available hours"
+        thumbLabels={["Start", "End"]}
+      />
+    </div>
   )
 }

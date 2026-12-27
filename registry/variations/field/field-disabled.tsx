@@ -24,7 +24,7 @@ export default function Example() {
         disabled
       />
       <FieldDescription id={hintId}>
-        This field is currently disabled.
+        Only an administrator can update this email.
       </FieldDescription>
     </Field>
   )

@@ -5,68 +5,57 @@
  */
 "use client"
 
-import { RotateCcwIcon } from "lucide-react"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { Slider } from "@/registry/components/slider-control"
 import {
   NumberInput,
   NumberInputGroup,
   NumberInputControl,
 } from "@/registry/components/number-input"
-import { Slider } from "@/registry/components/slider-control"
+import { Button } from "@/components/ui/button"
 
-const min = -10
-const max = 10
-const defaultValues = { x: 0, y: 0, z: 0 }
-const initialValues = { x: -2, y: 4, z: 2 }
-
-export default function Particle() {
-  const [values, setValues] = useState(initialValues)
-
-  const updateValue = (axis: keyof typeof values, v: number | null) => {
-    setValues((prev) => ({ ...prev, [axis]: v ?? 0 }))
-  }
-
+export default function ScenePosition() {
+  const [point, setPoint] = useState([12, -8, 0])
   return (
-    <fieldset className="flex w-full flex-col gap-4">
-      <legend>Object position</legend>
-      <div className="flex flex-col gap-2">
-        {(["x", "y", "z"] as const).map((axis) => (
-          <div className="flex items-center gap-2" key={axis}>
-            <span className="w-3 text-xs text-muted-foreground">
-              {axis.toUpperCase()}
-            </span>
-            <Slider
-              thumbLabels={[`${axis.toUpperCase()} position`]}
-              className="flex-1"
-              max={max}
-              min={min}
-              onValueChange={(v) => updateValue(axis, v)}
-              value={values[axis]}
-            />
-            <NumberInput
-              className="w-16"
-              max={max}
-              min={min}
-              onValueChange={(v) => updateValue(axis, v)}
-              value={values[axis]}
-            >
-              <NumberInputGroup>
-                <NumberInputControl
-                  aria-label={`Enter ${axis.toUpperCase()} value`}
-                />
-              </NumberInputGroup>
-            </NumberInput>
-          </div>
-        ))}
-      </div>
+    <fieldset className="grid min-w-0 gap-1">
+      <legend className="mb-1 text-sm font-medium">Object position</legend>
+      {["X", "Y", "Z"].map((axis, i) => (
+        <div
+          key={axis}
+          className="grid grid-cols-[1rem_1fr_4rem] items-center gap-3 text-xs"
+        >
+          <span>{axis}</span>
+          <Slider
+            thumbLabels={[axis + " position"]}
+            min={-50}
+            max={50}
+            value={point[i]}
+            onValueChange={(n) =>
+              setPoint(point.map((v, k) => (k === i ? n : v)))
+            }
+          />
+          <NumberInput
+            min={-50}
+            max={50}
+            value={point[i]}
+            onValueChange={(n) =>
+              setPoint(point.map((v, k) => (k === i ? (n ?? 0) : v)))
+            }
+          >
+            <NumberInputGroup>
+              <NumberInputControl aria-label={"Enter " + axis + " position"} />
+            </NumberInputGroup>
+          </NumberInput>
+        </div>
+      ))}
       <Button
-        className="w-full"
-        onClick={() => setValues(defaultValues)}
         variant="outline"
+        size="sm"
+        className="mt-2"
+        disabled={point.every((n) => n === 0)}
+        onClick={() => setPoint([0, 0, 0])}
       >
-        <RotateCcwIcon aria-hidden="true" className="-ms-1 opacity-64" />
-        Reset
+        Reset to origin
       </Button>
     </fieldset>
   )

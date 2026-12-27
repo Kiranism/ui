@@ -12,11 +12,10 @@ import {
   ContextMenuLabel,
   ContextMenuItem,
   ContextMenuContent,
-  ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
-export default function Particle() {
+export default function ContextMenuGroupLabelsExample() {
   const [action, setAction] = useState("")
   return (
     <div className="grid w-full justify-items-center gap-2">
@@ -26,20 +25,22 @@ export default function Particle() {
           aria-label="Open context actions"
           className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
         >
-          Right-click or press Shift+F10
+          Right-click for workspace actions
         </ContextMenuTrigger>
-        <ContextMenuContent>
-          <ContextMenuGroup>
-            <ContextMenuLabel>File</ContextMenuLabel>
-            <ContextMenuItem value="Rename">Rename</ContextMenuItem>
-            <ContextMenuItem value="Duplicate">Duplicate</ContextMenuItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuGroup>
-            <ContextMenuLabel>Share</ContextMenuLabel>
-            <ContextMenuItem value="Send copy">Send copy</ContextMenuItem>
-            <ContextMenuItem value="Export">Export</ContextMenuItem>
-          </ContextMenuGroup>
+        <ContextMenuContent className="min-w-44">
+          {Object.entries({
+            Workspace: ["Pin to board", "Move to backlog"],
+            Sharing: ["Invite reviewers", "Publish link"],
+          }).map(([heading, actions]) => (
+            <ContextMenuGroup key={heading}>
+              <ContextMenuLabel>{heading}</ContextMenuLabel>
+              {actions.map((action) => (
+                <ContextMenuItem key={action} value={action}>
+                  {action}
+                </ContextMenuItem>
+              ))}
+            </ContextMenuGroup>
+          ))}
         </ContextMenuContent>
       </ContextMenu>
       <output className="text-xs text-muted-foreground">

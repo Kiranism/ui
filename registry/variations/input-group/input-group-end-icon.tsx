@@ -5,20 +5,24 @@
  */
 "use client"
 
-import { MailIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { Mail } from "lucide-react"
 
-export default function Particle() {
+export default function InvoiceContact() {
   return (
     <InputGroup>
-      <InputGroupInput aria-label="Email" placeholder="Email" type="email" />
       <InputGroupAddon align="inline-end">
-        <MailIcon aria-hidden="true" />
+        <Mail aria-hidden="true" />
       </InputGroupAddon>
+      <InputGroupInput
+        type="email"
+        aria-label="Billing email"
+        placeholder="billing@example.org"
+      />
     </InputGroup>
   )
 }

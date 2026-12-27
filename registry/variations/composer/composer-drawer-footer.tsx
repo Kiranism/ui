@@ -22,11 +22,11 @@ import { Chat, ChatLog, ChatMessage } from "@/registry/components/chat"
 const people = [
   { value: "alex", label: "Alex Morgan" },
   { value: "sam", label: "Sam Rivera" },
-  { value: "taylor", label: "Taylor Kim" },
+  { value: "mina", label: "Mina Roy" },
 ]
 const actions = [
   { value: "summarize", label: "Summarize" },
-  { value: "rewrite", label: "Rewrite" },
+  { value: "extract", label: "Extract tasks" },
 ]
 const triggers: TriggerDefinition[] = [
   { char: "@", items: people },

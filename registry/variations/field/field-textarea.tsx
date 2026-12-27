@@ -20,10 +20,10 @@ export default function Example() {
         id={id}
         aria-describedby={hintId}
         maxLength={500}
-        placeholder="Tell us about yourself…"
+        placeholder="What are you working on?"
       />
       <FieldDescription id={hintId}>
-        Write a short bio. Maximum 500 characters.
+        Your profile shows up to 500 characters.
       </FieldDescription>
     </Field>
   )

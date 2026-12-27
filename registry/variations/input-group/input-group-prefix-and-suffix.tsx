@@ -12,20 +12,20 @@ import {
   InputGroupText,
 } from "@/registry/components/input-group-control"
 
-export default function Particle() {
+export default function SiteAddress() {
   return (
     <InputGroup>
-      <InputGroupInput
-        aria-label="Enter your domain"
-        className="px-0"
-        placeholder="example"
-        type="text"
-      />
-      <InputGroupAddon>
+      <InputGroupAddon align="inline-start">
         <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
+      <InputGroupInput
+        aria-label="Site name"
+        autoCapitalize="none"
+        spellCheck={false}
+        placeholder="portfolio"
+      />
       <InputGroupAddon align="inline-end">
-        <InputGroupText>.com</InputGroupText>
+        <InputGroupText>.pages.dev</InputGroupText>
       </InputGroupAddon>
     </InputGroup>
   )

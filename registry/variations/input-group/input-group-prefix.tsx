@@ -12,18 +12,18 @@ import {
   InputGroupText,
 } from "@/registry/components/input-group-control"
 
-export default function Particle() {
+export default function TeamHandle() {
   return (
     <InputGroup>
-      <InputGroupInput
-        aria-label="Set your URL"
-        className="ps-0"
-        placeholder="example"
-        type="search"
-      />
-      <InputGroupAddon>
-        <InputGroupText>i.cal.com/</InputGroupText>
+      <InputGroupAddon align="inline-start">
+        <InputGroupText>@</InputGroupText>
       </InputGroupAddon>
+      <InputGroupInput
+        aria-label="Team handle"
+        autoCapitalize="none"
+        spellCheck={false}
+        placeholder="design"
+      />
     </InputGroup>
   )
 }

@@ -14,15 +14,15 @@ import { TokenInputToken } from "@/registry/components/token-input"
 const people = [
   { value: "alex", label: "Alex Morgan" },
   { value: "sam", label: "Sam Rivera" },
-  { value: "taylor", label: "Taylor Kim" },
+  { value: "mina", label: "Mina Roy" },
 ]
 const actions = [
   { value: "summarize", label: "Summarize" },
-  { value: "rewrite", label: "Rewrite" },
+  { value: "extract", label: "Extract tasks" },
 ]
 const teams = [
   { value: "design", label: "Design team" },
-  { value: "engineering", label: "Engineering team" },
+  { value: "operations", label: "Operations team" },
 ]
 const teamIds = new Set(teams.map(({ value }) => value))
 const icons = {

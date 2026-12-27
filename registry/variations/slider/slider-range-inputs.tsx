@@ -6,64 +6,52 @@
 "use client"
 
 import { useState } from "react"
+import { Slider } from "@/registry/components/slider-control"
 import {
   NumberInput,
   NumberInputGroup,
   NumberInputControl,
 } from "@/registry/components/number-input"
-import { Slider } from "@/registry/components/slider-control"
 
-const min = 0
-const max = 50
-
-export default function Particle() {
-  const [values, setValues] = useState([0, 20])
-
-  const updateValue = (index: number, newValue: number | null) => {
-    const v = newValue ?? min
-    setValues((prev) => {
-      const next = [...prev]
-      if (index === 0) {
-        next[0] = Math.min(v, prev[1] ?? max)
-      } else {
-        next[1] = Math.max(v, prev[0] ?? min)
-      }
-      return next
-    })
-  }
-
+export default function DurationWindow() {
+  const [windowMinutes, setWindowMinutes] = useState([15, 45])
+  const [start, end] = windowMinutes
   return (
-    <div className="flex items-center gap-2">
-      <NumberInput
-        className="w-16 shrink-0"
-        max={values[1]}
-        min={min}
-        onValueChange={(v) => updateValue(0, v)}
-        value={values[0]}
-      >
-        <NumberInputGroup>
-          <NumberInputControl aria-label="Minimum value" />
-        </NumberInputGroup>
-      </NumberInput>
+    <fieldset className="grid min-w-0 gap-2">
+      <legend className="mb-2 text-sm font-medium">Duration in minutes</legend>
+      <div className="flex items-center gap-3">
+        <NumberInput
+          value={start}
+          min={0}
+          max={end}
+          onValueChange={(minutes) =>
+            setWindowMinutes([Math.min(end, minutes ?? 0), end])
+          }
+        >
+          <NumberInputGroup>
+            <NumberInputControl aria-label="Minimum minutes" />
+          </NumberInputGroup>
+        </NumberInput>
+        <span className="text-xs text-muted-foreground">to</span>
+        <NumberInput
+          value={end}
+          min={start}
+          max={120}
+          onValueChange={(minutes) =>
+            setWindowMinutes([start, Math.max(start, minutes ?? 120)])
+          }
+        >
+          <NumberInputGroup>
+            <NumberInputControl aria-label="Maximum minutes" />
+          </NumberInputGroup>
+        </NumberInput>
+      </div>
       <Slider
-        thumbLabels={["Minimum value", "Maximum value"]}
-        className="flex-1"
-        max={max}
-        min={min}
-        onValueChange={setValues}
-        value={values}
+        max={120}
+        value={windowMinutes}
+        onValueChange={setWindowMinutes}
+        thumbLabels={["Minimum duration", "Maximum duration"]}
       />
-      <NumberInput
-        className="w-16 shrink-0"
-        max={max}
-        min={values[0]}
-        onValueChange={(v) => updateValue(1, v)}
-        value={values[1]}
-      >
-        <NumberInputGroup>
-          <NumberInputControl aria-label="Maximum value" />
-        </NumberInputGroup>
-      </NumberInput>
-    </div>
+    </fieldset>
   )
 }

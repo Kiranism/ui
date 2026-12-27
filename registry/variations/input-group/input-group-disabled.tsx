@@ -5,26 +5,29 @@
  */
 "use client"
 
-import { ArrowRightIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { LockKeyhole } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-export default function Particle() {
+export default function LockedInvitation() {
   return (
     <InputGroup>
+      <InputGroupAddon>
+        <LockKeyhole aria-hidden="true" />
+      </InputGroupAddon>
       <InputGroupInput
-        aria-label="Subscribe to our newsletter"
         disabled
-        placeholder="Your best email"
         type="email"
+        aria-label="Invitation recipient"
+        placeholder="Invitations paused"
       />
       <InputGroupAddon align="inline-end">
-        <Button aria-label="Subscribe" disabled size="icon-xs" variant="ghost">
-          <ArrowRightIcon aria-hidden="true" />
+        <Button size="xs" disabled>
+          Invite
         </Button>
       </InputGroupAddon>
     </InputGroup>

@@ -5,92 +5,80 @@
  */
 "use client"
 
-import { useState } from "react"
-import { SearchIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { ButtonGroup } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
 import {
   Select,
-  SelectItem,
-  SelectContent,
   SelectTrigger,
   SelectValue,
+  SelectContent,
+  SelectItem,
 } from "@/components/ui/select"
+import { useState } from "react"
+import { Search } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-const protocols = [
-  { label: "http", value: "http" },
-  { label: "https", value: "https" },
-  { label: "http + https", value: "both" },
-]
+function AddressPart({ name, options }: { name: string; options: string[] }) {
+  return (
+    <Select
+      name={name}
+      items={options.map((label) => ({ label, value: label }))}
+      defaultValue={options[0]}
+    >
+      <SelectTrigger className="w-auto shrink-0 px-2" aria-label={name}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((part) => (
+          <SelectItem key={part} value={part}>
+            {part}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
 
-const subdomains = [
-  { label: "Subdomains", value: null },
-  { label: "www", value: "www" },
-  { label: "api", value: "api" },
-  { label: "cdn", value: "cdn" },
-]
-
-export default function Particle() {
-  const [submitted, setSubmitted] = useState("")
+export default function SiteLookup() {
+  const [result, setResult] = useState("")
   return (
     <form
-      className="grid gap-2"
+      className="grid w-full min-w-0 gap-2"
       onSubmit={(event) => {
         event.preventDefault()
-        const data = new FormData(event.currentTarget)
-        const value = String(data.get("address") ?? "").trim()
-        if (value)
-          setSubmitted(
-            [data.get("protocol") || "both", value, data.get("subdomain")]
-              .filter(Boolean)
-              .join(" · ")
-          )
+        const form = new FormData(event.currentTarget)
+        const prefix = form.get("Subdomain")
+        const host = String(form.get("host")).trim()
+        setResult(
+          host
+            ? `${form.get("Protocol")}://${prefix === "Root" ? "" : prefix + "."}${host}`
+            : ""
+        )
       }}
     >
-      <ButtonGroup aria-label="URL search">
-        <Select name="protocol" defaultValue="both" items={protocols}>
-          <SelectTrigger aria-label="Protocol" className="min-w-none w-fit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {protocols.map(({ label, value }) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <ButtonGroupSeparator />
-        <Input
-          name="address"
-          required
-          aria-label="URL"
-          className="flex-1"
-          defaultValue="example.com"
-          type="text"
+      <ButtonGroup className="w-full" aria-label="Site lookup">
+        <AddressPart name="Protocol" options={["https", "http"]} />
+        <AddressPart
+          name="Subdomain"
+          options={["Root", "docs", "app", "status"]}
         />
-        <ButtonGroupSeparator />
-        <Select name="subdomain" defaultValue={null} items={subdomains}>
-          <SelectTrigger aria-label="Subdomain" className="min-w-none w-fit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {subdomains.map(({ label, value }) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <ButtonGroupSeparator />
-        <Button type="submit" aria-label="Search" size="icon" variant="outline">
-          <SearchIcon aria-hidden="true" />
+        <Input
+          className="min-w-0 flex-1"
+          name="host"
+          aria-label="Host name"
+          placeholder="site.io"
+          required
+          defaultValue="site.io"
+        />
+        <Button type="submit" size="icon" aria-label="Search">
+          <Search aria-hidden="true" />
         </Button>
       </ButtonGroup>
-      <output className="text-sm text-muted-foreground">
-        {submitted && `Search: ${submitted}`}
-      </output>
+      {result && (
+        <output className="text-sm wrap-anywhere text-muted-foreground">
+          {result}
+        </output>
+      )}
     </form>
   )
 }

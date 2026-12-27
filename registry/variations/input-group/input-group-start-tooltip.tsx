@@ -5,43 +5,45 @@
  */
 "use client"
 
-import { InfoIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { AtSign } from "lucide-react"
 import {
   InputGroup,
-  InputGroupAddon,
   InputGroupInput,
+  InputGroupAddon,
 } from "@/registry/components/input-group-control"
+import { Button } from "@/components/ui/button"
 import {
   Tooltip,
-  TooltipContent,
   TooltipTrigger,
+  TooltipContent,
 } from "@/components/ui/tooltip"
 
-export default function Particle() {
+export default function PublicUsername() {
   return (
     <InputGroup>
-      <InputGroupAddon>
+      <InputGroupInput
+        aria-label="Public username"
+        autoComplete="username"
+        placeholder="your-handle"
+      />
+      <InputGroupAddon align="inline-start">
         <Tooltip>
           <TooltipTrigger
             render={
               <Button
-                aria-label="Username help"
                 size="icon-xs"
+                aria-label="About usernames"
                 variant="ghost"
               />
             }
           >
-            <InfoIcon />
+            <AtSign aria-hidden="true" />
           </TooltipTrigger>
-          <TooltipContent>Enter your username</TooltipContent>
+          <TooltipContent side="top">
+            Teammates can mention you with this handle.
+          </TooltipContent>
         </Tooltip>
       </InputGroupAddon>
-      <InputGroupInput
-        aria-label="Username"
-        placeholder="Username"
-        type="text"
-      />
     </InputGroup>
   )
 }

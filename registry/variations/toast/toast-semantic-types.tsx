@@ -28,7 +28,7 @@ const options = [
   {
     type: "warning",
     title: "Session expiring",
-    description: "Your session is about to expire.",
+    description: "Sign in again to keep editing.",
   },
 ] as const
 export default function Example() {

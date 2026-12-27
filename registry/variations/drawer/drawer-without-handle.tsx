@@ -5,34 +5,40 @@
  */
 "use client"
 
+import { Button } from "@/components/ui/button"
 import {
   Drawer,
-  DrawerClose,
-  DrawerDescription,
-  DrawerFooter,
+  DrawerTrigger,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
+  DrawerDescription,
+  DrawerClose,
 } from "@/components/ui/drawer"
 import { DrawerSurface } from "@/registry/components/drawer-surface"
-import { Button } from "@/components/ui/button"
 
-export default function Example() {
+export default function ReadingList() {
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>
-        Open drawer
+      <DrawerTrigger render={<Button variant="secondary" />}>
+        Saved articles
       </DrawerTrigger>
       <DrawerSurface>
-        <DrawerHeader className="text-center">
-          <DrawerTitle>Notifications</DrawerTitle>
-          <DrawerDescription>
-            Review and manage updates from your workspace.
-          </DrawerDescription>
-        </DrawerHeader>
-        <DrawerFooter className="items-center pt-4">
-          <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
-        </DrawerFooter>
+        <div className="mx-auto grid w-full max-w-md gap-3 px-5 pb-6">
+          <DrawerHeader>
+            <DrawerTitle>Reading list</DrawerTitle>
+            <DrawerDescription>Continue where you left off</DrawerDescription>
+          </DrawerHeader>
+          <ul className="divide-y text-sm">
+            {["Building a color scale", "Keyboard navigation patterns"].map(
+              (item) => (
+                <li className="py-2" key={item}>
+                  {item}
+                </li>
+              )
+            )}
+          </ul>
+          <DrawerClose render={<Button />}>Close</DrawerClose>
+        </div>
       </DrawerSurface>
     </Drawer>
   )

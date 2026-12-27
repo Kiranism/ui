@@ -37,7 +37,7 @@ export default function Example() {
         ))}
       </RadioGroup>
       <FieldDescription id={hint}>
-        Select the plan that fits your needs.
+        Choose a subscription for this workspace.
       </FieldDescription>
     </FieldSet>
   )

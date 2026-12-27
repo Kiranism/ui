@@ -25,38 +25,31 @@ import {
   TriggerMenuList,
 } from "@/registry/components/trigger-menu"
 
-const sections: {
-  type: "group"
-  label: string
-  items: { value: string; label: string; description: string }[]
-}[] = [
-  {
-    type: "group",
-    label: "Members",
-    items: [
-      { value: "alex", label: "Alex Morgan", description: "Design" },
-      { value: "sam", label: "Sam Rivera", description: "Engineering" },
-      { value: "casey", label: "Casey Chen", description: "Support" },
-    ],
-  },
-  {
-    type: "group",
-    label: "Contacts",
-    items: [
-      { value: "ben", label: "Ben Carter", description: "Client" },
-      { value: "chloe", label: "Chloe Martin", description: "Client" },
-      { value: "aiden", label: "Aiden Brooks", description: "Newsletter" },
-    ],
-  },
-  {
-    type: "group",
-    label: "Tags",
-    items: [
-      { value: "clients", label: "Clients", description: "2 people" },
-      { value: "newsletter", label: "Newsletter", description: "1 person" },
-    ],
-  },
-]
+const audiences = {
+  Editors: [
+    ["alex", "Alex Morgan", "Design"],
+    ["sam", "Sam Rivera", "Platform"],
+    ["jo", "Jo Clark", "Copy"],
+  ],
+  Reviewers: [
+    ["drew", "Drew Imani", "Publisher"],
+    ["nik", "Nik Roy", "Partner"],
+  ],
+  Tags: [
+    ["internal", "Internal review", "3 editors"],
+    ["external", "External review", "2 reviewers"],
+  ],
+}
+
+const sections = Object.entries(audiences).map(([label, people]) => ({
+  type: "group" as const,
+  label,
+  items: people.map(([value, label, description]) => ({
+    value,
+    label,
+    description,
+  })),
+}))
 
 const items = new Map(
   sections.flatMap((section) =>
@@ -134,7 +127,7 @@ export default function ContinuousMentions() {
         controller={menu}
         editorController={editor}
         triggers={triggers}
-        placeholder="Type @ to mention someone or a tag…"
+        placeholder="Use @ for reviewers or lists"
         onSuggestionSelect={(value, details) => {
           if (details.event?.shiftKey) {
             details.preventDefault()

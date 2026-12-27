@@ -14,7 +14,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
-export default function Particle() {
+export default function ContextMenuLinksExample() {
   return (
     <ContextMenu>
       <ContextMenuTrigger
@@ -22,13 +22,18 @@ export default function Particle() {
         aria-label="Open context actions"
         className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
       >
-        Right-click or press Shift+F10
+        Right-click for resources
       </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuItem render={<Link href="/docs" />}>Docs</ContextMenuItem>
-        <ContextMenuItem render={<Link href="/variations" />}>
-          Variations
-        </ContextMenuItem>
+      <ContextMenuContent className="min-w-44">
+        {[
+          ["Docs", "/docs"],
+          ["Component guides", "/docs/components/input"],
+          ["Variations", "/variations"],
+        ].map(([label, href]) => (
+          <ContextMenuItem key={href} render={<Link href={href} />}>
+            {label}
+          </ContextMenuItem>
+        ))}
       </ContextMenuContent>
     </ContextMenu>
   )

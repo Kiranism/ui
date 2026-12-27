@@ -7,8 +7,16 @@
 
 import { Slider } from "@/registry/components/slider-control"
 
-export default function Particle() {
+export default function ChannelLevel() {
   return (
-    <Slider thumbLabels={["Value"]} defaultValue={50} orientation="vertical" />
+    <div className="grid justify-items-center gap-2">
+      <span className="text-sm font-medium">Channel gain</span>
+      <Slider
+        orientation="vertical"
+        defaultValue={72}
+        aria-label="Channel gain"
+        thumbLabels={["Channel gain"]}
+      />
+    </div>
   )
 }

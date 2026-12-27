@@ -5,36 +5,34 @@
  */
 "use client"
 
-import { useState } from "react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-  InputGroupText,
 } from "@/registry/components/input-group-control"
+import { useId, useState } from "react"
 
-export default function Particle() {
-  const maxLength = 14
-  const [value, setValue] = useState("")
+const limit = 24
 
+export default function AccountHandle() {
+  const hint = useId()
+  const [username, setUsername] = useState("")
   return (
     <InputGroup>
+      <InputGroupAddon aria-hidden="true">@</InputGroupAddon>
       <InputGroupInput
+        placeholder="Choose a username"
         aria-label="Username"
-        maxLength={maxLength}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="Enter username"
-        type="text"
-        value={value}
+        aria-describedby={hint}
+        autoComplete="username"
+        maxLength={limit}
+        value={username}
+        onChange={(event) => setUsername(event.currentTarget.value)}
       />
       <InputGroupAddon align="inline-end">
-        <InputGroupText
-          aria-live="polite"
-          className="text-xs tabular-nums"
-          role="status"
-        >
-          {value.length}/{maxLength}
-        </InputGroupText>
+        <output id={hint} className="text-xs tabular-nums" aria-live="off">
+          {username.length} / {limit}
+        </output>
       </InputGroupAddon>
     </InputGroup>
   )

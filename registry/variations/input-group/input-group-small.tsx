@@ -5,20 +5,24 @@
  */
 "use client"
 
-import { SearchIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { ListFilter } from "lucide-react"
 
-export default function Particle() {
+export default function FilterIssues() {
   return (
     <InputGroup className="h-7 [&_input]:h-7">
-      <InputGroupInput aria-label="Search" placeholder="Search" type="search" />
-      <InputGroupAddon>
-        <SearchIcon aria-hidden="true" />
+      <InputGroupAddon align="inline-start">
+        <ListFilter aria-hidden="true" />
       </InputGroupAddon>
+      <InputGroupInput
+        type="search"
+        aria-label="Filter issues"
+        placeholder="Filter by title"
+      />
     </InputGroup>
   )
 }

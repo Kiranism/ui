@@ -10,11 +10,10 @@ import {
   ContextMenu,
   ContextMenuItem,
   ContextMenuContent,
-  ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
-export default function Particle() {
+export default function PageActions() {
   const [action, setAction] = useState("")
   return (
     <div className="grid w-full justify-items-center gap-2">
@@ -24,13 +23,14 @@ export default function Particle() {
           aria-label="Open context actions"
           className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
         >
-          Right-click or press Shift+F10
+          Right-click this page preview
         </ContextMenuTrigger>
         <ContextMenuContent>
-          <ContextMenuItem value="Back">Back</ContextMenuItem>
-          <ContextMenuItem value="Forward">Forward</ContextMenuItem>
-          <ContextMenuSeparator />
-          <ContextMenuItem value="Reload">Reload</ContextMenuItem>
+          {["Reload", "Open in reader", "Save offline"].map((label) => (
+            <ContextMenuItem key={label} value={label}>
+              {label}
+            </ContextMenuItem>
+          ))}
         </ContextMenuContent>
       </ContextMenu>
       <output className="text-xs text-muted-foreground">

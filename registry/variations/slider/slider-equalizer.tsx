@@ -5,33 +5,33 @@
  */
 "use client"
 
+import { useState } from "react"
 import { Slider } from "@/registry/components/slider-control"
 
-const bands = [
-  { label: "60 Hz", value: 2 },
-  { label: "250 Hz", value: 1 },
-  { label: "1k", value: -1 },
-  { label: "4k", value: -3 },
-  { label: "16k", value: 2 },
-]
-
-export default function Particle() {
+export default function TrackEqualizer() {
+  const [levels, setLevels] = useState([3, 0, -2, 1, 4])
   return (
-    <div className="flex justify-center gap-4 sm:gap-8">
-      {bands.map((band) => (
-        <div key={band.label} className="grid justify-items-center gap-2">
+    <fieldset className="grid grid-cols-5 gap-1">
+      <legend className="mb-3 text-sm font-medium">Equalizer · dB</legend>
+      {["80 Hz", "320 Hz", "1 kHz", "3 kHz", "12 kHz"].map((hz, index) => (
+        <div key={hz} className="grid justify-items-center gap-2 text-xs">
+          <output className="tabular-nums">
+            {levels[index] > 0 ? "+" : ""}
+            {levels[index]}
+          </output>
           <Slider
-            thumbLabels={[band.label]}
-            defaultValue={band.value}
-            max={5}
-            min={-5}
             orientation="vertical"
+            thumbLabels={[hz + " gain"]}
+            min={-12}
+            max={12}
+            value={levels[index]}
+            onValueChange={(gain) =>
+              setLevels(levels.map((db, i) => (i === index ? gain : db)))
+            }
           />
-          <span aria-hidden="true" className="text-xs text-muted-foreground">
-            {band.label}
-          </span>
+          <span className="text-muted-foreground">{hz}</span>
         </div>
       ))}
-    </div>
+    </fieldset>
   )
 }

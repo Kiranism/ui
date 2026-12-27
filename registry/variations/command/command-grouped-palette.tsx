@@ -31,26 +31,23 @@ const groups = [
   {
     label: "Suggestions",
     items: [
-      ["Linear", "mod+l"],
-      ["Figma", "mod+f"],
-      ["Slack", "mod+s"],
-      ["YouTube", "mod+y"],
-      ["Raycast", "mod+r"],
+      ["Inbox", "mod+i"],
+      ["Calendar", "mod+shift+d"],
+      ["Notes", "mod+shift+o"],
     ],
   },
   {
     label: "Commands",
     items: [
-      ["Clipboard History", "mod+shift+c"],
-      ["Import Extension", "mod+i"],
+      ["New reminder", "mod+shift+r"],
       ["Create Snippet", "mod+n"],
-      ["System Preferences", "mod+,"],
-      ["Window Management", "mod+shift+w"],
+      ["Invite reviewer", "mod+shift+i"],
+      ["Switch workspace", "mod+shift+k"],
     ],
   },
 ] as const
 
-export default function Particle() {
+export default function WorkspacePalette() {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState("")
   const layer = useRef<HTMLDivElement>(null)
@@ -71,7 +68,7 @@ export default function Particle() {
           render={<Button variant="outline" />}
           aria-keyshortcuts={hint.ariaKeyshortcuts}
         >
-          Open Command Palette
+          Find an app or action
           <Kbd aria-hidden="true">{hint.text}</Kbd>
         </DialogTrigger>
         <output

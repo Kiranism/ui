@@ -35,7 +35,7 @@ const fields = [
     name: "email",
     label: "Email",
     type: "email",
-    placeholder: "john@example.com",
+    placeholder: "maya@studio.test",
     message: "Enter a valid email address.",
   },
 ]

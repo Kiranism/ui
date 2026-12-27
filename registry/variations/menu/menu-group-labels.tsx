@@ -13,30 +13,31 @@ import {
   DropdownMenuLabel,
   DropdownMenuItem,
   DropdownMenuContent,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
+export default function MenuGroupLabelsExample() {
   const [action, setAction] = useState("")
   return (
     <div className="grid w-full justify-items-center gap-2">
       <DropdownMenu onAction={setAction}>
         <DropdownMenuTrigger render={<Button variant="outline" />}>
-          Open menu
+          My workspace
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Account</DropdownMenuLabel>
-            <DropdownMenuItem value="Profile">Profile</DropdownMenuItem>
-            <DropdownMenuItem value="Billing">Billing</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Support</DropdownMenuLabel>
-            <DropdownMenuItem value="Docs">Docs</DropdownMenuItem>
-            <DropdownMenuItem value="Contact">Contact</DropdownMenuItem>
-          </DropdownMenuGroup>
+        <DropdownMenuContent className="min-w-44">
+          {Object.entries({
+            Account: ["Manage profile", "View invoices"],
+            Support: ["Open a ticket", "Review requests"],
+          }).map(([heading, actions]) => (
+            <DropdownMenuGroup key={heading}>
+              <DropdownMenuLabel>{heading}</DropdownMenuLabel>
+              {actions.map((action) => (
+                <DropdownMenuItem key={action} value={action}>
+                  {action}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
       <output className="text-xs text-muted-foreground">

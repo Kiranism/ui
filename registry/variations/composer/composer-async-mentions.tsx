@@ -23,13 +23,10 @@ const normalize = (value: string) =>
 
 const directory = [
   { value: "alex", label: "Álex Morgan", team: "Design" },
-  { value: "sam", label: "Sam Rivera", team: "Engineering" },
-  { value: "taylor", label: "Taylor Kim", team: "Product" },
-  { value: "jordan", label: "Jordan Lee", team: "Marketing" },
-  { value: "casey", label: "Casey Chen", team: "Support" },
-  { value: "morgan", label: "Morgan Davis", team: "Operations" },
-  { value: "jamie", label: "Jamie Wilson", team: "Finance" },
-  { value: "riley", label: "Riley Patel", team: "Research" },
+  { value: "ines", label: "Inès Silva", team: "Accessibility" },
+  { value: "sam", label: "Sam Rivera", team: "Platform engineering" },
+  { value: "omar", label: "Omar Reid", team: "Customer success" },
+  { value: "nora", label: "Nora Iqbal", team: "Content" },
 ]
 const teamById = new Map(directory.map(({ value, team }) => [value, team]))
 const triggers: TriggerDefinition[] = [

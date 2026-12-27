@@ -6,27 +6,19 @@
 "use client"
 
 import { useId } from "react"
-import {
-  ButtonGroup,
-  ButtonGroupSeparator,
-  ButtonGroupText,
-} from "@/components/ui/button-group"
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 
-export default function Particle() {
-  const id = useId()
+export default function ServiceHost() {
+  const hint = useId()
   return (
-    <ButtonGroup aria-label="Domain input">
-      <ButtonGroupText render={<Label aria-label="Domain" htmlFor={id} />}>
-        https://
-      </ButtonGroupText>
-      <ButtonGroupSeparator />
+    <ButtonGroup className="w-full" aria-label="Service host">
+      <ButtonGroupText id={hint}>https://</ButtonGroupText>
       <Input
-        aria-label="Domain"
-        defaultValue="example.com"
-        id={id}
-        type="text"
+        aria-describedby={hint}
+        aria-label="Service host"
+        placeholder="app.example.org"
+        inputMode="url"
       />
     </ButtonGroup>
   )

@@ -29,7 +29,7 @@ export default function Example() {
     current.current = request
     setProgress(0)
     const id = toast.loading({
-      title: "Generating report…",
+      title: "Preparing the export…",
       description: "The report will be ready shortly.",
       action: {
         label: "Cancel",
@@ -55,7 +55,7 @@ export default function Example() {
       })
       if (current.current === request)
         toast.update(id, {
-          title: "Report ready",
+          title: "Export complete",
           type: "success",
           description: "The example report finished generating.",
           action: undefined,
@@ -66,7 +66,7 @@ export default function Example() {
         toast.update(id, {
           title: "Cancelled",
           type: "info",
-          description: "Report generation was cancelled.",
+          description: "You stopped the export.",
           action: undefined,
           duration: 4000,
         })

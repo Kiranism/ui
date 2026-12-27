@@ -13,20 +13,24 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Particle() {
+export default function MenuSwitchesExample() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Open menu
+        Email alerts
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <MenuSwitchItem defaultChecked value="auto-save">
-          Auto save
-        </MenuSwitchItem>
-        <MenuSwitchItem value="notifications">Notifications</MenuSwitchItem>
-        <MenuSwitchItem defaultChecked value="dark-mode">
-          Dark mode
-        </MenuSwitchItem>
+      <DropdownMenuContent className="min-w-44">
+        {["Weekly summary", "Product news", "Reply alerts"].map(
+          (label, index) => (
+            <MenuSwitchItem
+              key={label}
+              value={label}
+              defaultChecked={index === 0}
+            >
+              {label}
+            </MenuSwitchItem>
+          )
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )

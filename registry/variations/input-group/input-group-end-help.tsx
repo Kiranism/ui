@@ -5,42 +5,42 @@
  */
 "use client"
 
-import { InfoIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/registry/components/input-group-control"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import {
+  InputGroup,
+  InputGroupInput,
+  InputGroupAddon,
+} from "@/registry/components/input-group-control"
 
-export default function Particle() {
+export default function PassphraseHelp() {
   return (
     <InputGroup>
       <InputGroupInput
-        aria-label="Password"
-        placeholder="Password"
         type="password"
+        aria-label="New password"
+        minLength={12}
+        autoComplete="new-password"
+        data-agent-secret
+        placeholder="New password"
       />
       <InputGroupAddon align="inline-end">
-        <Popover openOnHover>
-          <PopoverTrigger
-            render={
-              <Button
-                aria-label="Password requirements"
-                size="icon-xs"
-                variant="ghost"
-              />
-            }
-          >
-            <InfoIcon />
+        <Popover>
+          <PopoverTrigger render={<Button variant="ghost" size="xs" />}>
+            Requirements
           </PopoverTrigger>
-          <PopoverContent aria-label="Password requirements" side="top">
-            <p>Min. 8 characters</p>
+          <PopoverContent
+            aria-label="Password requirements"
+            className="w-60 text-sm"
+          >
+            <p>
+              Use 12 or more characters. Try a phrase with several unrelated
+              words.
+            </p>
           </PopoverContent>
         </Popover>
       </InputGroupAddon>

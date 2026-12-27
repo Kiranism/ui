@@ -74,6 +74,6 @@ test("the password meter tracks requirements across visibility changes", async (
 test("pressing an input group prefix focuses its field through the SDK", async () => {
   const user = userEvent.setup()
   render(<Prefix />)
-  await user.click(screen.getByText("i.cal.com/"))
-  expect(document.activeElement).toBe(screen.getByLabelText("Set your URL"))
+  await user.click(screen.getByText("@"))
+  expect(document.activeElement).toBe(screen.getByLabelText("Team handle"))
 })

@@ -5,36 +5,35 @@
  */
 "use client"
 
-import { cn } from "@/lib/utils"
+import { useState } from "react"
 import { Slider } from "@/registry/components/slider-control"
 
-const max = 12
-const skipInterval = 2
-const ticks = [...Array(max + 1)].map((_, i) => i)
-
-export default function Particle() {
+export default function ReviewInterval() {
+  const [days, setDays] = useState(4)
   return (
-    <div className="w-full max-w-sm">
-      <Slider thumbLabels={["Value selector"]} defaultValue={5} max={max} />
+    <div className="grid gap-1">
+      <output className="text-sm">
+        Review every {days} {days === 1 ? "day" : "days"}
+      </output>
+      <Slider
+        min={1}
+        max={9}
+        value={days}
+        onValueChange={setDays}
+        thumbLabels={["Days between reviews"]}
+      />
       <div
-        aria-label="Value scale from 0 to 12"
-        className="mt-3 flex w-full items-center justify-between gap-1 px-2.5 text-xs font-medium text-muted-foreground"
-        role="group"
+        aria-hidden="true"
+        className="flex justify-between px-1 text-xs text-muted-foreground tabular-nums"
       >
-        {ticks.map((_, i) => (
-          <span
-            className="flex w-0 flex-col items-center justify-center gap-2"
-            key={String(i)}
-          >
+        {Array.from({ length: 9 }, (_, i) => (
+          <span key={i} className="grid w-2 justify-items-center gap-1">
             <span
-              className={cn(
-                "h-1 w-px bg-muted-foreground/72",
-                i % skipInterval !== 0 && "h-0.5"
-              )}
+              className={
+                i % 2 ? "h-1 w-px bg-border" : "h-2 w-px bg-foreground/60"
+              }
             />
-            <span className={cn(i % skipInterval !== 0 && "opacity-0")}>
-              {i}
-            </span>
+            {i % 2 === 0 && i + 1}
           </span>
         ))}
       </div>

@@ -32,50 +32,49 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 const groups = [
   {
-    label: "Pages",
+    label: "Workspace",
     items: [
-      ["Dashboard", "d", "dash"],
-      ["Projects", "p", "proj"],
-      ["Team", "t", "people"],
+      ["Release board", "b", "projects"],
+      ["Inbox", "i", "messages"],
+      ["Milestones", "m", "dates"],
     ],
   },
   {
-    label: "Settings",
+    label: "Collaboration",
     items: [
-      ["Profile", "p s", "prof"],
-      ["Account", "a s", "acc"],
-      ["Preferences", "p r", "pref"],
+      ["Invite people", "g i", "members"],
+      ["Share project", "g s", "access"],
+      ["Pending reviews", "g r", "feedback"],
     ],
   },
   {
-    label: "Help",
+    label: "Resources",
     items: [
-      ["Documentation", "d o", "docs"],
-      ["Support", "s u", "sup"],
-      ["Feedback", "f b", "feed"],
+      ["Quick start", "g q", "docs"],
+      ["Keyboard reference", "g k", "shortcuts"],
     ],
   },
 ] as const
 
 const guide = [
   {
-    title: "Creating projects",
-    detail:
-      "Open Projects, choose New project, then give the project a name and description.",
-  },
-  {
     title: "Team collaboration",
     detail:
-      "Use Share to invite teammates by email. You can also manage invitations in the project settings.",
+      "Choose Invite people in the release board. Enter a guest email, select Viewer and send the invitation.",
   },
   {
-    title: "Project settings",
+    title: "Guest permissions",
     detail:
-      "Open the settings menu in a project's header to review access and update the project details.",
+      "Viewers can read the board. Choose Reviewer if a guest should be able to comment.",
+  },
+  {
+    title: "Revoking access",
+    detail:
+      "Open Share project, find the guest in the members list and choose Remove access.",
   },
 ]
 
-export default function Particle() {
+export default function ReleaseAssistant() {
   const id = useId()
   const dialog = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)

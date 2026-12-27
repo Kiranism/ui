@@ -12,7 +12,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
-export default function Particle() {
+export default function ContextMenuCheckboxesExample() {
   return (
     <ContextMenu>
       <ContextMenuTrigger
@@ -20,13 +20,20 @@ export default function Particle() {
         aria-label="Open context actions"
         className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
       >
-        Right-click or press Shift+F10
+        Right-click for display options
       </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuCheckboxItem defaultChecked>
-          Show hidden files
-        </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Compact view</ContextMenuCheckboxItem>
+      <ContextMenuContent className="min-w-44">
+        {["Show thumbnails", "Show file size", "Show owner"].map(
+          (label, index) => (
+            <ContextMenuCheckboxItem
+              closeOnSelect={false}
+              key={label}
+              defaultChecked={index === 0}
+            >
+              {label}
+            </ContextMenuCheckboxItem>
+          )
+        )}
       </ContextMenuContent>
     </ContextMenu>
   )

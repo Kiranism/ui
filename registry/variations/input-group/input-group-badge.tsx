@@ -5,23 +5,19 @@
  */
 "use client"
 
-import { Badge } from "@/components/ui/badge"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { Badge } from "@/components/ui/badge"
 
-export default function Particle() {
+export default function RegionIdentifier() {
   return (
     <InputGroup>
-      <InputGroupInput
-        aria-label="Search query"
-        placeholder="Type to search…"
-        type="search"
-      />
+      <InputGroupInput readOnly aria-label="Region ID" value="eu-west-1" />
       <InputGroupAddon align="inline-end">
-        <Badge variant="secondary">Badge</Badge>
+        <Badge variant="outline">Read only</Badge>
       </InputGroupAddon>
     </InputGroup>
   )

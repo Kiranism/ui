@@ -5,68 +5,57 @@
  */
 "use client"
 
-import {
-  ArchiveIcon,
-  EditIcon,
-  EllipsisIcon,
-  FilesIcon,
-  FilmIcon,
-  ShareIcon,
-  TrashIcon,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
-  DropdownMenuItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ChevronDown } from "lucide-react"
 
-export default function Particle() {
+export default function NoteActions() {
+  const [selection, choose] = useState("")
   return (
-    <ButtonGroup aria-label="File actions">
-      <Button size="sm" variant="outline">
-        <FilesIcon aria-hidden="true" />
-        Files
-      </Button>
-      <ButtonGroupSeparator />
-      <Button size="sm" variant="outline">
-        <FilmIcon aria-hidden="true" />
-        Media
-      </Button>
-      <ButtonGroupSeparator />
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              aria-label="More file actions"
-              size="icon-sm"
-              variant="outline"
-            />
-          }
-        >
-          <EllipsisIcon aria-hidden="true" className="size-4" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem>
-            <EditIcon aria-hidden="true" />
-            Edit
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <ArchiveIcon aria-hidden="true" />
-            Archive
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <ShareIcon aria-hidden="true" />
-            Share
-          </DropdownMenuItem>
-          <DropdownMenuItem variant="destructive">
-            <TrashIcon aria-hidden="true" />
-            Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </ButtonGroup>
+    <div className="grid justify-items-center gap-2">
+      <ButtonGroup aria-label="Note actions">
+        <Button variant="outline" size="sm" onClick={() => choose("Pin")}>
+          Pin
+        </Button>
+        <ButtonGroupSeparator />
+        <Button variant="outline" size="sm" onClick={() => choose("Save")}>
+          Save
+        </Button>
+        <ButtonGroupSeparator />
+
+        <DropdownMenu onAction={choose}>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="More note actions"
+              />
+            }
+          >
+            <ChevronDown aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {["Move to notes", "Copy to draft"].map((action) => (
+              <DropdownMenuItem key={action} value={action}>
+                {action}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+      {selection && (
+        <output className="text-xs text-muted-foreground">
+          Selected: {selection}
+        </output>
+      )}
+    </div>
   )
 }

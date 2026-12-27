@@ -5,6 +5,7 @@
  */
 "use client"
 
+import { useState } from "react"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -13,21 +14,27 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
-export default function Particle() {
+export default function PreviewTheme() {
+  const [theme, setTheme] = useState("Automatic")
   return (
     <ContextMenu>
       <ContextMenuTrigger
         tabIndex={0}
-        aria-label="Open context actions"
-        className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
+        aria-label="Choose preview theme"
+        className="grid gap-1 rounded-lg border p-4"
       >
-        Right-click or press Shift+F10
+        <span>Preview · {theme}</span>
+        <span className="text-xs text-muted-foreground">
+          Right-click to change theme
+        </span>
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuRadioGroup defaultValue="system">
-          <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
+        <ContextMenuRadioGroup value={theme} onValueChange={setTheme}>
+          {["Automatic", "Light", "Dark", "High contrast"].map((option) => (
+            <ContextMenuRadioItem value={option} key={option}>
+              {option}
+            </ContextMenuRadioItem>
+          ))}
         </ContextMenuRadioGroup>
       </ContextMenuContent>
     </ContextMenu>

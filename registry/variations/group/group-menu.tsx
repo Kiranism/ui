@@ -5,47 +5,59 @@
  */
 "use client"
 
-import {
-  ChevronDownIcon,
-  DownloadIcon,
-  EditIcon,
-  ShareIcon,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
-  DropdownMenuItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ChevronDown } from "lucide-react"
 
-export default function Particle() {
+export default function SubscribeOptions() {
+  const [selection, choose] = useState("")
   return (
-    <ButtonGroup aria-label="Subscription actions">
-      <Button>Subscribe</Button>
-      <ButtonGroupSeparator className="bg-primary/72" />
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={<Button aria-label="More subscription options" size="icon" />}
+    <div className="grid justify-items-center gap-2">
+      <ButtonGroup aria-label="Subscription actions">
+        <Button
+          variant="default"
+          size="default"
+          onClick={() => choose("Subscribe")}
         >
-          <ChevronDownIcon aria-hidden="true" className="size-4" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem>
-            <ShareIcon aria-hidden="true" />
-            Share link
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <DownloadIcon aria-hidden="true" />
-            Download
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <EditIcon aria-hidden="true" />
-            Duplicate
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </ButtonGroup>
+          Subscribe
+        </Button>
+        <ButtonGroupSeparator />
+
+        <DropdownMenu onAction={choose}>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="default"
+                size="icon"
+                aria-label="More subscription actions"
+              />
+            }
+          >
+            <ChevronDown aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {["Send weekly digest", "Mute updates", "Unsubscribe"].map(
+              (action) => (
+                <DropdownMenuItem key={action} value={action}>
+                  {action}
+                </DropdownMenuItem>
+              )
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+      {selection && (
+        <output className="text-xs text-muted-foreground">
+          Selected: {selection}
+        </output>
+      )}
+    </div>
   )
 }

@@ -6,38 +6,34 @@
 "use client"
 
 import { useState } from "react"
+import { Slider } from "@/registry/components/slider-control"
 import {
   NumberInput,
   NumberInputGroup,
   NumberInputControl,
 } from "@/registry/components/number-input"
-import { Slider } from "@/registry/components/slider-control"
 
-const min = 0
-const max = 150
-
-export default function Particle() {
-  const [value, setValue] = useState(25)
-
+export default function SeatsSetting() {
+  const [amount, setAmount] = useState(8)
+  const limits = { min: 1, max: 40 }
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-3">
+      <span className="text-sm">Seats</span>
       <Slider
-        thumbLabels={["Slider value"]}
-        className="flex-1"
-        max={max}
-        min={min}
-        onValueChange={setValue}
-        value={value}
+        {...limits}
+        orientation="horizontal"
+        thumbLabels={["Seats"]}
+        value={amount}
+        onValueChange={setAmount}
       />
       <NumberInput
+        {...limits}
+        value={amount}
         className="w-16 shrink-0"
-        max={max}
-        min={min}
-        onValueChange={(v) => setValue(v ?? min)}
-        value={value}
+        onValueChange={(v) => setAmount(v ?? limits.min)}
       >
         <NumberInputGroup>
-          <NumberInputControl aria-label="Enter slider value" />
+          <NumberInputControl aria-label="Enter seats" />
         </NumberInputGroup>
       </NumberInput>
     </div>

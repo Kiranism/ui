@@ -5,20 +5,24 @@
  */
 "use client"
 
-import { SearchIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/components/input-group-control"
+import { Users } from "lucide-react"
 
-export default function Particle() {
+export default function DirectorySearch() {
   return (
-    <InputGroup className="h-10 [&_input]:h-10">
-      <InputGroupInput aria-label="Search" placeholder="Search" type="search" />
-      <InputGroupAddon>
-        <SearchIcon aria-hidden="true" />
+    <InputGroup className="h-11 [&_input]:h-full">
+      <InputGroupAddon align="inline-start">
+        <Users aria-hidden="true" />
       </InputGroupAddon>
+      <InputGroupInput
+        type="search"
+        aria-label="Search directory"
+        placeholder="Find someone on the team"
+      />
     </InputGroup>
   )
 }
