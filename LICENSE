@@ -1,13 +1,6 @@
-# Third-party notices
-
-## Lobe Icons
-
-The landing page uses the [Claude](https://lobehub.com/icons/claude), [Codex](https://lobehub.com/icons/codex), [Antigravity](https://lobehub.com/icons/antigravity), [Cursor](https://lobehub.com/icons/cursor), [Gemini](https://lobehub.com/icons/gemini) and [GitHub Copilot](https://lobehub.com/icons/githubcopilot) marks from [Lobe Icons](https://github.com/lobehub/lobe-icons). The Codex mark was converted to a transparent PNG.
-
-```text
 MIT License
 
-Copyright (c) 2023 LobeHub
+Copyright (c) 2026 Kiranism UI
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,4 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
