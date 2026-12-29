@@ -1,9 +1,17 @@
+"use client"
+
+import { lazy, Suspense } from "react"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
 import { ClientPreview } from "@/components/client-preview"
 import { cn } from "@/lib/utils"
 import { examples, type Variation } from "@/registry/__index__"
+
+// Register lazy components once so filtering never remounts an unchanged demo.
+const previews = Object.fromEntries(
+  Object.entries(examples).map(([name, load]) => [name, lazy(load)])
+)
 
 const wideComponents = new Set([
   "chat",
@@ -50,7 +58,7 @@ export function VariationBoard({
   )
 }
 
-async function VariationTile({
+function VariationTile({
   item,
   highlighted,
 }: {
@@ -59,9 +67,9 @@ async function VariationTile({
 }) {
   const isolated = isolatedComponents.has(item.component)
   const wide = wideComponents.has(item.component)
-  const load = examples[item.name]
-  if (!load) throw new Error(`[variations] Missing preview for "${item.name}"`)
-  const Preview = isolated ? undefined : (await load()).default
+  const Preview = isolated ? undefined : previews[item.name]
+  if (!isolated && !Preview)
+    throw new Error(`[variations] Missing preview for "${item.name}"`)
   const previewHref = `/variation-preview/${encodeURIComponent(item.name)}`
 
   return (
@@ -84,7 +92,9 @@ async function VariationTile({
         {Preview ? (
           <div className="flex w-full min-w-0 items-center justify-center">
             <ClientPreview>
-              <Preview />
+              <Suspense fallback={null}>
+                <Preview />
+              </Suspense>
             </ClientPreview>
           </div>
         ) : (

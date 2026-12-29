@@ -10,7 +10,9 @@ import { examples } from "@/registry/__index__"
 // show it at real desktop, tablet and phone widths.
 
 export function generateStaticParams() {
-  return expandedCatalog ? blockItems.map((item) => ({ name: item.name })) : []
+  // Next export rejects an empty list. The release guards below return
+  // notFound() for every disabled block before loading its demo.
+  return blockItems.map((item) => ({ name: item.name }))
 }
 
 export const dynamicParams = false

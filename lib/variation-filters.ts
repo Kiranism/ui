@@ -1,3 +1,5 @@
+import type { Variation } from "@/registry/__index__"
+
 type Param = string | string[] | undefined
 
 export type VariationFilters = { component?: Param; tag?: Param; q?: string }
@@ -38,4 +40,25 @@ export function galleryHref({
   if (page && page > 1) params.set("page", String(page))
   const query = params.toString()
   return query ? `/variations?${query}` : "/variations"
+}
+
+/** The variations that match both filters. */
+export function filterVariations(
+  list: readonly Variation[],
+  { component, tag, q }: VariationFilters
+) {
+  const terms = q?.toLowerCase().split(/\s+/).filter(Boolean) ?? []
+  const components = filterValues(component)
+  const tags = filterValues(tag)
+  return list.filter(
+    (item) =>
+      (!components.length || components.includes(item.component)) &&
+      (!tags.length || tags.some((value) => item.tags.includes(value))) &&
+      terms.every((term) =>
+        [item.title, item.description, item.name, ...item.tags]
+          .join(" ")
+          .toLowerCase()
+          .includes(term)
+      )
+  )
 }

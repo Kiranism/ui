@@ -41,7 +41,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col">
         <Provider>{children}</Provider>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   )

@@ -1,5 +1,6 @@
 import { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc"
-import { Tab, Tabs } from "fumadocs-ui/components/tabs"
+import { PreviewTabs } from "@/components/docs/preview-mode"
+import { Tab } from "fumadocs-ui/components/tabs"
 
 import { ClientPreview } from "@/components/client-preview"
 import { AgentPreview } from "@/components/docs/agent-preview"
@@ -10,12 +11,10 @@ import { exampleFiles, examples } from "@/registry/__index__"
 export async function ComponentPreview({
   name,
   className,
-  defaultTab = "preview",
 }: {
   /** File name in registry/examples, without the extension. */
   name: string
   className?: string
-  defaultTab?: "preview" | "code"
 }) {
   const load = examples[name]
   const file = exampleFiles[name]
@@ -42,10 +41,7 @@ export async function ComponentPreview({
   )
 
   return (
-    <Tabs
-      items={["Preview", "Code"]}
-      defaultIndex={defaultTab === "code" ? 1 : 0}
-    >
+    <PreviewTabs>
       <Tab value="Preview" className="p-0">
         <ClientPreview fallback={<div className="min-h-87.5" />}>
           {file.pro ? (
@@ -67,6 +63,6 @@ export async function ComponentPreview({
           <ServerCodeBlock lang="tsx" code={code} />
         )}
       </Tab>
-    </Tabs>
+    </PreviewTabs>
   )
 }

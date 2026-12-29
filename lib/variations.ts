@@ -1,33 +1,16 @@
 import { registryItems } from "@/lib/registry"
-import { filterValues, type VariationFilters } from "@/lib/variation-filters"
+import {
+  filterVariations,
+  type VariationFilters,
+} from "@/lib/variation-filters"
 import { variations, type Variation } from "@/registry/__index__"
 
 export {
+  filterVariations,
   galleryHref,
   readFilters,
   type VariationFilters,
 } from "@/lib/variation-filters"
-
-/** The variations that match both filters. */
-export function filterVariations(
-  list: readonly Variation[],
-  { component, tag, q }: VariationFilters
-) {
-  const terms = q?.toLowerCase().split(/\s+/).filter(Boolean) ?? []
-  const components = filterValues(component)
-  const tags = filterValues(tag)
-  return list.filter(
-    (item) =>
-      (!components.length || components.includes(item.component)) &&
-      (!tags.length || tags.some((value) => item.tags.includes(value))) &&
-      terms.every((term) =>
-        [item.title, item.description, item.name, ...item.tags]
-          .join(" ")
-          .toLowerCase()
-          .includes(term)
-      )
-  )
-}
 
 type Facet = { value: string; label: string; count: number }
 

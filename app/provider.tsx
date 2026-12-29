@@ -17,6 +17,10 @@ const SEARCH_HOT_KEYS = [
 
 export function Provider({ children }: { children: React.ReactNode }) {
   return (
-    <RootProvider search={{ hotKey: SEARCH_HOT_KEYS }}>{children}</RootProvider>
+    <RootProvider
+      search={{ hotKey: SEARCH_HOT_KEYS, options: { type: "static" } }}
+    >
+      {children}
+    </RootProvider>
   )
 }

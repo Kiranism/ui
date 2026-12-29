@@ -1,10 +1,10 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeftIcon } from "lucide-react"
 
-import { ClientPreview } from "@/components/client-preview"
-import { AgentPreviewBridge } from "@/components/docs/agent-preview"
+import { PreviewMode } from "@/components/docs/preview-mode"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { VariationInstall } from "@/components/docs/variation-install"
 import { expandedCatalog } from "@/lib/catalog-release"
@@ -14,40 +14,43 @@ import { exampleFiles, examples, variations } from "@/registry/__index__"
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
+function isPublicPreview(name: string) {
+  return (
+    exampleFiles[name]?.pro === false &&
+    (expandedCatalog ||
+      !blockItems.some((block) => name === `${block.name}-demo`))
+  )
+}
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return Object.keys(examples)
+    .filter(isPublicPreview)
+    .map((name) => ({ name }))
+}
+
 export default async function VariationPreviewPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ name: string }>
-  searchParams: Promise<{ agent?: string; inline?: string; tab?: string }>
 }) {
-  const [{ name }, query] = await Promise.all([params, searchParams])
-  if (
-    !expandedCatalog &&
-    blockItems.some((block) => name === `${block.name}-demo`)
-  )
-    notFound()
-  const item = variations.find((item) => item.name === name)
+  const { name } = await params
   const load = examples[name]
-  const agentPreview =
-    query.inline === "1" &&
-    query.agent === "1" &&
-    exampleFiles[name]?.pro === false
-  if (!load) notFound()
+  if (!load || !isPublicPreview(name)) notFound()
+  const { default: Preview } = await load()
+  const item = variations.find((item) => item.name === name)
+  return (
+    <Suspense fallback={null}>
+      <PreviewMode demo={<Preview />}>
+        {item && <VariationDetail item={item} />}
+      </PreviewMode>
+    </Suspense>
+  )
+}
 
-  if (query.inline === "1" && (item || agentPreview)) {
-    const { default: Preview } = await load()
-    return (
-      <main className="flex min-h-svh min-w-0 items-center justify-center bg-background p-2">
-        <ClientPreview>
-          <Preview />
-          {agentPreview && <AgentPreviewBridge />}
-        </ClientPreview>
-      </main>
-    )
-  }
-
-  if (!item) notFound()
+function VariationDetail({ item }: { item: (typeof variations)[number] }) {
+  const { name } = item
   const boardLink = `${galleryHref({ component: item.component })}#${encodeURIComponent(item.name)}`
 
   return (
@@ -78,10 +81,7 @@ export default async function VariationPreviewPage({
           <p className="text-sm text-muted-foreground">{item.description}</p>
         )}
       </header>
-      <ComponentPreview
-        name={name}
-        defaultTab={query.tab === "code" ? "code" : "preview"}
-      />
+      <ComponentPreview name={name} />
       <VariationInstall name={name} />
     </main>
   )
