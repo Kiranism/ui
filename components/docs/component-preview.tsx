@@ -51,7 +51,7 @@ export async function ComponentPreview({
           )}
         </ClientPreview>
       </Tab>
-      <Tab value="Code">
+      <Tab value="Code" data-copy-kind="source" data-registry-item={name}>
         {code === null ? (
           <div className="not-prose flex min-h-40 flex-col items-center justify-center gap-1 p-6 text-center text-sm">
             <p className="font-medium">Pro block</p>

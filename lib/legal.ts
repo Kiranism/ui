@@ -4,7 +4,7 @@ export type LegalPage = {
   sections: { heading: string; body: string[] }[]
 }
 
-export const LEGAL_UPDATED = "December 13, 2026"
+export const LEGAL_UPDATED = "December 29, 2026"
 
 export const LEGAL: Record<string, LegalPage> = {
   privacy: {
@@ -14,7 +14,9 @@ export const LEGAL: Record<string, LegalPage> = {
       {
         heading: "Analytics",
         body: [
-          "The site may count page views and button clicks without cookies that identify you. We don't sell data or use it for ads.",
+          "With your permission, Microsoft Clarity uses cookies, heatmaps and masked session recordings to show how people navigate this site. It receives page URLs and interaction data, including clicks, scrolls and visits to component and variation pages.",
+          "We count actions such as copying a command, selecting a package manager and running an agent demo. Our custom events exclude clipboard contents, search text, prompts, action arguments and responses. Avoid entering sensitive information in demos or URLs.",
+          "You can decline or change your choice here. Your browser stores your preference. We disable advertising storage for Clarity.",
         ],
       },
       {

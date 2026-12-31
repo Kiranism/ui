@@ -165,6 +165,13 @@ export function V1Landing({ description }: { description: string }) {
           <VariationBoard items={featuredVariations} />
         </section>
       </div>
+      {process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID && (
+        <footer className="registry-container pb-6 text-sm text-muted-foreground">
+          <Link href="/legal/privacy" className="hover:underline">
+            Privacy and analytics preferences
+          </Link>
+        </footer>
+      )}
     </main>
   )
 }

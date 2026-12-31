@@ -22,6 +22,8 @@ export function VariationInstall({ name }: { name: string }) {
             {command}
           </code>
           <CodeBlockCopyButton
+            data-copy-kind="install"
+            data-manager="npm"
             value={command}
             size="icon-sm"
             aria-label="Copy install command"
@@ -29,7 +31,10 @@ export function VariationInstall({ name }: { name: string }) {
         </div>
       </div>
       <details className="group border-t">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-medium hover:bg-muted/50 [&::-webkit-details-marker]:hidden">
+        <summary
+          data-manual=""
+          className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-medium hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
+        >
           Manual installation
           <ChevronDownIcon
             aria-hidden="true"

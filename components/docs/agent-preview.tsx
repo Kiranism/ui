@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Switch } from "@/components/ui/switch"
 
+import { usage } from "@/lib/usage"
+
 const channel = "kiranism-agent-preview"
 type Request =
   | { channel: typeof channel; type: "snapshot" }
@@ -183,6 +185,7 @@ export function AgentPreview({
   children: ReactNode
 }) {
   const frame = useRef<HTMLIFrameElement>(null)
+  const requestedAction = useRef<string | undefined>(undefined)
   const requestId = useRef(0)
   const switchId = useId()
   const panelId = useId()
@@ -208,6 +211,9 @@ export function AgentPreview({
       if (update?.channel !== channel) return
       if (update.type === "snapshot") setSnapshot(update.components)
       if (update.type === "result" && update.id === requestId.current) {
+        usage(update.error ? "agent_failure" : "agent_success", {
+          action: requestedAction.current,
+        })
         setPending(false)
         setFeedback(update.error ?? "Action completed.")
         setTrace(update.trace)
@@ -230,6 +236,7 @@ export function AgentPreview({
     const retry = window.setInterval(requestSnapshot, 500)
     const deadline = window.setTimeout(() => {
       window.clearInterval(retry)
+      usage("agent_timeout")
       setTimedOut(true)
     }, 20_000)
     return () => {
@@ -257,6 +264,8 @@ export function AgentPreview({
     if (control.confirm && !confirmed) return
     setFeedback("")
     setTrace(null)
+    requestedAction.current = action
+    usage("agent_run", { action })
     setPending(true)
     send({
       channel,
@@ -282,6 +291,7 @@ export function AgentPreview({
           checked={open}
           aria-controls={open ? panelId : undefined}
           onCheckedChange={(checked) => {
+            if (checked) usage("agent_open")
             setOpen(checked)
             setSnapshot(null)
             setTimedOut(false)
@@ -382,6 +392,7 @@ export function AgentPreview({
                   variant="outline"
                   onClick={() => {
                     setTimedOut(false)
+                    usage("agent_retry")
                     setPreviewVersion((version) => version + 1)
                   }}
                 >
@@ -585,6 +596,13 @@ function TraceCode({ label, json }: { label: string; json: string }) {
       )}
       <CodeBlockCopyButton
         className="absolute end-1.5 top-1.5"
+        data-copy-kind={
+          label === "Call"
+            ? "call"
+            : label === "Response"
+              ? "response"
+              : "snapshot"
+        }
         value={json}
         aria-label={`Copy ${label}`}
       />

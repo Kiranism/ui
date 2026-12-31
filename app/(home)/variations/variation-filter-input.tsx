@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ComboboxChipRemove, ComboboxList } from "@ui-sdk/react/combobox"
 import { SearchIcon, TagIcon, XIcon } from "lucide-react"
 
+import { usage } from "@/lib/usage"
 import { Button } from "@/components/ui/button"
 import {
   Combobox,
@@ -73,7 +74,10 @@ export function VariationFilterInput({
     startTransition(async () => {
       setSelection(next)
       if (delay) await new Promise((resolve) => setTimeout(resolve, delay))
-      if (request === revision.current) router.replace(href, { scroll: false })
+      if (request !== revision.current) return
+      if (!delay) usage("variation_filter")
+      else if (next.query.trim()) usage("variation_search")
+      router.replace(href, { scroll: false })
     })
   }
 

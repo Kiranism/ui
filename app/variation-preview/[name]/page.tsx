@@ -54,7 +54,11 @@ function VariationDetail({ item }: { item: (typeof variations)[number] }) {
   const boardLink = `${galleryHref({ component: item.component })}#${encodeURIComponent(item.name)}`
 
   return (
-    <main className="mx-auto grid w-full max-w-4xl gap-5 px-4 py-8 sm:px-6 sm:py-12">
+    <main
+      data-component-family={item.component}
+      data-registry-item={item.name}
+      className="mx-auto grid w-full max-w-4xl gap-5 px-4 py-8 sm:px-6 sm:py-12"
+    >
       <nav
         aria-label="Variation links"
         className="flex flex-wrap items-center justify-between gap-3 text-sm"

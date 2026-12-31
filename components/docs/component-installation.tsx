@@ -19,10 +19,10 @@ export function ComponentInstallation({ name, example }: InstallationProps) {
 
   return (
     <Tabs items={tabs}>
-      <Tab value="Manual">
+      <Tab value="Manual" data-registry-item={name}>
         <ManualInstallation name={name} example={example} />
       </Tab>
-      <Tab value="CLI">
+      <Tab value="CLI" data-registry-item={name}>
         <p>
           Run this command in a{" "}
           <Link href="/docs/installation#prerequisites">
@@ -69,8 +69,15 @@ export async function ManualInstallation({ name, example }: InstallationProps) {
         <p>Copy each file into your project at the path shown.</p>
         <div className="my-3 divide-y rounded-lg border">
           {files.map((file) => (
-            <details key={file.target} className="group/file min-w-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-medium hover:bg-muted/50 [&::-webkit-details-marker]:hidden">
+            <details
+              data-copy-kind="source"
+              key={file.target}
+              className="group/file min-w-0"
+            >
+              <summary
+                data-file=""
+                className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-medium hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
+              >
                 <code className="break-all">{file.target}</code>
                 <ChevronDownIcon
                   aria-hidden="true"
@@ -91,7 +98,9 @@ export async function ManualInstallation({ name, example }: InstallationProps) {
         {usage && (
           <>
             <p>Use these imports from the example.</p>
-            <ServerCodeBlock lang="tsx" code={usage} />
+            <div data-copy-kind="imports">
+              <ServerCodeBlock lang="tsx" code={usage} />
+            </div>
           </>
         )}
         <p>Adjust the import paths if your project uses a different alias.</p>

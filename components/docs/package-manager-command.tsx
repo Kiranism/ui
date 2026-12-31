@@ -27,10 +27,22 @@ export function PackageManagerCommand({
   /** `dlx` runs a package binary, `add` installs dependencies. */
   kind?: keyof typeof runners
 }) {
+  const copyKind =
+    kind === "add"
+      ? "dependency"
+      : command.startsWith("shadcn@latest add ")
+        ? "install"
+        : "command"
+
   return (
     <Tabs groupId="package-manager" persist items={[...managers]}>
       {managers.map((manager) => (
-        <Tab key={manager} value={manager}>
+        <Tab
+          key={manager}
+          value={manager}
+          data-copy-kind={copyKind}
+          data-manager={manager}
+        >
           <ServerCodeBlock
             lang="bash"
             code={`${runners[kind][manager]} ${command}`}

@@ -17,6 +17,7 @@ import {
   XIcon,
 } from "lucide-react"
 
+import { usage } from "@/lib/usage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -136,6 +137,7 @@ export function LandingAgentPreview() {
 
   async function runAction(selectedDevice = next, selectedPeriod = nextPeriod) {
     if (!bridge.current || !source || !range || run.current) return
+    usage("dashboard_run")
     const controller = new AbortController()
     run.current = controller
     const top = demo.current?.getBoundingClientRect().top
@@ -155,6 +157,13 @@ export function LandingAgentPreview() {
         { steps },
         { signal: controller.signal }
       )
+      usage(
+        controller.signal.aborted
+          ? "dashboard_stop"
+          : response.ok
+            ? "dashboard_success"
+            : "dashboard_failure"
+      )
       setTrace({
         steps,
         response,
@@ -170,6 +179,7 @@ export function LandingAgentPreview() {
           : "Couldn’t finish the report."
       )
     } catch (error) {
+      usage(controller.signal.aborted ? "dashboard_stop" : "dashboard_failure")
       setTrace({
         steps,
         response: { error: String(error) },

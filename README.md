@@ -46,6 +46,47 @@ Pages under Custom domains, then point just the `ui` CNAME at the assigned
 `pages.dev` hostname. Confirm that `/r/registry.json` returns JSON and try
 `npx shadcn@latest view https://ui.kiranism.dev/r/input-basic.json`.
 
+## Optional analytics
+
+Leave `NEXT_PUBLIC_CLARITY_PROJECT_ID` empty to disable Clarity. To enable it:
+
+1. Create a [Clarity project](https://clarity.microsoft.com/) for `https://ui.kiranism.dev`.
+2. In **Settings → Masking**, select Strict and mask the URL query parameter
+   `q` before enabling the tag. Gallery searches use this parameter. Keep
+   advertising integrations off.
+3. Set the public project ID as `NEXT_PUBLIC_CLARITY_PROJECT_ID` for the Pages
+   production build. Rebuild the site. No API key is needed.
+4. Allow analytics on the site, copy a command and inspect Smart events in
+   Clarity. Change consent at `/legal/privacy`. Embedded previews skip the tag.
+
+Use `component_view` or `variation_view` → `cli_open` or `manual_open` →
+`copy_install` or `copy_source` as a starting funnel. A variation can go
+straight to a copy. `copy_click` counts attempts. A copy event requires the
+button to enter its success state, so rapid clicks during that state count
+as attempts only. A copy does not confirm installation.
+Use `copy_dependency`, `copy_imports`, `copy_command` and `copy_snippet` to
+distinguish other documentation copies.
+
+Use Clarity's referring site, channel and UTM filters for acquisition. For
+internal navigation, `view_path` records the previous and current section
+(e.g. `gallery>variation`). `entry` is the first page observed after opting
+in. `copy_path` captures the same two sections when a visitor copies source
+or an install command. These tags omit search text and page URLs.
+
+For confirmed command and source copies, `copied_component` groups related
+items across docs and variations, and `copied_item` identifies the exact
+registry item. Filter with `component_copy=input:install` or
+`item_copy=input-basic:source` to keep the copy kind tied to its target.
+Tags filter sessions. Repeated copies in one session may share a tag.
+Use the copy events for totals.
+
+Filter by the session tag `item_event` (for example `button:copy_install`)
+or `manager_event` (for example `pnpm:copy_install`). For Agent View, look at
+`agent_open`, `agent_run`, `agent_success`, `agent_failure`, `agent_timeout`
+and `copy_snapshot`, `copy_call`, `copy_response`. The `agent_action` tag pairs
+the SDK action name with its outcome. Custom events omit clipboard contents,
+prompts, choices entered into demos, search strings and trace payloads.
+
 ## Layout
 
 ```
