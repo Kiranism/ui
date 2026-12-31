@@ -1,6 +1,6 @@
 # kiranism/ui
 
-Accessible React components and variations built on [UI SDK](https://ui-sdk.dev) and styled with shadcn/ui tokens, distributed as a [shadcn registry](https://ui.shadcn.com/docs/registry) and documented with [Fumadocs](https://fumadocs.dev).
+[kiranism/ui](https://ui.kiranism.dev) is an open-source UI SDK component library for React. [UI SDK](https://ui-sdk.dev) powers the interactions and Tailwind CSS provides the styles. Try a [live variation](https://ui.kiranism.dev/variations), then use the [shadcn registry](https://ui.kiranism.dev/docs) to add its source to your project.
 
 ```bash
 npx shadcn@latest add https://ui.kiranism.dev/r/stat-card.json

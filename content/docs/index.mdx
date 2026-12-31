@@ -1,21 +1,23 @@
 ---
-title: Introduction
-description: Find React components built with UI SDK and Tailwind CSS, try agent actions in a live preview, and add editable source with the shadcn CLI.
+title: UI SDK shadcn registry
+description: Add React components and variations to your project with the shadcn CLI. Install by URL, configure the @kiranism namespace or copy the source manually.
 ---
 
 ## What is kiranism/ui?
 
-**kiranism/ui** is an open-source shadcn registry of React components and variations. [UI SDK](https://ui-sdk.dev) powers interactive controls and Tailwind CSS styles them. The CLI copies source files into your project so you can adapt the components to your app.
+**kiranism/ui** is an open-source UI SDK component library for React. [UI SDK](https://ui-sdk.dev) handles interactions and Tailwind CSS provides the styles. Each variation has its own registry URL, so you can install the exact example you tried and edit it in your project.
 
 ## How do I add a component?
 
-Start with a [shadcn project using the UI SDK base](/docs/installation). Pick a component, try its variations and use the install command on the example you want. For [Basic input](/variation-preview/input-basic), run this command.
+In a [shadcn project using the UI SDK base](/docs/installation), run this command to add [Basic input](/variation-preview/input-basic).
 
 ```bash
 npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
 ```
 
-The CLI installs the example and resolves its dependencies. To copy the files yourself, open **Manual installation** under the preview.
+With the default aliases, the CLI adds `components/input-basic.tsx` and resolves its shared `Input` dependency at `components/ui/input.tsx`. Append `--dry-run` to preview the changes before installing.
+
+For shorter commands, [configure the namespace](/docs/installation#namespace) once, then run `npx shadcn@latest add @kiranism/input-basic`. To copy both files yourself, open **Manual installation** on the [Basic input preview](/variation-preview/input-basic#installation).
 
 ## How do I choose a variation?
 

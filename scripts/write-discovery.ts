@@ -14,7 +14,7 @@ import {
   getTargetPath,
   readRegistrySource,
 } from "../lib/registry"
-import { registryItemUrl } from "../lib/site"
+import { registryItemUrl, siteConfig } from "../lib/site"
 import { exampleFiles, variations } from "../registry/__index__"
 
 function write(path: string, text: string) {
@@ -54,7 +54,7 @@ async function example(name: string) {
 
 const index = [
   "# kiranism/ui",
-  "> React components and variations for the shadcn UI SDK base, styled with Tailwind CSS. Each guide lists the exact registry name and install URL.",
+  `> ${siteConfig.description}`,
   "## Getting started",
   `- [Registry manifest](${absolute("/r/registry.json")}): All public items and dependencies.\n- [Combined docs](${absolute("/llms-full.txt")}): Component guides and variation links.\n- [Agent skill](${absolute("/.well-known/agent-skills/kiranism-ui/SKILL.md")}): Find and install an example.`,
 ]

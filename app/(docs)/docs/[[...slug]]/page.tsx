@@ -71,9 +71,7 @@ export async function generateMetadata(
 
   const title = page.url.startsWith("/docs/components/")
     ? `React ${page.data.title} · UI SDK examples and installation`
-    : page.url === "/docs"
-      ? "React component registry for UI SDK"
-      : page.data.title
+    : page.data.title
   return pageMetadata(
     page.url,
     title,

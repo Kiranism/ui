@@ -166,6 +166,9 @@ export function V1Landing({ description }: { description: string }) {
         </section>
       </div>
       <footer className="registry-container flex flex-wrap gap-x-5 gap-y-2 pb-6 text-sm text-muted-foreground">
+        <Link href="/docs" className="hover:underline">
+          Registry guide
+        </Link>
         <Link href="/docs/installation" className="hover:underline">
           Installation
         </Link>

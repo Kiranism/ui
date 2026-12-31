@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "kiranism/ui",
   description:
-    "Dashboard components built on UI SDK and styled with shadcn/ui tokens. Copy, paste, or install them with the shadcn CLI.",
+    "A UI SDK component library for React, styled with Tailwind CSS. Try accessible components in Agent View and install the source with shadcn.",
   // Canonical origin of the deployed registry. Install URLs are built from it.
   url: process.env.NEXT_PUBLIC_APP_URL ?? "https://ui.kiranism.dev",
   namespace: "@kiranism",

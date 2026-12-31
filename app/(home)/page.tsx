@@ -3,12 +3,11 @@ import { absolute, pageMetadata } from "@/lib/discovery"
 import { siteConfig } from "@/lib/site"
 import { V1Landing } from "./_components/v1-landing"
 
-const description =
-  "Accessible React components powered by UI SDK behaviors and styled with Tailwind CSS. Designed for AI-first development."
+const { description } = siteConfig
 
 export const metadata = pageMetadata(
   "/",
-  "React UI SDK Components and shadcn Registry",
+  "UI SDK Component Library for React",
   description
 )
 
