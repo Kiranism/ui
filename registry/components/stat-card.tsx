@@ -80,7 +80,7 @@ function StatCard({
             </div>
           )}
           {description && (
-            <div className="text-muted-foreground">{description}</div>
+            <div className="w-full text-muted-foreground">{description}</div>
           )}
         </CardFooter>
       )}

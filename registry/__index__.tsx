@@ -17,7 +17,10 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "alert-warning": () => import("@/registry/variations/alert/alert-warning"),
   "alert-with-actions": () => import("@/registry/variations/alert/alert-with-actions"),
   "alert-with-icon": () => import("@/registry/variations/alert/alert-with-icon"),
+  "area-chart-card-comparison": () => import("@/registry/variations/area-chart-card/area-chart-card-comparison"),
   "area-chart-card-demo": () => import("@/registry/examples/area-chart-card-demo"),
+  "area-chart-card-range": () => import("@/registry/variations/area-chart-card/area-chart-card-range"),
+  "area-chart-card-stacked": () => import("@/registry/variations/area-chart-card/area-chart-card-stacked"),
   "autocomplete-address": () => import("@/registry/variations/autocomplete/autocomplete-address"),
   "autocomplete-async": () => import("@/registry/variations/autocomplete/autocomplete-async"),
   "autocomplete-basic": () => import("@/registry/variations/autocomplete/autocomplete-basic"),
@@ -180,6 +183,7 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "checkbox-group-select-all": () => import("@/registry/variations/checkbox-group/checkbox-group-select-all"),
   "collapsible-details": () => import("@/registry/variations/collapsible/collapsible-details"),
   "color-picker-demo": () => import("@/registry/examples/color-picker-demo"),
+  "color-picker-swatches": () => import("@/registry/variations/color-picker/color-picker-swatches"),
   "combobox-auto-highlight": () => import("@/registry/variations/combobox/combobox-auto-highlight"),
   "combobox-basic": () => import("@/registry/variations/combobox/combobox-basic"),
   "combobox-chips-with-icon": () => import("@/registry/variations/combobox/combobox-chips-with-icon"),
@@ -263,6 +267,9 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "drawer-without-handle": () => import("@/registry/variations/drawer/drawer-without-handle"),
   "empty-with-actions": () => import("@/registry/variations/empty/empty-with-actions"),
   "faceted-demo": () => import("@/registry/examples/faceted-demo"),
+  "faceted-removable-chips": () => import("@/registry/variations/faceted/faceted-removable-chips"),
+  "faceted-single": () => import("@/registry/variations/faceted/faceted-single"),
+  "faceted-with-counts": () => import("@/registry/variations/faceted/faceted-with-counts"),
   "field-autocomplete": () => import("@/registry/variations/field/field-autocomplete"),
   "field-checkbox": () => import("@/registry/variations/field/field-checkbox"),
   "field-checkbox-group": () => import("@/registry/variations/field/field-checkbox-group"),
@@ -282,7 +289,11 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "field-textarea": () => import("@/registry/variations/field/field-textarea"),
   "field-validity": () => import("@/registry/variations/field/field-validity"),
   "fieldset-billing-details": () => import("@/registry/variations/fieldset/fieldset-billing-details"),
+  "file-input-compact": () => import("@/registry/variations/file-input/file-input-compact"),
   "file-input-demo": () => import("@/registry/examples/file-input-demo"),
+  "file-input-image-gallery": () => import("@/registry/variations/file-input/file-input-image-gallery"),
+  "file-input-validation": () => import("@/registry/variations/file-input/file-input-validation"),
+  "file-preview-attachments": () => import("@/registry/variations/file-preview/file-preview-attachments"),
   "file-preview-demo": () => import("@/registry/examples/file-preview-demo"),
   "form-email-validation": () => import("@/registry/variations/form/form-email-validation"),
   "form-response-errors": () => import("@/registry/variations/form/form-response-errors"),
@@ -313,6 +324,7 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "group-trailing-text": () => import("@/registry/variations/group/group-trailing-text"),
   "group-vertical": () => import("@/registry/variations/group/group-vertical"),
   "heading-demo": () => import("@/registry/examples/heading-demo"),
+  "heading-with-action": () => import("@/registry/variations/heading/heading-with-action"),
   "help-panel-demo": () => import("@/registry/examples/help-panel-demo"),
   "image-cropper-aspect": () => import("@/registry/variations/image-cropper/image-cropper-aspect"),
   "image-cropper-avatar": () => import("@/registry/variations/image-cropper/image-cropper-avatar"),
@@ -320,7 +332,9 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "image-cropper-demo": () => import("@/registry/examples/image-cropper-demo"),
   "image-cropper-upload-dialog": () => import("@/registry/variations/image-cropper/image-cropper-upload-dialog"),
   "info-button-demo": () => import("@/registry/examples/info-button-demo"),
+  "info-button-metric": () => import("@/registry/variations/info-button/info-button-metric"),
   "infobar-demo": () => import("@/registry/examples/infobar-demo"),
+  "infobar-inspector": () => import("@/registry/variations/infobar/infobar-inspector"),
   "input-basic": () => import("@/registry/variations/input/input-basic"),
   "input-character-count": () => import("@/registry/variations/input/input-character-count"),
   "input-compact": () => import("@/registry/variations/input/input-compact"),
@@ -367,13 +381,19 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "input-with-button": () => import("@/registry/variations/input/input-with-button"),
   "input-with-label": () => import("@/registry/variations/input/input-with-label"),
   "kanban-demo": () => import("@/registry/examples/kanban-demo"),
+  "kanban-review-limit": () => import("@/registry/variations/kanban/kanban-review-limit"),
   "kbd-shortcuts": () => import("@/registry/variations/kbd/kbd-shortcuts"),
   "label-input": () => import("@/registry/variations/label/label-input"),
   "label-radio-group": () => import("@/registry/variations/label/label-radio-group"),
   "lasso-demo": () => import("@/registry/examples/lasso-demo"),
   "lasso-seats": () => import("@/registry/variations/lasso/lasso-seats"),
+  "listbox-bulk-selection": () => import("@/registry/variations/listbox/listbox-bulk-selection"),
   "listbox-demo": () => import("@/registry/examples/listbox-demo"),
+  "listbox-grouped": () => import("@/registry/variations/listbox/listbox-grouped"),
+  "listbox-horizontal": () => import("@/registry/variations/listbox/listbox-horizontal"),
+  "loading-button-cancel": () => import("@/registry/variations/loading-button/loading-button-cancel"),
   "loading-button-demo": () => import("@/registry/examples/loading-button-demo"),
+  "loading-button-retry": () => import("@/registry/variations/loading-button/loading-button-retry"),
   "menu-basic": () => import("@/registry/variations/menu/menu-basic"),
   "menu-checkboxes": () => import("@/registry/variations/menu/menu-checkboxes"),
   "menu-close-on-select": () => import("@/registry/variations/menu/menu-close-on-select"),
@@ -393,7 +413,10 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "navigation-segmented": () => import("@/registry/variations/navigation/navigation-segmented"),
   "navigation-segmented-large": () => import("@/registry/variations/navigation/navigation-segmented-large"),
   "navigation-segmented-small": () => import("@/registry/variations/navigation/navigation-segmented-small"),
+  "notification-card-archive": () => import("@/registry/variations/notification-card/notification-card-archive"),
   "notification-card-demo": () => import("@/registry/examples/notification-card-demo"),
+  "notification-card-grouped": () => import("@/registry/variations/notification-card/notification-card-grouped"),
+  "notification-card-invitation": () => import("@/registry/variations/notification-card/notification-card-invitation"),
   "notification-center-demo": () => import("@/registry/examples/notification-center-demo"),
   "notification-inbox-demo": () => import("@/registry/examples/notification-inbox-demo"),
   "number-input-basic": () => import("@/registry/variations/number-input/number-input-basic"),
@@ -461,6 +484,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "rating-sizes": () => import("@/registry/variations/rating/rating-sizes"),
   "rating-summary": () => import("@/registry/variations/rating/rating-summary"),
   "recent-sales-demo": () => import("@/registry/examples/recent-sales-demo"),
+  "recent-sales-expandable": () => import("@/registry/variations/recent-sales/recent-sales-expandable"),
+  "recent-sales-refunds": () => import("@/registry/variations/recent-sales/recent-sales-refunds"),
   "resizable-inbox": () => import("@/registry/variations/resizable/resizable-inbox"),
   "resizable-vertical": () => import("@/registry/variations/resizable/resizable-vertical"),
   "scheduler-calendar": () => import("@/registry/variations/scheduler/scheduler-calendar"),
@@ -538,7 +563,12 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "sortable-handle": () => import("@/registry/variations/sortable/sortable-handle"),
   "sortable-scroll": () => import("@/registry/variations/sortable/sortable-scroll"),
   "spinner-loading": () => import("@/registry/variations/spinner/spinner-loading"),
+  "stat-card-channel-split": () => import("@/registry/variations/stat-card/stat-card-channel-split"),
+  "stat-card-comparison": () => import("@/registry/variations/stat-card/stat-card-comparison"),
   "stat-card-demo": () => import("@/registry/examples/stat-card-demo"),
+  "stat-card-goal": () => import("@/registry/variations/stat-card/stat-card-goal"),
+  "stat-card-ranked-sources": () => import("@/registry/variations/stat-card/stat-card-ranked-sources"),
+  "stat-card-sparkline": () => import("@/registry/variations/stat-card/stat-card-sparkline"),
   "stepper-setup": () => import("@/registry/variations/stepper/stepper-setup"),
   "stepper-vertical": () => import("@/registry/variations/stepper/stepper-vertical"),
   "support-chat-demo": () => import("@/registry/examples/support-chat-demo"),
@@ -591,6 +621,7 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "textarea-send-right": () => import("@/registry/variations/textarea/textarea-send-right"),
   "textarea-two-rows": () => import("@/registry/variations/textarea/textarea-two-rows"),
   "textarea-with-label": () => import("@/registry/variations/textarea/textarea-with-label"),
+  "theme-toggle-appearance": () => import("@/registry/variations/theme-toggle/theme-toggle-appearance"),
   "theme-toggle-demo": () => import("@/registry/examples/theme-toggle-demo"),
   "time-input-clock": () => import("@/registry/variations/time-input/time-input-clock"),
   "time-input-demo": () => import("@/registry/examples/time-input-demo"),
@@ -634,6 +665,9 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "toggle-small": () => import("@/registry/variations/toggle/toggle-small"),
   "toggle-with-icon": () => import("@/registry/variations/toggle/toggle-with-icon"),
   "token-input-demo": () => import("@/registry/examples/token-input-demo"),
+  "token-input-form": () => import("@/registry/variations/token-input/token-input-form"),
+  "token-input-suggestions": () => import("@/registry/variations/token-input/token-input-suggestions"),
+  "token-input-template": () => import("@/registry/variations/token-input/token-input-template"),
   "toolbar-demo": () => import("@/registry/examples/toolbar-demo"),
   "toolbar-formatting": () => import("@/registry/variations/toolbar/toolbar-formatting"),
   "tooltip-animated-formatting": () => import("@/registry/variations/tooltip/tooltip-animated-formatting"),
@@ -643,12 +677,15 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "transfer-list-permissions": () => import("@/registry/variations/transfer-list/transfer-list-permissions"),
   "transfer-list-teams": () => import("@/registry/variations/transfer-list/transfer-list-teams"),
   "tree-demo": () => import("@/registry/examples/tree-demo"),
+  "tree-permissions": () => import("@/registry/variations/tree/tree-permissions"),
+  "tree-search": () => import("@/registry/variations/tree/tree-search"),
   "trigger-menu-command-arguments": () => import("@/registry/variations/trigger-menu/trigger-menu-command-arguments"),
   "trigger-menu-demo": () => import("@/registry/examples/trigger-menu-demo"),
   "trigger-menu-mentions": () => import("@/registry/variations/trigger-menu/trigger-menu-mentions"),
   "trigger-menu-multiple-triggers": () => import("@/registry/variations/trigger-menu/trigger-menu-multiple-triggers"),
   "trigger-menu-single-line": () => import("@/registry/variations/trigger-menu/trigger-menu-single-line"),
   "trigger-menu-slash-commands": () => import("@/registry/variations/trigger-menu/trigger-menu-slash-commands"),
+  "ui-sdk-textarea-bulk-entry": () => import("@/registry/variations/ui-sdk-textarea/ui-sdk-textarea-bulk-entry"),
   "ui-sdk-textarea-demo": () => import("@/registry/examples/ui-sdk-textarea-demo"),
   "waterfall-demo": () => import("@/registry/examples/waterfall-demo"),
   "waterfall-network": () => import("@/registry/variations/waterfall/waterfall-network"),
@@ -675,7 +712,10 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "alert-warning": { path: "registry/variations/alert/alert-warning.tsx", pro: false },
   "alert-with-actions": { path: "registry/variations/alert/alert-with-actions.tsx", pro: false },
   "alert-with-icon": { path: "registry/variations/alert/alert-with-icon.tsx", pro: false },
+  "area-chart-card-comparison": { path: "registry/variations/area-chart-card/area-chart-card-comparison.tsx", pro: false },
   "area-chart-card-demo": { path: "registry/examples/area-chart-card-demo.tsx", pro: false },
+  "area-chart-card-range": { path: "registry/variations/area-chart-card/area-chart-card-range.tsx", pro: false },
+  "area-chart-card-stacked": { path: "registry/variations/area-chart-card/area-chart-card-stacked.tsx", pro: false },
   "autocomplete-address": { path: "registry/variations/autocomplete/autocomplete-address.tsx", pro: false },
   "autocomplete-async": { path: "registry/variations/autocomplete/autocomplete-async.tsx", pro: false },
   "autocomplete-basic": { path: "registry/variations/autocomplete/autocomplete-basic.tsx", pro: false },
@@ -838,6 +878,7 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "checkbox-group-select-all": { path: "registry/variations/checkbox-group/checkbox-group-select-all.tsx", pro: false },
   "collapsible-details": { path: "registry/variations/collapsible/collapsible-details.tsx", pro: false },
   "color-picker-demo": { path: "registry/examples/color-picker-demo.tsx", pro: false },
+  "color-picker-swatches": { path: "registry/variations/color-picker/color-picker-swatches.tsx", pro: false },
   "combobox-auto-highlight": { path: "registry/variations/combobox/combobox-auto-highlight.tsx", pro: false },
   "combobox-basic": { path: "registry/variations/combobox/combobox-basic.tsx", pro: false },
   "combobox-chips-with-icon": { path: "registry/variations/combobox/combobox-chips-with-icon.tsx", pro: false },
@@ -921,6 +962,9 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "drawer-without-handle": { path: "registry/variations/drawer/drawer-without-handle.tsx", pro: false },
   "empty-with-actions": { path: "registry/variations/empty/empty-with-actions.tsx", pro: false },
   "faceted-demo": { path: "registry/examples/faceted-demo.tsx", pro: false },
+  "faceted-removable-chips": { path: "registry/variations/faceted/faceted-removable-chips.tsx", pro: false },
+  "faceted-single": { path: "registry/variations/faceted/faceted-single.tsx", pro: false },
+  "faceted-with-counts": { path: "registry/variations/faceted/faceted-with-counts.tsx", pro: false },
   "field-autocomplete": { path: "registry/variations/field/field-autocomplete.tsx", pro: false },
   "field-checkbox": { path: "registry/variations/field/field-checkbox.tsx", pro: false },
   "field-checkbox-group": { path: "registry/variations/field/field-checkbox-group.tsx", pro: false },
@@ -940,7 +984,11 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "field-textarea": { path: "registry/variations/field/field-textarea.tsx", pro: false },
   "field-validity": { path: "registry/variations/field/field-validity.tsx", pro: false },
   "fieldset-billing-details": { path: "registry/variations/fieldset/fieldset-billing-details.tsx", pro: false },
+  "file-input-compact": { path: "registry/variations/file-input/file-input-compact.tsx", pro: false },
   "file-input-demo": { path: "registry/examples/file-input-demo.tsx", pro: false },
+  "file-input-image-gallery": { path: "registry/variations/file-input/file-input-image-gallery.tsx", pro: false },
+  "file-input-validation": { path: "registry/variations/file-input/file-input-validation.tsx", pro: false },
+  "file-preview-attachments": { path: "registry/variations/file-preview/file-preview-attachments.tsx", pro: false },
   "file-preview-demo": { path: "registry/examples/file-preview-demo.tsx", pro: false },
   "form-email-validation": { path: "registry/variations/form/form-email-validation.tsx", pro: false },
   "form-response-errors": { path: "registry/variations/form/form-response-errors.tsx", pro: false },
@@ -971,6 +1019,7 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "group-trailing-text": { path: "registry/variations/group/group-trailing-text.tsx", pro: false },
   "group-vertical": { path: "registry/variations/group/group-vertical.tsx", pro: false },
   "heading-demo": { path: "registry/examples/heading-demo.tsx", pro: false },
+  "heading-with-action": { path: "registry/variations/heading/heading-with-action.tsx", pro: false },
   "help-panel-demo": { path: "registry/examples/help-panel-demo.tsx", pro: false },
   "image-cropper-aspect": { path: "registry/variations/image-cropper/image-cropper-aspect.tsx", pro: false },
   "image-cropper-avatar": { path: "registry/variations/image-cropper/image-cropper-avatar.tsx", pro: false },
@@ -978,7 +1027,9 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "image-cropper-demo": { path: "registry/examples/image-cropper-demo.tsx", pro: false },
   "image-cropper-upload-dialog": { path: "registry/variations/image-cropper/image-cropper-upload-dialog.tsx", pro: false },
   "info-button-demo": { path: "registry/examples/info-button-demo.tsx", pro: false },
+  "info-button-metric": { path: "registry/variations/info-button/info-button-metric.tsx", pro: false },
   "infobar-demo": { path: "registry/examples/infobar-demo.tsx", pro: false },
+  "infobar-inspector": { path: "registry/variations/infobar/infobar-inspector.tsx", pro: false },
   "input-basic": { path: "registry/variations/input/input-basic.tsx", pro: false },
   "input-character-count": { path: "registry/variations/input/input-character-count.tsx", pro: false },
   "input-compact": { path: "registry/variations/input/input-compact.tsx", pro: false },
@@ -1025,13 +1076,19 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "input-with-button": { path: "registry/variations/input/input-with-button.tsx", pro: false },
   "input-with-label": { path: "registry/variations/input/input-with-label.tsx", pro: false },
   "kanban-demo": { path: "registry/examples/kanban-demo.tsx", pro: false },
+  "kanban-review-limit": { path: "registry/variations/kanban/kanban-review-limit.tsx", pro: false },
   "kbd-shortcuts": { path: "registry/variations/kbd/kbd-shortcuts.tsx", pro: false },
   "label-input": { path: "registry/variations/label/label-input.tsx", pro: false },
   "label-radio-group": { path: "registry/variations/label/label-radio-group.tsx", pro: false },
   "lasso-demo": { path: "registry/examples/lasso-demo.tsx", pro: false },
   "lasso-seats": { path: "registry/variations/lasso/lasso-seats.tsx", pro: false },
+  "listbox-bulk-selection": { path: "registry/variations/listbox/listbox-bulk-selection.tsx", pro: false },
   "listbox-demo": { path: "registry/examples/listbox-demo.tsx", pro: false },
+  "listbox-grouped": { path: "registry/variations/listbox/listbox-grouped.tsx", pro: false },
+  "listbox-horizontal": { path: "registry/variations/listbox/listbox-horizontal.tsx", pro: false },
+  "loading-button-cancel": { path: "registry/variations/loading-button/loading-button-cancel.tsx", pro: false },
   "loading-button-demo": { path: "registry/examples/loading-button-demo.tsx", pro: false },
+  "loading-button-retry": { path: "registry/variations/loading-button/loading-button-retry.tsx", pro: false },
   "menu-basic": { path: "registry/variations/menu/menu-basic.tsx", pro: false },
   "menu-checkboxes": { path: "registry/variations/menu/menu-checkboxes.tsx", pro: false },
   "menu-close-on-select": { path: "registry/variations/menu/menu-close-on-select.tsx", pro: false },
@@ -1051,7 +1108,10 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "navigation-segmented": { path: "registry/variations/navigation/navigation-segmented.tsx", pro: false },
   "navigation-segmented-large": { path: "registry/variations/navigation/navigation-segmented-large.tsx", pro: false },
   "navigation-segmented-small": { path: "registry/variations/navigation/navigation-segmented-small.tsx", pro: false },
+  "notification-card-archive": { path: "registry/variations/notification-card/notification-card-archive.tsx", pro: false },
   "notification-card-demo": { path: "registry/examples/notification-card-demo.tsx", pro: false },
+  "notification-card-grouped": { path: "registry/variations/notification-card/notification-card-grouped.tsx", pro: false },
+  "notification-card-invitation": { path: "registry/variations/notification-card/notification-card-invitation.tsx", pro: false },
   "notification-center-demo": { path: "registry/examples/notification-center-demo.tsx", pro: false },
   "notification-inbox-demo": { path: "registry/examples/notification-inbox-demo.tsx", pro: false },
   "number-input-basic": { path: "registry/variations/number-input/number-input-basic.tsx", pro: false },
@@ -1119,6 +1179,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "rating-sizes": { path: "registry/variations/rating/rating-sizes.tsx", pro: false },
   "rating-summary": { path: "registry/variations/rating/rating-summary.tsx", pro: false },
   "recent-sales-demo": { path: "registry/examples/recent-sales-demo.tsx", pro: false },
+  "recent-sales-expandable": { path: "registry/variations/recent-sales/recent-sales-expandable.tsx", pro: false },
+  "recent-sales-refunds": { path: "registry/variations/recent-sales/recent-sales-refunds.tsx", pro: false },
   "resizable-inbox": { path: "registry/variations/resizable/resizable-inbox.tsx", pro: false },
   "resizable-vertical": { path: "registry/variations/resizable/resizable-vertical.tsx", pro: false },
   "scheduler-calendar": { path: "registry/variations/scheduler/scheduler-calendar.tsx", pro: false },
@@ -1196,7 +1258,12 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "sortable-handle": { path: "registry/variations/sortable/sortable-handle.tsx", pro: false },
   "sortable-scroll": { path: "registry/variations/sortable/sortable-scroll.tsx", pro: false },
   "spinner-loading": { path: "registry/variations/spinner/spinner-loading.tsx", pro: false },
+  "stat-card-channel-split": { path: "registry/variations/stat-card/stat-card-channel-split.tsx", pro: false },
+  "stat-card-comparison": { path: "registry/variations/stat-card/stat-card-comparison.tsx", pro: false },
   "stat-card-demo": { path: "registry/examples/stat-card-demo.tsx", pro: false },
+  "stat-card-goal": { path: "registry/variations/stat-card/stat-card-goal.tsx", pro: false },
+  "stat-card-ranked-sources": { path: "registry/variations/stat-card/stat-card-ranked-sources.tsx", pro: false },
+  "stat-card-sparkline": { path: "registry/variations/stat-card/stat-card-sparkline.tsx", pro: false },
   "stepper-setup": { path: "registry/variations/stepper/stepper-setup.tsx", pro: false },
   "stepper-vertical": { path: "registry/variations/stepper/stepper-vertical.tsx", pro: false },
   "support-chat-demo": { path: "registry/examples/support-chat-demo.tsx", pro: false },
@@ -1249,6 +1316,7 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "textarea-send-right": { path: "registry/variations/textarea/textarea-send-right.tsx", pro: false },
   "textarea-two-rows": { path: "registry/variations/textarea/textarea-two-rows.tsx", pro: false },
   "textarea-with-label": { path: "registry/variations/textarea/textarea-with-label.tsx", pro: false },
+  "theme-toggle-appearance": { path: "registry/variations/theme-toggle/theme-toggle-appearance.tsx", pro: false },
   "theme-toggle-demo": { path: "registry/examples/theme-toggle-demo.tsx", pro: false },
   "time-input-clock": { path: "registry/variations/time-input/time-input-clock.tsx", pro: false },
   "time-input-demo": { path: "registry/examples/time-input-demo.tsx", pro: false },
@@ -1292,6 +1360,9 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "toggle-small": { path: "registry/variations/toggle/toggle-small.tsx", pro: false },
   "toggle-with-icon": { path: "registry/variations/toggle/toggle-with-icon.tsx", pro: false },
   "token-input-demo": { path: "registry/examples/token-input-demo.tsx", pro: false },
+  "token-input-form": { path: "registry/variations/token-input/token-input-form.tsx", pro: false },
+  "token-input-suggestions": { path: "registry/variations/token-input/token-input-suggestions.tsx", pro: false },
+  "token-input-template": { path: "registry/variations/token-input/token-input-template.tsx", pro: false },
   "toolbar-demo": { path: "registry/examples/toolbar-demo.tsx", pro: false },
   "toolbar-formatting": { path: "registry/variations/toolbar/toolbar-formatting.tsx", pro: false },
   "tooltip-animated-formatting": { path: "registry/variations/tooltip/tooltip-animated-formatting.tsx", pro: false },
@@ -1301,12 +1372,15 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "transfer-list-permissions": { path: "registry/variations/transfer-list/transfer-list-permissions.tsx", pro: false },
   "transfer-list-teams": { path: "registry/variations/transfer-list/transfer-list-teams.tsx", pro: false },
   "tree-demo": { path: "registry/examples/tree-demo.tsx", pro: false },
+  "tree-permissions": { path: "registry/variations/tree/tree-permissions.tsx", pro: false },
+  "tree-search": { path: "registry/variations/tree/tree-search.tsx", pro: false },
   "trigger-menu-command-arguments": { path: "registry/variations/trigger-menu/trigger-menu-command-arguments.tsx", pro: false },
   "trigger-menu-demo": { path: "registry/examples/trigger-menu-demo.tsx", pro: false },
   "trigger-menu-mentions": { path: "registry/variations/trigger-menu/trigger-menu-mentions.tsx", pro: false },
   "trigger-menu-multiple-triggers": { path: "registry/variations/trigger-menu/trigger-menu-multiple-triggers.tsx", pro: false },
   "trigger-menu-single-line": { path: "registry/variations/trigger-menu/trigger-menu-single-line.tsx", pro: false },
   "trigger-menu-slash-commands": { path: "registry/variations/trigger-menu/trigger-menu-slash-commands.tsx", pro: false },
+  "ui-sdk-textarea-bulk-entry": { path: "registry/variations/ui-sdk-textarea/ui-sdk-textarea-bulk-entry.tsx", pro: false },
   "ui-sdk-textarea-demo": { path: "registry/examples/ui-sdk-textarea-demo.tsx", pro: false },
   "waterfall-demo": { path: "registry/examples/waterfall-demo.tsx", pro: false },
   "waterfall-network": { path: "registry/variations/waterfall/waterfall-network.tsx", pro: false },
@@ -1456,6 +1530,39 @@ export const variations: Variation[] = [
     "tags": [
       "confirmation",
       "feedback"
+    ]
+  },
+  {
+    "name": "area-chart-card-comparison",
+    "title": "Weekly comparison",
+    "description": "Overlay two weeks of support tickets on the same scale with a legend and totals.",
+    "component": "area-chart-card",
+    "tags": [
+      "dashboard",
+      "chart",
+      "comparison"
+    ]
+  },
+  {
+    "name": "area-chart-card-range",
+    "title": "Orders by date range",
+    "description": "Switch between seven and fourteen days and recalculate the total for the visible dates.",
+    "component": "area-chart-card",
+    "tags": [
+      "dashboard",
+      "chart",
+      "date-range"
+    ]
+  },
+  {
+    "name": "area-chart-card-stacked",
+    "title": "Stacked subscription revenue",
+    "description": "Show how monthly recurring revenue is split between three plans with the latest total.",
+    "component": "area-chart-card",
+    "tags": [
+      "dashboard",
+      "chart",
+      "stacked"
     ]
   },
   {
@@ -3075,6 +3182,17 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "color-picker-swatches",
+    "title": "Project color presets",
+    "description": "Choose a named color from a compact palette and see it on a project marker.",
+    "component": "color-picker",
+    "tags": [
+      "swatches",
+      "settings",
+      "color"
+    ]
+  },
+  {
     "name": "combobox-auto-highlight",
     "title": "Combobox with automatic highlighting",
     "description": "Highlight the first match so Enter can choose it without an arrow key.",
@@ -3902,6 +4020,39 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "faceted-removable-chips",
+    "title": "Removable filter chips",
+    "description": "Pick multiple regions and remove individual chips without reopening the filter.",
+    "component": "faceted",
+    "tags": [
+      "filter",
+      "chips",
+      "multiple"
+    ]
+  },
+  {
+    "name": "faceted-single",
+    "title": "Single priority filter",
+    "description": "Choose a priority in a searchable popup and clear it to include all priorities.",
+    "component": "faceted",
+    "tags": [
+      "filter",
+      "search",
+      "single"
+    ]
+  },
+  {
+    "name": "faceted-with-counts",
+    "title": "Filter records with counts",
+    "description": "Show counts for each status and update the matching orders as selections change.",
+    "component": "faceted",
+    "tags": [
+      "filter",
+      "dashboard",
+      "counts"
+    ]
+  },
+  {
     "name": "field-autocomplete",
     "title": "Field with autocomplete",
     "description": "Search fruit suggestions from a labeled input with a hint.",
@@ -4089,6 +4240,50 @@ export const variations: Variation[] = [
     "tags": [
       "form",
       "billing"
+    ]
+  },
+  {
+    "name": "file-input-compact",
+    "title": "Compact single attachment",
+    "description": "Pick one file, replace it in place, or remove it before submitting.",
+    "component": "file-input",
+    "tags": [
+      "upload",
+      "compact",
+      "form"
+    ]
+  },
+  {
+    "name": "file-input-image-gallery",
+    "title": "Image gallery with previews",
+    "description": "Drop or paste images, inspect thumbnails and remove individual files before upload.",
+    "component": "file-input",
+    "tags": [
+      "upload",
+      "images",
+      "clipboard"
+    ]
+  },
+  {
+    "name": "file-input-validation",
+    "title": "PDF upload with validation",
+    "description": "Limit the number, size and type of documents and explain each rejected file.",
+    "component": "file-input",
+    "tags": [
+      "upload",
+      "validation",
+      "dropzone"
+    ]
+  },
+  {
+    "name": "file-preview-attachments",
+    "title": "Message attachments",
+    "description": "Display read-only attachments on a sent message using the inverted preview style.",
+    "component": "file-preview",
+    "tags": [
+      "attachments",
+      "chat",
+      "files"
     ]
   },
   {
@@ -4372,6 +4567,17 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "heading-with-action",
+    "title": "Page heading with an action",
+    "description": "Switch between active and archived projects and update the page summary.",
+    "component": "heading",
+    "tags": [
+      "dashboard",
+      "navigation",
+      "archive"
+    ]
+  },
+  {
     "name": "image-cropper-aspect",
     "title": "Aspect ratio presets",
     "description": "Free, square, 4:3 and 16:9, with the crop size in pixels.",
@@ -4413,6 +4619,28 @@ export const variations: Variation[] = [
       "upload",
       "settings",
       "dialog"
+    ]
+  },
+  {
+    "name": "info-button-metric",
+    "title": "Metric definition",
+    "description": "Explain how a dashboard metric is calculated without leaving the page.",
+    "component": "info-button",
+    "tags": [
+      "help",
+      "dashboard",
+      "metrics"
+    ]
+  },
+  {
+    "name": "infobar-inspector",
+    "title": "Two-view inspector",
+    "description": "Switch a side panel between file details and activity, or close the current view.",
+    "component": "infobar",
+    "tags": [
+      "details",
+      "activity",
+      "panel"
     ]
   },
   {
@@ -4866,6 +5094,17 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "kanban-review-limit",
+    "title": "Review queue with a work limit",
+    "description": "Keep a compact board within its review capacity and explain rejected moves.",
+    "component": "kanban",
+    "tags": [
+      "dashboard",
+      "capacity",
+      "workflow"
+    ]
+  },
+  {
     "name": "kbd-shortcuts",
     "title": "Keyboard shortcut display",
     "description": "Display individual keys and combinations in a shortcut reference.",
@@ -4903,6 +5142,61 @@ export const variations: Variation[] = [
     "tags": [
       "booking",
       "grid"
+    ]
+  },
+  {
+    "name": "listbox-bulk-selection",
+    "title": "Select export columns",
+    "description": "Choose a range of fields or toggle the full list with one action.",
+    "component": "listbox",
+    "tags": [
+      "multiple",
+      "export",
+      "bulk"
+    ]
+  },
+  {
+    "name": "listbox-grouped",
+    "title": "Destinations grouped by workspace",
+    "description": "Keep related folders together and let people deselect the current destination.",
+    "component": "listbox",
+    "tags": [
+      "grouped",
+      "folders",
+      "selection"
+    ]
+  },
+  {
+    "name": "listbox-horizontal",
+    "title": "Horizontal day picker",
+    "description": "Use the left and right arrow keys to pick a weekday and see available hours.",
+    "component": "listbox",
+    "tags": [
+      "horizontal",
+      "scheduling",
+      "keyboard"
+    ]
+  },
+  {
+    "name": "loading-button-cancel",
+    "title": "Cancelable export",
+    "description": "Simulate preparing a report with a separate cancel button and an announced result.",
+    "component": "loading-button",
+    "tags": [
+      "loading",
+      "cancel",
+      "export"
+    ]
+  },
+  {
+    "name": "loading-button-retry",
+    "title": "Retry a failed sync",
+    "description": "Simulate a failed request and keep the button disabled while the retry runs.",
+    "component": "loading-button",
+    "tags": [
+      "loading",
+      "retry",
+      "error"
     ]
   },
   {
@@ -5095,6 +5389,39 @@ export const variations: Variation[] = [
       "navigation",
       "links",
       "segmented"
+    ]
+  },
+  {
+    "name": "notification-card-archive",
+    "title": "Archive and restore",
+    "description": "Archive an update and offer a way to bring it back from an empty inbox.",
+    "component": "notification-card",
+    "tags": [
+      "notification",
+      "archive",
+      "empty"
+    ]
+  },
+  {
+    "name": "notification-card-grouped",
+    "title": "Notifications grouped by day",
+    "description": "Mark individual updates or the whole feed as read and track the unread total.",
+    "component": "notification-card",
+    "tags": [
+      "notification",
+      "inbox",
+      "bulk"
+    ]
+  },
+  {
+    "name": "notification-card-invitation",
+    "title": "Workspace invitation",
+    "description": "Resolve an invitation inline and replace both choices with the decision and an undo action.",
+    "component": "notification-card",
+    "tags": [
+      "notification",
+      "actions",
+      "team"
     ]
   },
   {
@@ -5702,6 +6029,28 @@ export const variations: Variation[] = [
       "dashboard",
       "reviews",
       "read-only"
+    ]
+  },
+  {
+    "name": "recent-sales-expandable",
+    "title": "Expandable sales list",
+    "description": "Keep recent customers visible and reveal the rest of the list on demand.",
+    "component": "recent-sales",
+    "tags": [
+      "dashboard",
+      "disclosure",
+      "payments"
+    ]
+  },
+  {
+    "name": "recent-sales-refunds",
+    "title": "Payments and refunds",
+    "description": "Distinguish refunds with signed amounts and calculate net receipts for the list.",
+    "component": "recent-sales",
+    "tags": [
+      "dashboard",
+      "payments",
+      "currency"
     ]
   },
   {
@@ -6460,6 +6809,61 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "stat-card-channel-split",
+    "title": "Revenue by channel",
+    "description": "Break down a compact currency total with a proportional bar and a labeled key.",
+    "component": "stat-card",
+    "tags": [
+      "dashboard",
+      "currency",
+      "breakdown"
+    ]
+  },
+  {
+    "name": "stat-card-comparison",
+    "title": "Period comparison",
+    "description": "Compare response times across two weeks and treat lower latency as an improvement.",
+    "component": "stat-card",
+    "tags": [
+      "dashboard",
+      "comparison",
+      "performance"
+    ]
+  },
+  {
+    "name": "stat-card-goal",
+    "title": "Monthly goal",
+    "description": "Show how many signups are still needed and cap the progress bar at the target.",
+    "component": "stat-card",
+    "tags": [
+      "dashboard",
+      "progress",
+      "goal"
+    ]
+  },
+  {
+    "name": "stat-card-ranked-sources",
+    "title": "Top referral sources",
+    "description": "Rank sources by visits with a mini bar list scaled to the leading source.",
+    "component": "stat-card",
+    "tags": [
+      "dashboard",
+      "traffic",
+      "ranking"
+    ]
+  },
+  {
+    "name": "stat-card-sparkline",
+    "title": "Weekly sparkline",
+    "description": "Pair the current order count with a compact line and a text summary of the week.",
+    "component": "stat-card",
+    "tags": [
+      "dashboard",
+      "orders",
+      "sparkline"
+    ]
+  },
+  {
     "name": "stepper-setup",
     "title": "Workspace setup",
     "description": "Move through three setup stages in order and keep your entries when going back.",
@@ -6960,6 +7364,17 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "theme-toggle-appearance",
+    "title": "Appearance selector",
+    "description": "Pick light, dark or system mode with next-themes and respect reduced motion.",
+    "component": "theme-toggle",
+    "tags": [
+      "theme",
+      "settings",
+      "appearance"
+    ]
+  },
+  {
     "name": "time-input-clock",
     "title": "12 and 24 hour",
     "description": "Force a clock with hourCycle; the value is always 24-hour.",
@@ -7368,6 +7783,39 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "token-input-form",
+    "title": "Submit tags in a form",
+    "description": "Read repeated values from FormData and preview the last submitted set of labels.",
+    "component": "token-input",
+    "tags": [
+      "tags",
+      "form",
+      "preview"
+    ]
+  },
+  {
+    "name": "token-input-suggestions",
+    "title": "Tags with suggestions",
+    "description": "Add a suggested topic in one click or type a custom tag and press Enter.",
+    "component": "token-input",
+    "tags": [
+      "tags",
+      "suggestions",
+      "filter"
+    ]
+  },
+  {
+    "name": "token-input-template",
+    "title": "Message template with variables",
+    "description": "Edit a message with inline variables and see the personalized text update as you type.",
+    "component": "token-input",
+    "tags": [
+      "template",
+      "variables",
+      "preview"
+    ]
+  },
+  {
     "name": "toolbar-formatting",
     "title": "Toolbar with formatting controls",
     "description": "Use alignment toggles, number-format buttons, and a font select in one toolbar.",
@@ -7430,6 +7878,28 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "tree-permissions",
+    "title": "Cascading permission checkboxes",
+    "description": "Check a module to include every permission or select individual actions and see mixed branches.",
+    "component": "tree",
+    "tags": [
+      "permissions",
+      "checkboxes",
+      "hierarchy"
+    ]
+  },
+  {
+    "name": "tree-search",
+    "title": "Search a file tree",
+    "description": "Keep matching files inside their folders and restore expanded folders when the query clears.",
+    "component": "tree",
+    "tags": [
+      "files",
+      "search",
+      "filter"
+    ]
+  },
+  {
     "name": "trigger-menu-command-arguments",
     "title": "Commands with arguments",
     "description": "/status asks for a status, then an optional time, with ghost hints at the caret.",
@@ -7482,6 +7952,17 @@ export const variations: Variation[] = [
       "editor",
       "command",
       "keyboard"
+    ]
+  },
+  {
+    "name": "ui-sdk-textarea-bulk-entry",
+    "title": "Bulk entry with duplicate detection",
+    "description": "Paste one identifier per line and preview the unique rows before importing.",
+    "component": "ui-sdk-textarea",
+    "tags": [
+      "bulk",
+      "paste",
+      "validation"
     ]
   },
   {

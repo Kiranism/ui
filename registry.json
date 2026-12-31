@@ -1980,6 +1980,73 @@
       ]
     },
     {
+      "name": "area-chart-card-comparison",
+      "type": "registry:component",
+      "title": "Weekly comparison",
+      "description": "Overlay two weeks of support tickets on the same scale with a legend and totals.",
+      "registryDependencies": [
+        "@kiranism/area-chart-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/area-chart-card/area-chart-card-comparison.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "area-chart-card",
+        "dashboard",
+        "chart",
+        "comparison"
+      ]
+    },
+    {
+      "name": "area-chart-card-range",
+      "type": "registry:component",
+      "title": "Orders by date range",
+      "description": "Switch between seven and fourteen days and recalculate the total for the visible dates.",
+      "registryDependencies": [
+        "@kiranism/area-chart-card",
+        "@kiranism/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/area-chart-card/area-chart-card-range.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "area-chart-card",
+        "dashboard",
+        "chart",
+        "date-range"
+      ]
+    },
+    {
+      "name": "area-chart-card-stacked",
+      "type": "registry:component",
+      "title": "Stacked subscription revenue",
+      "description": "Show how monthly recurring revenue is split between three plans with the latest total.",
+      "registryDependencies": [
+        "@kiranism/area-chart-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/area-chart-card/area-chart-card-stacked.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "area-chart-card",
+        "dashboard",
+        "chart",
+        "stacked"
+      ]
+    },
+    {
       "name": "autocomplete-address",
       "type": "registry:component",
       "title": "Address lookup",
@@ -5633,6 +5700,28 @@
       ]
     },
     {
+      "name": "color-picker-swatches",
+      "type": "registry:component",
+      "title": "Project color presets",
+      "description": "Choose a named color from a compact palette and see it on a project marker.",
+      "registryDependencies": [
+        "@kiranism/color-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/color-picker/color-picker-swatches.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "color-picker",
+        "swatches",
+        "settings",
+        "color"
+      ]
+    },
+    {
       "name": "combobox-auto-highlight",
       "type": "registry:component",
       "title": "Combobox with automatic highlighting",
@@ -7591,6 +7680,78 @@
       ]
     },
     {
+      "name": "faceted-removable-chips",
+      "type": "registry:component",
+      "title": "Removable filter chips",
+      "description": "Pick multiple regions and remove individual chips without reopening the filter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/faceted",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/faceted/faceted-removable-chips.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "faceted",
+        "filter",
+        "chips",
+        "multiple"
+      ]
+    },
+    {
+      "name": "faceted-single",
+      "type": "registry:component",
+      "title": "Single priority filter",
+      "description": "Choose a priority in a searchable popup and clear it to include all priorities.",
+      "registryDependencies": [
+        "@kiranism/faceted",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/faceted/faceted-single.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "faceted",
+        "filter",
+        "search",
+        "single"
+      ]
+    },
+    {
+      "name": "faceted-with-counts",
+      "type": "registry:component",
+      "title": "Filter records with counts",
+      "description": "Show counts for each status and update the matching orders as selections change.",
+      "registryDependencies": [
+        "@kiranism/faceted",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/faceted/faceted-with-counts.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "faceted",
+        "filter",
+        "dashboard",
+        "counts"
+      ]
+    },
+    {
       "name": "field-autocomplete",
       "type": "registry:component",
       "title": "Field with autocomplete",
@@ -8067,6 +8228,97 @@
         "fieldset",
         "form",
         "billing"
+      ]
+    },
+    {
+      "name": "file-input-compact",
+      "type": "registry:component",
+      "title": "Compact single attachment",
+      "description": "Pick one file, replace it in place, or remove it before submitting.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/file-input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/file-input/file-input-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "file-input",
+        "upload",
+        "compact",
+        "form"
+      ]
+    },
+    {
+      "name": "file-input-image-gallery",
+      "type": "registry:component",
+      "title": "Image gallery with previews",
+      "description": "Drop or paste images, inspect thumbnails and remove individual files before upload.",
+      "registryDependencies": [
+        "@kiranism/file-input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/file-input/file-input-image-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "file-input",
+        "upload",
+        "images",
+        "clipboard"
+      ]
+    },
+    {
+      "name": "file-input-validation",
+      "type": "registry:component",
+      "title": "PDF upload with validation",
+      "description": "Limit the number, size and type of documents and explain each rejected file.",
+      "registryDependencies": [
+        "@kiranism/file-input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/file-input/file-input-validation.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "file-input",
+        "upload",
+        "validation",
+        "dropzone"
+      ]
+    },
+    {
+      "name": "file-preview-attachments",
+      "type": "registry:component",
+      "title": "Message attachments",
+      "description": "Display read-only attachments on a sent message using the inverted preview style.",
+      "registryDependencies": [
+        "@kiranism/file-preview"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/file-preview/file-preview-attachments.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "file-preview",
+        "attachments",
+        "chat",
+        "files"
       ]
     },
     {
@@ -8761,6 +9013,32 @@
       ]
     },
     {
+      "name": "heading-with-action",
+      "type": "registry:component",
+      "title": "Page heading with an action",
+      "description": "Switch between active and archived projects and update the page summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/heading",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/heading/heading-with-action.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "heading",
+        "dashboard",
+        "navigation",
+        "archive"
+      ]
+    },
+    {
       "name": "image-cropper-aspect",
       "type": "registry:component",
       "title": "Aspect ratio presets",
@@ -8864,6 +9142,52 @@
         "upload",
         "settings",
         "dialog"
+      ]
+    },
+    {
+      "name": "info-button-metric",
+      "type": "registry:component",
+      "title": "Metric definition",
+      "description": "Explain how a dashboard metric is calculated without leaving the page.",
+      "registryDependencies": [
+        "@kiranism/info-button",
+        "@kiranism/infobar"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/info-button/info-button-metric.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "info-button",
+        "help",
+        "dashboard",
+        "metrics"
+      ]
+    },
+    {
+      "name": "infobar-inspector",
+      "type": "registry:component",
+      "title": "Two-view inspector",
+      "description": "Switch a side panel between file details and activity, or close the current view.",
+      "registryDependencies": [
+        "@kiranism/infobar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/infobar/infobar-inspector.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "infobar",
+        "details",
+        "activity",
+        "panel"
       ]
     },
     {
@@ -9918,6 +10242,28 @@
       ]
     },
     {
+      "name": "kanban-review-limit",
+      "type": "registry:component",
+      "title": "Review queue with a work limit",
+      "description": "Keep a compact board within its review capacity and explain rejected moves.",
+      "registryDependencies": [
+        "@kiranism/kanban"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/kanban/kanban-review-limit.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "kanban",
+        "dashboard",
+        "capacity",
+        "workflow"
+      ]
+    },
+    {
       "name": "kbd-shortcuts",
       "type": "registry:component",
       "title": "Keyboard shortcut display",
@@ -10008,6 +10354,121 @@
         "lasso",
         "booking",
         "grid"
+      ]
+    },
+    {
+      "name": "listbox-bulk-selection",
+      "type": "registry:component",
+      "title": "Select export columns",
+      "description": "Choose a range of fields or toggle the full list with one action.",
+      "registryDependencies": [
+        "@kiranism/listbox",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/listbox/listbox-bulk-selection.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "listbox",
+        "multiple",
+        "export",
+        "bulk"
+      ]
+    },
+    {
+      "name": "listbox-grouped",
+      "type": "registry:component",
+      "title": "Destinations grouped by workspace",
+      "description": "Keep related folders together and let people deselect the current destination.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/listbox"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/listbox/listbox-grouped.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "listbox",
+        "grouped",
+        "folders",
+        "selection"
+      ]
+    },
+    {
+      "name": "listbox-horizontal",
+      "type": "registry:component",
+      "title": "Horizontal day picker",
+      "description": "Use the left and right arrow keys to pick a weekday and see available hours.",
+      "registryDependencies": [
+        "@kiranism/listbox"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/listbox/listbox-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "listbox",
+        "horizontal",
+        "scheduling",
+        "keyboard"
+      ]
+    },
+    {
+      "name": "loading-button-cancel",
+      "type": "registry:component",
+      "title": "Cancelable export",
+      "description": "Simulate preparing a report with a separate cancel button and an announced result.",
+      "registryDependencies": [
+        "@kiranism/loading-button",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/loading-button/loading-button-cancel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "loading-button",
+        "loading",
+        "cancel",
+        "export"
+      ]
+    },
+    {
+      "name": "loading-button-retry",
+      "type": "registry:component",
+      "title": "Retry a failed sync",
+      "description": "Simulate a failed request and keep the button disabled while the retry runs.",
+      "registryDependencies": [
+        "@kiranism/loading-button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/loading-button/loading-button-retry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "loading-button",
+        "loading",
+        "retry",
+        "error"
       ]
     },
     {
@@ -10416,6 +10877,77 @@
         "navigation",
         "links",
         "segmented"
+      ]
+    },
+    {
+      "name": "notification-card-archive",
+      "type": "registry:component",
+      "title": "Archive and restore",
+      "description": "Archive an update and offer a way to bring it back from an empty inbox.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/notification-card",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/notification-card/notification-card-archive.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "notification-card",
+        "notification",
+        "archive",
+        "empty"
+      ]
+    },
+    {
+      "name": "notification-card-grouped",
+      "type": "registry:component",
+      "title": "Notifications grouped by day",
+      "description": "Mark individual updates or the whole feed as read and track the unread total.",
+      "registryDependencies": [
+        "@kiranism/notification-card",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/notification-card/notification-card-grouped.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "notification-card",
+        "notification",
+        "inbox",
+        "bulk"
+      ]
+    },
+    {
+      "name": "notification-card-invitation",
+      "type": "registry:component",
+      "title": "Workspace invitation",
+      "description": "Resolve an invitation inline and replace both choices with the decision and an undo action.",
+      "registryDependencies": [
+        "@kiranism/notification-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/notification-card/notification-card-invitation.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "notification-card",
+        "notification",
+        "actions",
+        "team"
       ]
     },
     {
@@ -11772,6 +12304,51 @@
         "dashboard",
         "reviews",
         "read-only"
+      ]
+    },
+    {
+      "name": "recent-sales-expandable",
+      "type": "registry:component",
+      "title": "Expandable sales list",
+      "description": "Keep recent customers visible and reveal the rest of the list on demand.",
+      "registryDependencies": [
+        "@kiranism/recent-sales",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/recent-sales/recent-sales-expandable.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "recent-sales",
+        "dashboard",
+        "disclosure",
+        "payments"
+      ]
+    },
+    {
+      "name": "recent-sales-refunds",
+      "type": "registry:component",
+      "title": "Payments and refunds",
+      "description": "Distinguish refunds with signed amounts and calculate net receipts for the list.",
+      "registryDependencies": [
+        "@kiranism/recent-sales"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/recent-sales/recent-sales-refunds.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "recent-sales",
+        "dashboard",
+        "payments",
+        "currency"
       ]
     },
     {
@@ -13390,6 +13967,117 @@
       ]
     },
     {
+      "name": "stat-card-channel-split",
+      "type": "registry:component",
+      "title": "Revenue by channel",
+      "description": "Break down a compact currency total with a proportional bar and a labeled key.",
+      "registryDependencies": [
+        "@kiranism/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stat-card/stat-card-channel-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stat-card",
+        "dashboard",
+        "currency",
+        "breakdown"
+      ]
+    },
+    {
+      "name": "stat-card-comparison",
+      "type": "registry:component",
+      "title": "Period comparison",
+      "description": "Compare response times across two weeks and treat lower latency as an improvement.",
+      "registryDependencies": [
+        "@kiranism/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stat-card/stat-card-comparison.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stat-card",
+        "dashboard",
+        "comparison",
+        "performance"
+      ]
+    },
+    {
+      "name": "stat-card-goal",
+      "type": "registry:component",
+      "title": "Monthly goal",
+      "description": "Show how many signups are still needed and cap the progress bar at the target.",
+      "registryDependencies": [
+        "@kiranism/stat-card",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stat-card/stat-card-goal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stat-card",
+        "dashboard",
+        "progress",
+        "goal"
+      ]
+    },
+    {
+      "name": "stat-card-ranked-sources",
+      "type": "registry:component",
+      "title": "Top referral sources",
+      "description": "Rank sources by visits with a mini bar list scaled to the leading source.",
+      "registryDependencies": [
+        "@kiranism/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stat-card/stat-card-ranked-sources.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stat-card",
+        "dashboard",
+        "traffic",
+        "ranking"
+      ]
+    },
+    {
+      "name": "stat-card-sparkline",
+      "type": "registry:component",
+      "title": "Weekly sparkline",
+      "description": "Pair the current order count with a compact line and a text summary of the week.",
+      "registryDependencies": [
+        "@kiranism/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stat-card/stat-card-sparkline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stat-card",
+        "dashboard",
+        "orders",
+        "sparkline"
+      ]
+    },
+    {
       "name": "stepper-setup",
       "type": "registry:component",
       "title": "Workspace setup",
@@ -14483,6 +15171,33 @@
       ]
     },
     {
+      "name": "theme-toggle-appearance",
+      "type": "registry:component",
+      "title": "Appearance selector",
+      "description": "Pick light, dark or system mode with next-themes and respect reduced motion.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@kiranism/segmented-control",
+        "@kiranism/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/theme-toggle/theme-toggle-appearance.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "theme-toggle",
+        "theme",
+        "settings",
+        "appearance"
+      ]
+    },
+    {
       "name": "time-input-clock",
       "type": "registry:component",
       "title": "12 and 24 hour",
@@ -15410,6 +16125,81 @@
       ]
     },
     {
+      "name": "token-input-form",
+      "type": "registry:component",
+      "title": "Submit tags in a form",
+      "description": "Read repeated values from FormData and preview the last submitted set of labels.",
+      "registryDependencies": [
+        "@kiranism/token-input",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/token-input/token-input-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "token-input",
+        "tags",
+        "form",
+        "preview"
+      ]
+    },
+    {
+      "name": "token-input-suggestions",
+      "type": "registry:component",
+      "title": "Tags with suggestions",
+      "description": "Add a suggested topic in one click or type a custom tag and press Enter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/token-input",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/token-input/token-input-suggestions.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "token-input",
+        "tags",
+        "suggestions",
+        "filter"
+      ]
+    },
+    {
+      "name": "token-input-template",
+      "type": "registry:component",
+      "title": "Message template with variables",
+      "description": "Edit a message with inline variables and see the personalized text update as you type.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@kiranism/token-input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/token-input/token-input-template.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "token-input",
+        "template",
+        "variables",
+        "preview"
+      ]
+    },
+    {
       "name": "toolbar-formatting",
       "type": "registry:component",
       "title": "Toolbar with formatting controls",
@@ -15562,6 +16352,59 @@
       ]
     },
     {
+      "name": "tree-permissions",
+      "type": "registry:component",
+      "title": "Cascading permission checkboxes",
+      "description": "Check a module to include every permission or select individual actions and see mixed branches.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/tree"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/tree/tree-permissions.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "tree",
+        "permissions",
+        "checkboxes",
+        "hierarchy"
+      ]
+    },
+    {
+      "name": "tree-search",
+      "type": "registry:component",
+      "title": "Search a file tree",
+      "description": "Keep matching files inside their folders and restore expanded folders when the query clears.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@kiranism/tree",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/tree/tree-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "tree",
+        "files",
+        "search",
+        "filter"
+      ]
+    },
+    {
       "name": "trigger-menu-command-arguments",
       "type": "registry:component",
       "title": "Commands with arguments",
@@ -15679,6 +16522,28 @@
         "editor",
         "command",
         "keyboard"
+      ]
+    },
+    {
+      "name": "ui-sdk-textarea-bulk-entry",
+      "type": "registry:component",
+      "title": "Bulk entry with duplicate detection",
+      "description": "Paste one identifier per line and preview the unique rows before importing.",
+      "registryDependencies": [
+        "@kiranism/ui-sdk-textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/ui-sdk-textarea/ui-sdk-textarea-bulk-entry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "ui-sdk-textarea",
+        "bulk",
+        "paste",
+        "validation"
       ]
     },
     {

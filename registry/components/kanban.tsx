@@ -41,6 +41,7 @@ type KanbanOptions = {
     columns: string[],
     details: ChangeDetails<ReorderReason>
   ) => void
+  accepts?: (key: string, column: string) => boolean
   /** The name screen readers hear for a card. */
   itemLabel?: (item: string) => string | undefined
   /** The name screen readers hear for a column. */
@@ -54,6 +55,7 @@ const kanban = definePrimitive({
     columns: "list",
     onListsChange: "callback",
     onColumnsChange: "callback",
+    accepts: "value",
     itemLabel: "value",
     columnLabel: "value",
   },
@@ -78,6 +80,8 @@ const kanban = definePrimitive({
       draft: "movingItem",
       set: (value, details) => change("lists", value, details),
       order: () => context.store.get().columns,
+      accepts: (key, column) =>
+        context.options().accepts?.(key, column) ?? true,
       label: (item) => context.options().itemLabel?.(item),
       listLabel: columnLabel,
     })
@@ -201,6 +205,8 @@ interface KanbanProps<T> {
   value: KanbanValue<T>
   /** Called once per drop with the new value, never while dragging. */
   onValueChange?: (value: KanbanValue<T>) => void
+  /** Whether a card can enter another column by keyboard or drag. */
+  accepts?: (item: T, column: string) => boolean
   /** A unique, stable key for an item. Keep it a stable reference. */
   getItemValue: (item: T) => string
   /** The name screen readers hear for an item. Defaults to its text. */
@@ -213,6 +219,7 @@ interface KanbanProps<T> {
 function Kanban<T>({
   value,
   onValueChange,
+  accepts,
   getItemValue,
   getItemLabel,
   getColumnLabel,
@@ -264,6 +271,14 @@ function Kanban<T>({
             order.map((column) => [column, value[column] ?? []])
           )
         )
+      }
+      accepts={
+        accepts
+          ? (key, column) => {
+              const item = items.get(key)
+              return item !== undefined && accepts(item, column)
+            }
+          : undefined
       }
       itemLabel={(key) => {
         const item = items.get(key)

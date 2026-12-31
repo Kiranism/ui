@@ -23,6 +23,12 @@ import {
 
 Built on UI SDK's `createTransfer` and `createReorder` from `@ui-sdk/core`: cards move within and across columns, columns reorder by their handle, and keyboard dragging is announced to screen readers. `KanbanBoard` takes a function child that receives the board as it currently shows, a drag's draft included.
 
+Pass `accepts={(card, column) => ...}` to restrict where a card can move. Returning `false` skips that destination for both keyboard moves and dragging.
+
+## Variations
+
+<Variations component="kanban" />
+
 ## Keyboard and accessibility
 
 Give each column a name and each task a stable id. Check that keyboard users can move a task and hear its destination.

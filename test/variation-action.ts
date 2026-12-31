@@ -15,6 +15,9 @@ export function variationAction(
   // jsdom has no slide geometry. Check playback here and paging in Chromium.
   if (component === "carousel") return step("setPlaying", true)
   if (actions.includes("setOpen")) return step("setOpen", true)
+  // A tree checks a list of item keys, unlike a checkbox or switch.
+  if (component === "tree" && actions.includes("setChecked"))
+    return step("setChecked", [])
   if (actions.includes("setChecked"))
     return step("setChecked", !control.checked)
   if (actions.includes("setPressed"))

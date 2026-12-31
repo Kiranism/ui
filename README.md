@@ -17,7 +17,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2764b8?style=flat-square"></a>
   <a href="https://ui.kiranism.dev/docs/components/input"><img alt="97 component guides" src="https://img.shields.io/badge/component_guides-97-2764b8?style=flat-square"></a>
-  <a href="https://ui.kiranism.dev/variations"><img alt="606 variations" src="https://img.shields.io/badge/variations-606-2764b8?style=flat-square"></a>
+  <a href="https://ui.kiranism.dev/variations"><img alt="643 variations" src="https://img.shields.io/badge/variations-643-2764b8?style=flat-square"></a>
 </p>
 
 <p align="center">
