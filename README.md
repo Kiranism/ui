@@ -46,6 +46,23 @@ Pages under Custom domains, then point just the `ui` CNAME at the assigned
 `pages.dev` hostname. Confirm that `/r/registry.json` returns JSON and try
 `npx shadcn@latest view https://ui.kiranism.dev/r/input-basic.json`.
 
+## Search and AI discovery
+
+`bun run dev` and `bun run build` generate the public Markdown files from
+`content/docs`, the component catalog, and the public examples. Run
+`bun scripts/write-discovery.ts` after editing a guide during development.
+Edit the source docs or `skills/kiranism-ui/SKILL.md` and keep the generated
+files out of Git.
+
+- [Sitemap](https://ui.kiranism.dev/sitemap.xml) lists canonical HTML pages. Search parameters, embedded preview modes, and demo-only routes do not get separate entries.
+- [AI tools](https://ui.kiranism.dev/docs/agents) explains Agent View, the skill, and the difference between a component family and its registry item.
+- [llms.txt](https://ui.kiranism.dev/llms.txt) indexes the guides. [llms-full.txt](https://ui.kiranism.dev/llms-full.txt) combines them with links to individual variation sources. Append `.md` to any docs or variation detail URL.
+- [Agent skill index](https://ui.kiranism.dev/.well-known/agent-skills/index.json) contains the SHA-256 digest of the published skill.
+
+`bun run build:pages` verifies the exported HTML, metadata, sitemap, internal
+links, Markdown and skill digest before deployment. To recheck an existing
+export, run `bun scripts/check-discovery.ts` with the same `NEXT_PUBLIC_APP_URL`.
+
 ## Optional analytics
 
 Leave `NEXT_PUBLIC_CLARITY_PROJECT_ID` empty to disable Clarity. To enable it:

@@ -23,7 +23,7 @@ export const source = loader({
                   ...file,
                   data: {
                     ...file.data,
-                    pages: ["index", "installation", "...components"],
+                    pages: ["index", "installation", "agents", "...components"],
                   },
                 }
               : file

@@ -22,6 +22,7 @@ jobs:
       - run: bun scripts/registry-deps.ts --check
       - run: bun scripts/check-coss-coverage.ts --complete
       - run: bun scripts/build-registry-index.ts && git diff --exit-code registry/__index__.tsx
+      - run: bun scripts/write-discovery.ts
       - run: bunx next typegen
       - run: bunx tsc --noEmit --incremental false
       - run: bun run lint

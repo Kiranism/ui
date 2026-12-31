@@ -1,4 +1,5 @@
-import type { Metadata } from "next"
+import { absolute, breadcrumb, pageMetadata } from "@/lib/discovery"
+import { StructuredData } from "@/components/structured-data"
 import Link from "next/link"
 
 import { ClientPreview } from "@/components/client-preview"
@@ -6,15 +7,26 @@ import { buttonVariants } from "@/components/ui/button"
 import { Overview01 } from "@/registry/blocks/overview-01/overview-01"
 import { expandedCatalog } from "@/lib/catalog-release"
 
-export const metadata: Metadata = {
-  title: "Free dashboard workflow",
-  description:
-    "Try traffic reporting in the free UI SDK dashboard. Select a reporting period, review the charts, and export the matching CSV.",
-}
+export const metadata = pageMetadata(
+  "/showcase/overview",
+  "React dashboard with UI SDK agent actions",
+  "Try the free UI SDK dashboard. Select a reporting period, review the charts, and export the matching CSV with an agent or by hand."
+)
 
 export default function OverviewShowcasePage() {
   return (
     <main className="registry-container flex flex-1 flex-col gap-6 py-9 sm:py-12">
+      <StructuredData
+        graph={[
+          {
+            "@type": "WebPage",
+            name: "Free dashboard workflow",
+            url: absolute("/showcase/overview"),
+            description: metadata.description,
+          },
+          breadcrumb([["Dashboard showcase", "/showcase/overview"]]),
+        ]}
+      />
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight">

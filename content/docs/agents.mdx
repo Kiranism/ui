@@ -1,0 +1,40 @@
+---
+title: AI tools and Agent View
+description: Find React components in Markdown, install a UI SDK variation with shadcn, and test its actions in an isolated Agent View preview.
+---
+
+## How can a coding agent find a component?
+
+Give it the [documentation index](/llms.txt) or the [Kiranism UI skill](/.well-known/agent-skills/kiranism-ui/SKILL.md). The index links to a Markdown guide for each component, including the install command, source example and available variations.
+
+For example, ask your coding agent to do the following.
+
+> Read https://ui.kiranism.dev/docs/components/input.md and find a text field with a character counter. Check the UI SDK setup in my project, show me which files the install changes, then adapt the example to my form.
+
+## Which name should I install?
+
+The component page lists the exact registry name. [Input](/docs/components/input) starts with `input-basic` and [Button](/docs/components/button) starts with `button-primary`. In a [UI SDK project](/docs/installation), preview the files before adding the component.
+
+```bash
+npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json --dry-run
+npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
+```
+
+Read the item's [registry JSON](/r/input-basic.json) for its source and dependencies. For a project with local changes, review the files and pinned UI SDK versions before installing.
+
+## What does an agent see in the browser?
+
+Agent View opens an isolated copy of the example and shows the controls, current state and actions exposed by UI SDK. You can test an action without connecting an AI account.
+
+1. Open [Basic input](/variation-preview/input-basic) and select **Agent View**.
+2. Enter a sample project name under **Value to set**, then choose **Set value**.
+3. Check the updated input and compare the action call with its response. Open **Snapshot JSON** to inspect the resulting state.
+
+The snapshot describes the current preview. Read it again after a change before reusing a control reference. Available actions vary by example.
+
+## Where are the machine-readable files?
+
+- [Registry manifest](/r/registry.json) lists installable items, categories and dependencies.
+- [Documentation index](/llms.txt) links to individual component guides.
+- [Combined Markdown guide](/llms-full.txt) includes the docs and links to variation source.
+- [Basic input in Markdown](/variation-preview/input-basic.md) shows an individual example. Append `.md` to a docs or variation detail URL to get its Markdown version.

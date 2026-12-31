@@ -8,7 +8,7 @@ export function VariationInstall({ name }: { name: string }) {
   const command = `npx shadcn@latest add ${registryItemUrl(name)}`
 
   return (
-    <div className="min-w-0 rounded-lg border bg-background">
+    <div id="installation" className="min-w-0 rounded-lg border bg-background">
       <div className="grid gap-2 p-2.5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-3">
         <div className="flex items-center gap-2 px-1 text-sm font-medium">
           <TerminalIcon

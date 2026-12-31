@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/structured-data"
+import { absolute, breadcrumb, pageMetadata } from "@/lib/discovery"
 import { source } from "@/lib/source"
 import {
   DocsBody,
@@ -16,9 +18,24 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   if (!page) notFound()
 
   const MDX = page.data.body
+  const path = page.url
+  const links: [string, string][] = path === "/docs" ? [] : [["Docs", "/docs"]]
+  links.push([page.data.title, path])
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
+      <StructuredData
+        graph={[
+          {
+            "@type": "TechArticle",
+            headline: page.data.title,
+            description: page.data.description,
+            url: absolute(path),
+            inLanguage: "en",
+          },
+          breadcrumb(links),
+        ]}
+      />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
@@ -29,6 +46,14 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
           })}
         />
       </DocsBody>
+      <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground">
+        <a href={`${path}.md`} type="text/markdown" className="hover:underline">
+          View as Markdown
+        </a>
+        <a href="/llms.txt" className="hover:underline">
+          Docs for agents
+        </a>
+      </div>
     </DocsPage>
   )
 }
@@ -44,8 +69,15 @@ export async function generateMetadata(
   const page = source.getPage(params.slug)
   if (!page) notFound()
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-  }
+  const title = page.url.startsWith("/docs/components/")
+    ? `React ${page.data.title} · UI SDK examples and installation`
+    : page.url === "/docs"
+      ? "React component registry for UI SDK"
+      : page.data.title
+  return pageMetadata(
+    page.url,
+    title,
+    page.data.description ?? page.data.title,
+    true
+  )
 }

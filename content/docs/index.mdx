@@ -1,21 +1,38 @@
 ---
 title: Introduction
-description: Dashboard components built on shadcn/ui's UI SDK base, distributed through a shadcn registry.
+description: Find React components built with UI SDK and Tailwind CSS, try agent actions in a live preview, and add editable source with the shadcn CLI.
 ---
 
-**kiranism/ui** is a registry of UI SDK components and variations for dashboards. Browse live examples, inspect their actions in Agent View, and install the source with shadcn or copy it into your project.
+## What is kiranism/ui?
 
-This is not a component library you install from npm. Every component is source code that the [shadcn CLI](https://ui.shadcn.com/docs/cli) copies into your project, so you own it and can change anything.
+**kiranism/ui** is an open-source shadcn registry of React components and variations. [UI SDK](https://ui-sdk.dev) powers interactive controls and Tailwind CSS styles them. The CLI copies source files into your project so you can adapt the components to your app.
 
-## Principles
+## How do I add a component?
 
-- **Built on shadcn/ui.** Components compose shadcn/ui's official [UI SDK](https://ui-sdk.dev) components (`card`, `dropdown-menu`, `sheet`...) and declare them as registry dependencies, so the CLI installs whatever is missing into your `components/ui/`.
-- **Ready for agents.** Every control has a name, so an assistant can read and drive a page through UI SDK's agent bridge.
-- **Theme aware.** Everything uses your CSS variables (`--card`, `--chart-1`...), so components match your theme with zero config.
+Start with a [shadcn project using the UI SDK base](/docs/installation). Pick a component, try its variations and use the install command on the example you want. For [Basic input](/variation-preview/input-basic), run this command.
+
+```bash
+npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
+```
+
+The CLI installs the example and resolves its dependencies. To copy the files yourself, open **Manual installation** under the preview.
+
+## How do I choose a variation?
+
+- [Button](/docs/components/button) includes actions, links and loading states.
+- [Input](/docs/components/input) covers search, contact fields and short text.
+- [Combobox](/docs/components/combobox) lets users search a list of options.
+- [Table](/docs/components/table) includes row selection and pagination examples.
+
+## Can an AI agent use the components?
+
+Open **Agent View** on an example to inspect the live UI SDK snapshot, run an exposed action and see the response. For coding assistants, the [AI tools guide](/docs/agents) explains how to find source files and install the right variation.
+
+The registry is available under the [MIT license](https://github.com/Kiranism/ui/blob/main/LICENSE).
 
 ## Get started
 
 <Cards>
-  <Card title="Installation" href="/docs/installation" description="Install a component with one command, or set up the namespace." />
+  <Card title="Installation" href="/docs/installation" description="Set up UI SDK, install an example or configure the registry namespace." />
   <Card title="Component variations" href="/variations" description="Browse live variations by component and use case." />
 </Cards>

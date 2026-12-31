@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { pageMetadata } from "@/lib/discovery"
 import { LEGAL, LEGAL_UPDATED } from "@/lib/legal"
 import { expandedCatalog } from "@/lib/catalog-release"
 
@@ -19,8 +20,14 @@ export async function generateMetadata({
 }: {
   params: Params
 }): Promise<Metadata> {
-  const page = LEGAL[(await params).page]
-  return page ? { title: page.title, description: page.description } : {}
+  const { page: slug } = await params
+  const page = LEGAL[slug]
+  return page
+    ? {
+        ...pageMetadata(`/legal/${slug}`, page.title, page.description),
+        robots: { index: false, follow: true },
+      }
+    : {}
 }
 
 export default async function LegalPage({ params }: { params: Params }) {

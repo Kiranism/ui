@@ -6,12 +6,12 @@
   "scripts": {
     "dev": "bun run registry:index && next dev",
     "build": "bun run registry:build && next build",
-    "build:pages": "STATIC_EXPORT=1 bun run build && bun scripts/prepare-pages.ts",
+    "build:pages": "STATIC_EXPORT=1 bun run build && bun scripts/prepare-pages.ts && bun scripts/check-discovery.ts",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "registry:index": "bun scripts/sync-variations.ts && bun scripts/registry-deps.ts && bun scripts/build-registry-index.ts",
+    "registry:index": "bun scripts/sync-variations.ts && bun scripts/registry-deps.ts && bun scripts/build-registry-index.ts && bun scripts/write-discovery.ts",
     "registry:build": "bun run registry:index && shadcn build && bun scripts/postbuild-registry.ts",
     "test": "vitest run"
   },
@@ -60,7 +60,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "@maplibre/geojson-vt": "7.0.1",

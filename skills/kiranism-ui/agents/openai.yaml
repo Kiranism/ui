@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiranism UI"
+  short_description: "Install React UI SDK components from kiranism/ui"
+  default_prompt: "Use $kiranism-ui to find and install the right React variation for this project."
