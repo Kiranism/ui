@@ -1,192 +1,120 @@
-# kiranism/ui
+<p align="center">
+  <a href="https://ui.kiranism.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
+      <img src=".github/assets/hero-light.webp" width="100%" alt="Kiranism UI — An agentic React UI library">
+    </picture>
+  </a>
+</p>
 
-[kiranism/ui](https://ui.kiranism.dev) is an open-source UI SDK component library for React. [UI SDK](https://ui-sdk.dev) powers the interactions and Tailwind CSS provides the styles. Try a [live variation](https://ui.kiranism.dev/variations), then use the [shadcn registry](https://ui.kiranism.dev/docs) to add its source to your project.
+<h1 align="center">Kiranism UI</h1>
+
+<p align="center">
+  Accessible React components powered by <a href="https://ui-sdk.dev">UI&nbsp;SDK</a> and styled with Tailwind CSS.<br>
+  Try a variation, inspect what an agent can do, and install the source with shadcn.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2764b8?style=flat-square"></a>
+  <a href="https://ui.kiranism.dev/docs/components/input"><img alt="97 component guides" src="https://img.shields.io/badge/component_guides-97-2764b8?style=flat-square"></a>
+  <a href="https://ui.kiranism.dev/variations"><img alt="606 variations" src="https://img.shields.io/badge/variations-606-2764b8?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://ui.kiranism.dev/docs"><b>Docs</b></a> ·
+  <a href="https://ui.kiranism.dev/variations"><b>Variations</b></a> ·
+  <a href="#agent-view"><b>Agent&nbsp;View</b></a> ·
+  <a href="#install"><b>Install</b></a>
+</p>
+
+## Showcase
+
+Try a live example, read its source, or copy the install command.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ui.kiranism.dev/variation-preview/image-cropper-aspect">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/crop-dark.webp">
+          <img src=".github/assets/crop-light.webp" width="100%" alt="A landscape photo is cropped to a square, repositioned, then changed to widescreen.">
+        </picture>
+        <br><b>Image cropper</b>
+      </a>
+      <br><sub>Switch aspect ratios and drag the crop into place.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ui.kiranism.dev/variation-preview/slider-price-histogram">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/price-dark.webp">
+          <img src=".github/assets/price-light.webp" width="100%" alt="Dragging both price limits narrows a histogram and updates the number of available rooms.">
+        </picture>
+        <br><b>Price range</b>
+      </a>
+      <br><sub>Filter rooms by nightly rate and see how many match.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ui.kiranism.dev/variation-preview/sortable-handle">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sort-dark.webp">
+          <img src=".github/assets/sort-light.webp" width="100%" alt="Customers moves to the top of the sidebar list and the Reports switch turns on.">
+        </picture>
+        <br><b>Sortable sidebar</b>
+      </a>
+      <br><sub>Reorder sections and choose which ones appear.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ui.kiranism.dev/variation-preview/stepper-setup">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/setup-dark.webp">
+          <img src=".github/assets/setup-light.webp" width="100%" alt="A three-step form collects the workspace name and team, then shows both for review.">
+        </picture>
+        <br><b>Workspace setup</b>
+      </a>
+      <br><sub>Move between steps without losing your entries.</sub>
+    </td>
+  </tr>
+</table>
+
+[Browse all variations →](https://ui.kiranism.dev/variations)
+
+## Agent View
+
+See the controls, state and actions that UI SDK exposes to an agent. Each demo runs in an isolated preview. You can try actions without an AI account.
+
+<a href="https://ui.kiranism.dev/variation-preview/input-basic">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/agent-dark.webp">
+    <img src=".github/assets/agent-light.webp" width="100%" alt="Agent View runs setValue with Orion. Both the project name field and the UI SDK snapshot update to Orion.">
+  </picture>
+</a>
+
+1. Open [Basic input](https://ui.kiranism.dev/variation-preview/input-basic) and turn on **Agent View**.
+2. Enter `Orion` under **Value to set** and choose **Set value**.
+3. Expand **Last action** to inspect the call and response. Open **Snapshot JSON** to see the new state.
+
+For coding agents, start with the [Kiranism UI skill](skills/kiranism-ui/SKILL.md) or [llms.txt](https://ui.kiranism.dev/llms.txt). Append `.md` to any guide or variation URL to read it as Markdown, like [Basic input](https://ui.kiranism.dev/variation-preview/input-basic.md).
+
+## Install
+
+Initialize a new project with the shadcn UI SDK base. Skip this step if your project already uses it.
 
 ```bash
-npx shadcn@latest add https://ui.kiranism.dev/r/stat-card.json
+npx shadcn@latest init --base ui-sdk
 ```
 
-## Local development
+Add the same input shown in Agent View. The CLI copies the source and installs its dependencies.
 
 ```bash
-bun install --frozen-lockfile
-bun run dev
+npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
 ```
 
-Open [localhost:3000](http://localhost:3000) to browse components and variations and try Agent View.
+<details>
+<summary><b>Install by name with @kiranism</b></summary>
 
-## Stack
-
-- Next.js 16 (App Router), Tailwind CSS v4, bun
-- Registry items on `@ui-sdk/react` + `@ui-sdk/core` (pinned beta)
-- Docs site chrome: shadcn/ui `base-nova` on `@base-ui/react`
-- Fumadocs (`fumadocs-ui` aliased to `@fumadocs/base-ui`, MDX via the macro API)
-
-## Scripts
-
-| Script                    | What it does                                                    |
-| ------------------------- | --------------------------------------------------------------- |
-| `bun dev`                 | Regenerates the example index, then starts the docs site        |
-| `bun run build`           | Builds the registry (`public/r/*.json`), then the site          |
-| `bun run build:pages`     | Exports and verifies the static site in `out/` for Pages         |
-| `bun run registry:build`  | Only the registry: `registry/__index__.tsx` + `shadcn build`    |
-| `bun run registry:index`  | Only the example index used by `<ComponentPreview />`           |
-| `bun scripts/check-sdk-coverage.ts` | Checks the installed React catalog against the docs and lead example imports |
-| `bun run test` | Runs the interaction tests and checks the SDK bridge in each variation |
-| `bun run benchmark:agent` | Measures input, switch and checkbox snapshot sizes and local action times |
-
-After `bun run build:pages`, run `bunx playwright install chromium` once, then
-`bun run benchmark:agent --all` to check every variation in an isolated browser
-context. See the [benchmark method](https://ui.kiranism.dev/docs/agents) for
-what the measurements include and how to save a report.
-
-## Cloudflare Pages
-
-Connect the public `Kiranism/ui` repository in Pages with production branch
-`main`, build command `bun run build:pages` and output directory `out`.
-Set `NEXT_PUBLIC_APP_URL=https://ui.kiranism.dev` at build time so the
-registry dependencies and install commands use the canonical domain.
-Use Node 22.22.0 and Bun 1.3.3. The build exports the documentation search
-index and preview routes, including the isolated frames used by Agent View.
-
-Verify the Pages deployment before changing DNS. Add `ui.kiranism.dev` in
-Pages under Custom domains, then point just the `ui` CNAME at the assigned
-`pages.dev` hostname. Confirm that `/r/registry.json` returns JSON and try
-`npx shadcn@latest view https://ui.kiranism.dev/r/input-basic.json`.
-
-## Search and AI discovery
-
-`bun run dev` and `bun run build` generate the public Markdown files from
-`content/docs`, the component catalog, and the public examples. Run
-`bun scripts/write-discovery.ts` after editing a guide during development.
-Edit the source docs or `skills/kiranism-ui/SKILL.md` and keep the generated
-files out of Git.
-
-- [Sitemap](https://ui.kiranism.dev/sitemap.xml) lists canonical HTML pages. Search parameters, embedded preview modes, and demo-only routes do not get separate entries.
-- [AI tools](https://ui.kiranism.dev/docs/agents) explains Agent View, the skill, and the difference between a component family and its registry item.
-- [llms.txt](https://ui.kiranism.dev/llms.txt) indexes the guides. [llms-full.txt](https://ui.kiranism.dev/llms-full.txt) combines them with links to individual variation sources. Append `.md` to any docs or variation detail URL.
-- [Agent skill index](https://ui.kiranism.dev/.well-known/agent-skills/index.json) contains the SHA-256 digest of the published skill.
-
-`bun run build:pages` verifies the exported HTML, metadata, sitemap, internal
-links, Markdown and skill digest before deployment. To recheck an existing
-export, run `bun scripts/check-discovery.ts` with the same `NEXT_PUBLIC_APP_URL`.
-
-## Optional analytics
-
-Leave `NEXT_PUBLIC_CLARITY_PROJECT_ID` empty to disable Clarity. To enable it:
-
-1. Create a [Clarity project](https://clarity.microsoft.com/) for `https://ui.kiranism.dev`.
-2. In **Settings → Masking**, select Strict and mask the URL query parameter
-   `q` before enabling the tag. Gallery searches use this parameter. Keep
-   advertising integrations off. In **Settings → Setup**, turn off setting
-   cookies by default to enable [Consent Mode](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode)
-   before the tag loads.
-3. Set the public project ID as `NEXT_PUBLIC_CLARITY_PROJECT_ID` for the Pages
-   production build. Rebuild the site. No API key is needed.
-4. Copy a command and inspect Smart events in Clarity. The tag starts
-   automatically on top-level pages, except for previously saved opt-outs.
-   Both storage signals are denied. Verify cookies and network requests
-   in a fresh browser after changing the project settings. Without cookies,
-   separate page loads may count as separate sessions.
-
-Use `component_view` or `variation_view` → `cli_open` or `manual_open` →
-`copy_install` or `copy_source` as a starting funnel. A variation can go
-straight to a copy. `copy_click` counts attempts. A copy event requires the
-button to enter its success state, so rapid clicks during that state count
-as attempts only. A copy does not confirm installation.
-Use `copy_dependency`, `copy_imports`, `copy_command` and `copy_snippet` to
-distinguish other documentation copies.
-
-Use Clarity's referring site, channel and UTM filters for acquisition. For
-internal navigation, `view_path` records the previous and current section
-(e.g. `gallery>variation`). `entry` is the first page observed in the tab.
-`copy_path` captures the same two sections when a visitor copies source or
-an install command. These tags omit search text and page URLs.
-
-For confirmed command and source copies, `copied_component` groups related
-items across docs and variations, and `copied_item` identifies the exact
-registry item. Filter with `component_copy=input:install` or
-`item_copy=input-basic:source` to keep the copy kind tied to its target.
-Tags filter sessions. Repeated copies in one session may share a tag.
-Use the copy events for totals.
-
-Filter by the session tag `item_event` (for example `button:copy_install`)
-or `manager_event` (for example `pnpm:copy_install`). For Agent View, look at
-`agent_open`, `agent_run`, `agent_success`, `agent_failure`, `agent_timeout`
-and `copy_snapshot`, `copy_call`, `copy_response`. The `agent_action` tag pairs
-the SDK action name with its outcome. Custom events omit clipboard contents,
-prompts, choices entered into demos, search strings and trace payloads.
-
-### Search analytics
-
-In Clarity, use **Filters → Custom tags** for sessions and **Smart events**
-for event totals. The search tags use published component IDs.
-
-| Event | When it fires |
-| --- | --- |
-| `component_searched` | A settled docs or gallery query matches a component ID, ignoring case, spaces, hyphens and underscores. |
-| `search_result_selected` | A search leads to a component doc or a variation detail page. Partial queries can lead to a selection too. |
-| `search_no_results` | An actual search returns no results. The query is omitted. |
-| `search_to_copy` | The first successful install command or source copy on the selected result in the same tab. |
-
-For example, filter by `component_searched=date-picker` or
-`search_to_copy=input`. To narrow a specific step to one search surface,
-use `search_event=docs:button:search_result_selected`,
-`search_event=gallery:input:search_to_copy` or
-`search_event=gallery:search_no_results`. A new search, navigating away,
-reloading or stopping analytics clears copy attribution. A selection
-credits the result opened, even when the original search was a partial match.
-Tag counts represent sessions, so repeated actions in one session can share a tag.
-
-## Layout
-
-```
-registry.json                 # registry catalog: the source of truth for every item
-registry/
-  blocks/<name>/<name>.tsx    # blocks (registry:block), e.g. notification-center
-  components/<name>.tsx       # components (registry:component)
-  ui/<name>.tsx               # primitives installed into components/ui (registry:ui)
-  hooks/<name>.ts             # hooks (registry:hook)
-  examples/<name>-demo.tsx    # demos for docs and /view/<name> (default export)
-  __index__.tsx               # generated: example name -> lazy import
-content/docs/                 # Fumadocs MDX pages
-  components/<name>.mdx
-components/docs/              # <ComponentPreview />, <BlockPreview />, <ComponentInstallation />, <PackageManagerCommand />
-app/(home)/variations/        # searchable live examples
-app/view/[name]/              # a block rendered alone, framed by the gallery
-scripts/postbuild-registry.ts # @kiranism/* deps -> URLs, @/registry/* imports -> install paths
-lib/registry.ts               # reads registry.json + source files for the docs
-lib/site.ts                   # site name, URL, namespace
-public/r/                     # generated by `shadcn build` (gitignored)
-```
-
-## Adding a component
-
-1. Write the component in `registry/components/<name>.tsx`. Import base components from `@/registry/base/*` and `cn` from `@/lib/utils` (the build rewrites these to `@/components/kiranism/*` and the user's aliases). List them as `@kiranism/<name>` in `registryDependencies`.
-2. Add an item to `registry.json` with `dependencies` (npm) and `registryDependencies` (shadcn primitives such as `card`).
-3. Add a demo in `registry/examples/<name>-demo.tsx` with a default export.
-4. Add `content/docs/components/<name>.mdx` and list it in `content/docs/components/meta.json`:
-
-   ```mdx
-   ---
-   title: My Component
-   description: One line about it.
-   ---
-
-   <ComponentPreview name="my-component-demo" />
-
-   ## Installation
-
-   <ComponentInstallation name="my-component" />
-   ```
-
-5. `bun run build`. Preview, code, CLI command and manual steps are all derived from `registry.json`.
-
-## Deploying
-
-Set `NEXT_PUBLIC_APP_URL` to the deployed origin (defaults to `https://ui.kiranism.dev`). The same URL is hardcoded in `registry.json` (`homepage`) and `content/docs/installation.mdx`, so update those too if the domain changes.
-
-Users can then register the namespace in their `components.json`:
+Merge this entry into the `registries` section of your existing `components.json`.
 
 ```json
 {
@@ -195,3 +123,31 @@ Users can then register the namespace in their `components.json`:
   }
 }
 ```
+
+Preview an item, then add it to your project.
+
+```bash
+npx shadcn@latest view @kiranism/slider-price-histogram
+npx shadcn@latest add @kiranism/slider-price-histogram
+```
+
+</details>
+
+UI SDK is in beta. See the [installation guide](https://ui.kiranism.dev/docs/installation) for compatible versions, upgrades and manual setup.
+
+## Contributing
+
+Run the docs and previews locally with [Bun](https://bun.sh).
+
+```bash
+git clone https://github.com/Kiranism/ui.git
+cd ui
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open [localhost:3000](http://localhost:3000). See [Contributing](CONTRIBUTING.md) to add a variation or run the tests, and [Site operations](docs/operations.md) to deploy the registry.
+
+## License
+
+[MIT](LICENSE) © Kiranism UI
