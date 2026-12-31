@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useOptimistic, useRef, useTransition } from "react"
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { useRouter } from "next/navigation"
 import { ComboboxChipRemove, ComboboxList } from "@ui-sdk/react/combobox"
 import { SearchIcon, TagIcon, XIcon } from "lucide-react"
@@ -42,6 +43,10 @@ export function VariationFilterInput({
 }) {
   const anchor = useComboboxAnchor()
   const router = useRouter()
+  const input = useRef<HTMLInputElement>(null)
+  useShortcut("/", () => input.current?.focus(), {
+    description: "Search variations",
+  })
   const [pending, startTransition] = useTransition()
   const revision = useRef(0)
   const [selection, setSelection] = useOptimistic<Selection>({
@@ -76,6 +81,7 @@ export function VariationFilterInput({
     beginSearch("gallery", delay ? next.query : "")
     const request = ++revision.current
     const href = galleryHref({
+      ...filters,
       component: unprefix(next.values, componentPrefix),
       tag: unprefix(next.values, tagPrefix),
       q: next.query,
@@ -111,7 +117,7 @@ export function VariationFilterInput({
     >
       <ComboboxChips
         ref={anchor}
-        className="min-h-11 min-w-0 gap-1.5 rounded-xl ps-3 pe-2 has-data-[slot=combobox-chip]:ps-3 has-data-[slot=combobox-chip]:pe-2"
+        className="mx-auto min-h-12 w-full max-w-lg min-w-0 gap-1.5 rounded-3xl bg-background ps-4 pe-4 shadow-[0_1px_3px_#00000008,0_5px_16px_-5px_#00000018] has-data-[slot=combobox-chip]:ps-4 has-data-[slot=combobox-chip]:pe-3"
       >
         <SearchIcon
           aria-hidden="true"
@@ -139,14 +145,36 @@ export function VariationFilterInput({
           </ComboboxChip>
         ))}
         <ComboboxChipsInput
+          ref={input}
+          aria-keyshortcuts="/"
           aria-label="Search variations"
           placeholder={
             selection.values.length
               ? "Add a tag or search…"
-              : "Search variations or choose tags…"
+              : "Search variations or tags…"
           }
           className="min-h-8 min-w-24 text-base placeholder:text-muted-foreground sm:text-sm"
         />
+        {selection.query ? (
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Clear search"
+            onClick={() => {
+              update({ ...selection, query: "" })
+              input.current?.focus()
+            }}
+          >
+            <XIcon aria-hidden />
+          </Button>
+        ) : (
+          <kbd
+            aria-hidden="true"
+            className="hidden rounded border bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground sm:block"
+          >
+            /
+          </kbd>
+        )}
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
         <ComboboxEmpty>

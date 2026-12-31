@@ -27,7 +27,17 @@ export function PreviewMode({
     )
   }
   if (!children) notFound()
-  return <CodeTab value={params.get("tab") === "code"}>{children}</CodeTab>
+  return (
+    <CodeTab value={params.get("tab") === "code"}>
+      {params.get("embed") === "1" ? (
+        <div className="[&>main]:p-1 [&>main>header]:hidden [&>main>nav]:hidden">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+    </CodeTab>
+  )
 }
 
 export function PreviewTabs({ children }: { children: ReactNode }) {

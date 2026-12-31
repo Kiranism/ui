@@ -65,11 +65,7 @@ function VariationTile({
   item: Variation
   highlighted: boolean
 }) {
-  const isolated = isolatedComponents.has(item.component)
   const wide = wideComponents.has(item.component)
-  const Preview = isolated ? undefined : previews[item.name]
-  if (!isolated && !Preview)
-    throw new Error(`[variations] Missing preview for "${item.name}"`)
   const previewHref = `/variation-preview/${encodeURIComponent(item.name)}`
 
   return (
@@ -89,27 +85,7 @@ function VariationTile({
           wide ? "min-h-56 sm:p-6" : "min-h-32"
         )}
       >
-        {Preview ? (
-          <div className="flex w-full min-w-0 items-center justify-center">
-            <ClientPreview>
-              <Suspense fallback={null}>
-                <Preview />
-              </Suspense>
-            </ClientPreview>
-          </div>
-        ) : (
-          <iframe
-            title={`${item.title} interactive preview`}
-            src={`${previewHref}?inline=1`}
-            loading="lazy"
-            className={cn(
-              "w-full",
-              item.component === "composer" || item.component === "toast"
-                ? "h-60"
-                : "h-28"
-            )}
-          />
-        )}
+        <VariationDemo item={item} />
       </div>
       <Link
         href={previewHref}
@@ -129,5 +105,37 @@ function VariationTile({
         />
       </Link>
     </li>
+  )
+}
+
+// Shared by the docs board and the gallery. Keep shortcut-driven demos in
+// their own document even when they're shown as gallery thumbnails.
+export function VariationDemo({ item }: { item: Variation }) {
+  const isolated = isolatedComponents.has(item.component)
+  const Preview = isolated ? undefined : previews[item.name]
+  if (!isolated && !Preview)
+    throw new Error(`[variations] Missing preview for "${item.name}"`)
+  const previewHref = `/variation-preview/${encodeURIComponent(item.name)}`
+
+  return Preview ? (
+    <div className="flex w-full min-w-0 items-center justify-center">
+      <ClientPreview>
+        <Suspense fallback={null}>
+          <Preview />
+        </Suspense>
+      </ClientPreview>
+    </div>
+  ) : (
+    <iframe
+      title={`${item.title} interactive preview`}
+      src={`${previewHref}?inline=1`}
+      loading="lazy"
+      className={cn(
+        "w-full",
+        item.component === "composer" || item.component === "toast"
+          ? "h-60"
+          : "h-28"
+      )}
+    />
   )
 }

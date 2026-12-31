@@ -16,7 +16,7 @@ export const metadata = pageMetadata(
 export default function VariationsPage() {
   const facets = variationFacets(variations, {})
   return (
-    <main className="registry-container flex flex-1 flex-col gap-6 py-9 sm:py-12">
+    <main className="registry-container flex flex-1 flex-col gap-6 pt-10 pb-12 sm:gap-8 sm:pt-14">
       <StructuredData
         graph={[
           {
@@ -28,14 +28,25 @@ export default function VariationsPage() {
           breadcrumb([["Variations", "/variations"]]),
         ]}
       />
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <header className="text-center">
+        <h1 className="relative inline-block text-5xl font-medium tracking-[-0.065em] sm:text-6xl">
           Variations
+          <sup className="absolute start-full top-0 ms-2 mt-1 font-mono text-xs leading-none font-medium tracking-normal text-muted-foreground sm:mt-1.5 sm:text-sm">
+            {variations.length}
+          </sup>
         </h1>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="sr-only">{description}</p>
       </header>
-
-      <Suspense fallback={<p role="status">Loading variations…</p>}>
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            className="mx-auto h-12 w-full max-w-lg rounded-full border"
+          >
+            <span className="sr-only">Loading variations…</span>
+          </div>
+        }
+      >
         <VariationGallery {...facets} />
       </Suspense>
       <details className="border-t pt-5 text-sm">
