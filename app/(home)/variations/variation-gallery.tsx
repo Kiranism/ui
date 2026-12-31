@@ -20,7 +20,10 @@ import { VariationFilterInput } from "./variation-filter-input"
 const familiesPerPage = 3
 
 export function VariationGallery(
-  facets: Omit<ComponentProps<typeof VariationFilterInput>, "filters">
+  facets: Omit<
+    ComponentProps<typeof VariationFilterInput>,
+    "filters" | "hasResults"
+  >
 ) {
   const params = useSearchParams()
   const filters = readFilters({
@@ -63,7 +66,11 @@ export function VariationGallery(
           />
         }
       >
-        <VariationFilterInput filters={filters} {...facets} />
+        <VariationFilterInput
+          filters={filters}
+          hasResults={list.length > 0}
+          {...facets}
+        />
       </ClientPreview>
 
       {visible.length === 0 ? (

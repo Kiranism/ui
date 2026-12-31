@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { ComboboxChipRemove, ComboboxList } from "@ui-sdk/react/combobox"
 import { SearchIcon, TagIcon, XIcon } from "lucide-react"
 
-import { usage } from "@/lib/usage"
+import { beginSearch, reportSearch, usage } from "@/lib/usage"
 import { Button } from "@/components/ui/button"
 import {
   Combobox,
@@ -31,16 +31,18 @@ const tagPrefix = "tag:"
 
 export function VariationFilterInput({
   filters,
+  hasResults,
   components,
   tags,
 }: {
   filters: VariationFilters
+  hasResults: boolean
   components: Facet[]
   tags: Facet[]
 }) {
   const anchor = useComboboxAnchor()
   const router = useRouter()
-  const [, startTransition] = useTransition()
+  const [pending, startTransition] = useTransition()
   const revision = useRef(0)
   const [selection, setSelection] = useOptimistic<Selection>({
     values: [
@@ -64,7 +66,14 @@ export function VariationFilterInput({
     []
   )
 
+  // Wait for the latest navigation to commit before using the gallery
+  // result count. An empty tag picker does not mean the gallery is empty.
+  useEffect(() => {
+    if (!pending && filters.q) reportSearch("gallery", hasResults)
+  }, [pending, filters.q, hasResults])
+
   function update(next: Selection, delay = 0) {
+    beginSearch("gallery", delay ? next.query : "")
     const request = ++revision.current
     const href = galleryHref({
       component: unprefix(next.values, componentPrefix),

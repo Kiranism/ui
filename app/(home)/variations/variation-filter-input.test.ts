@@ -19,6 +19,7 @@ test("the tag picker includes the last tag and preserves a linked component", as
   render(
     createElement(VariationFilterInput, {
       ...facets,
+      hasResults: true,
       filters: { component: "input" },
     })
   )

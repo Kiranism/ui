@@ -87,6 +87,27 @@ and `copy_snapshot`, `copy_call`, `copy_response`. The `agent_action` tag pairs
 the SDK action name with its outcome. Custom events omit clipboard contents,
 prompts, choices entered into demos, search strings and trace payloads.
 
+### Search analytics
+
+In Clarity, use **Filters → Custom tags** for sessions and **Smart events**
+for event totals. The search tags use published component IDs.
+
+| Event | When it fires |
+| --- | --- |
+| `component_searched` | A settled docs or gallery query matches a component ID, ignoring case, spaces, hyphens and underscores. |
+| `search_result_selected` | A search leads to a component doc or a variation detail page. Partial queries can lead to a selection too. |
+| `search_no_results` | An actual search returns no results. The query is omitted. |
+| `search_to_copy` | The first successful install command or source copy on the selected result in the same tab. |
+
+For example, filter by `component_searched=date-picker` or
+`search_to_copy=input`. To narrow a specific step to one search surface,
+use `search_event=docs:button:search_result_selected`,
+`search_event=gallery:input:search_to_copy` or
+`search_event=gallery:search_no_results`. A new search, navigating away,
+reloading or withdrawing consent clears copy attribution. A selection
+credits the result opened, even when the original search was a partial match.
+Tag counts represent sessions, so repeated actions in one session can share a tag.
+
 ## Layout
 
 ```

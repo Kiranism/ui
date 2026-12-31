@@ -113,6 +113,7 @@ function VariationTile({
       </div>
       <Link
         href={previewHref}
+        data-component-family={item.component}
         prefetch={false}
         className="group/variation grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-b-[inherit] border-t bg-muted/50 px-3 py-3 transition-colors duration-150 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-4"
       >

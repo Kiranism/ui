@@ -1,3 +1,4 @@
+import catalog from "@/content/docs/components/meta.json"
 import { siteConfig } from "@/lib/site"
 
 type CopyKind =
@@ -79,6 +80,8 @@ export function setAnalyticsConsent(granted: boolean) {
   if (!granted) {
     previousSection = "entry"
     currentPath = "entry"
+    search = undefined
+    selection = undefined
   }
   if (granted && !window.clarity) {
     const queue: NonNullable<Window["clarity"]> = (...args) => {
@@ -122,6 +125,92 @@ export function usage(event: UsageEvent, tags: Tags = {}) {
   send("event", event)
 }
 
+type SearchSource = "docs" | "gallery"
+const componentNames = new Map(
+  catalog.pages.map((name) => [name.replaceAll("-", ""), name])
+)
+let search:
+  | {
+      source: SearchSource
+      component?: string
+      reported: boolean
+    }
+  | undefined
+let selection:
+  | {
+      source: SearchSource
+      component: string
+      target: string
+    }
+  | undefined
+
+// Keep only catalog identifiers, never the query or result text. A new
+// search cancels attribution even when the new term isn't in the catalog.
+export function beginSearch(source: SearchSource, value: string) {
+  if (!enabled) return
+  selection = undefined
+  const key = value
+    .trim()
+    .toLowerCase()
+    .replace(/[ _-]+/g, "")
+  search = key
+    ? { source, component: componentNames.get(key), reported: false }
+    : undefined
+}
+
+function searchEvent(
+  source: SearchSource,
+  event:
+    | "component_searched"
+    | "search_result_selected"
+    | "search_no_results"
+    | "search_to_copy",
+  component?: string
+) {
+  send("set", "search_source", source)
+  if (component) send("set", event, component)
+  send(
+    "set",
+    "search_event",
+    component ? `${source}:${component}:${event}` : `${source}:${event}`
+  )
+  send("event", event)
+}
+
+export function reportSearch(source: SearchSource, hasResults: boolean) {
+  if (!enabled || search?.source !== source || search.reported) return
+  search.reported = true
+  if (search.component)
+    searchEvent(source, "component_searched", search.component)
+  if (!hasResults) {
+    searchEvent(source, "search_no_results")
+    search = undefined
+  }
+}
+
+export function selectSearchResult(
+  source: SearchSource,
+  url: string,
+  family?: string
+) {
+  if (!enabled) return
+  if (source === "docs") usage("search_result_open")
+  if (search?.source !== source) return
+  // Keyboard selection can beat the idle timer. Do not count a result
+  // from a previous gallery filter while a replacement is still loading.
+  if (source === "docs") reportSearch(source, true)
+  if (!search.reported) return
+  search = undefined
+  const target = url.split(/[?#]/, 1)[0].replace(/\/$/, "")
+  const component =
+    source === "docs"
+      ? target.match(/^\/docs\/components\/([a-z0-9-]+)$/)?.[1]
+      : family
+  if (!component || !catalog.pages.includes(component)) return
+  searchEvent(source, "search_result_selected", component)
+  selection = { source, component, target }
+}
+
 // Only use known sections for internal navigation. The first observed page
 // may be where the visitor opted in, so "entry" doesn't imply direct traffic.
 function section() {
@@ -137,6 +226,10 @@ function section() {
 
 export function trackPage() {
   if (!enabled) return
+  search = undefined
+  if (selection && selection.target !== location.pathname.replace(/\/$/, "")) {
+    selection = undefined
+  }
   const next = section()
   currentPath = `${previousSection}>${next}`
   previousSection = next
@@ -163,6 +256,11 @@ export function observeUsage() {
           .componentFamily
     const registryItem = button.closest<HTMLElement>("[data-registry-item]")
       ?.dataset.registryItem
+    const result =
+      selection?.target === location.pathname.replace(/\/$/, "") &&
+      selection.component === family
+        ? selection
+        : undefined
     usage("copy_click", tags)
     // Both libraries expose success only after the clipboard promise resolves.
     // Repeated clicks during an existing success state are attempts only.
@@ -174,6 +272,10 @@ export function observeUsage() {
       stop()
       if (!enabled) return
       if (kind === "install" || kind === "source") {
+        if (result && result === selection) {
+          selection = undefined
+          searchEvent(result.source, "search_to_copy", result.component)
+        }
         send("set", "copy_path", path)
         if (family && /^[a-z0-9-]{1,90}$/.test(family)) {
           send("set", "copied_component", family)
@@ -201,12 +303,6 @@ export function observeUsage() {
 
   function click(e: MouseEvent) {
     if (!(e.target instanceof Element)) return
-    if (
-      e.target.closest(
-        '[role="dialog"] [role="listbox"][aria-label="Search"] [role="option"]'
-      )
-    )
-      usage("search_result_open")
     const el = e.target.closest<HTMLElement>(
       "button, a[href], summary, [role=tab]"
     )
@@ -244,26 +340,21 @@ export function observeUsage() {
         usage("showcase_open")
       if (el.href === siteConfig.links.starter) usage("starter_open")
       const item = el.pathname.match(/^\/variation-preview\/([a-z0-9-]+)$/)?.[1]
-      if (item && el.origin === location.origin)
+      if (item && el.origin === location.origin) {
         usage("variation_open", { item })
+        if (
+          location.pathname === "/variations" &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.shiftKey
+        ) {
+          selectSearchResult("gallery", el.pathname, el.dataset.componentFamily)
+        }
+      }
     }
   }
-  const searches = new WeakSet<Element>()
-  function search(e: Event) {
-    const input = e.target
-    if (
-      !(input instanceof HTMLInputElement) ||
-      !input.matches('[role="dialog"] input[aria-label="Search"]') ||
-      searches.has(input)
-    )
-      return
-    searches.add(input)
-    usage("docs_search")
-  }
-  document.addEventListener("input", search, true)
   document.addEventListener("click", click, true)
   return () => {
-    document.removeEventListener("input", search, true)
     document.removeEventListener("click", click, true)
     for (const stop of pending.values()) stop()
   }
