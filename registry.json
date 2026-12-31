@@ -16,8 +16,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -36,8 +36,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -167,7 +167,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -207,7 +208,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -227,7 +229,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -252,7 +255,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/date-picker",
@@ -275,7 +279,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "input-group"
@@ -294,7 +299,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -325,7 +331,8 @@
       "title": "Toolbar",
       "description": "Buttons, toggles and menus behind one tab stop, moved between with the arrow keys.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils",
@@ -347,7 +354,8 @@
       "title": "Date picker",
       "description": "A typed date field with a calendar popup, for a date or a range.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -375,7 +383,8 @@
       "title": "Color picker",
       "description": "Area, hue and alpha sliders, eye dropper, typed value and presets, inline or in a popover.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -400,7 +409,8 @@
       "title": "File input",
       "description": "Pick, drop or paste files, with checks, previews and a removable list.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -424,7 +434,8 @@
       "title": "Token input",
       "description": "Text with inline tokens, plus TagsInput for a string[] of free-text tags.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -447,7 +458,8 @@
       "title": "Tree",
       "description": "A tree of folders and files with keyboard navigation, typeahead and single or multiple selection.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -470,7 +482,8 @@
       "title": "Listbox",
       "description": "A list of options that stays in view, with keyboard navigation, typeahead and multiple selection with Shift ranges.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -492,7 +505,8 @@
       "title": "Meter",
       "description": "A reading within a known range, like storage used or seats taken.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -582,7 +596,8 @@
       "title": "Notification card",
       "description": "A notification with unread state, relative time and inline actions.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "files": [
@@ -622,7 +637,8 @@
       "title": "Infobar",
       "description": "A collapsible side panel with switchable views. Becomes a sheet on mobile, or a bottom drawer for views that stay open.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -648,7 +664,8 @@
       "title": "Theme toggle",
       "description": "A light/dark toggle that reveals the new theme as a circle from the click point.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react",
         "next-themes"
       ],
@@ -743,7 +760,8 @@
       "title": "Command menu",
       "description": "A ⌘K palette with grouped navigation, key sequences like g then d, and theme commands.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react",
         "next-themes"
       ],
@@ -804,7 +822,8 @@
         }
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -877,8 +896,8 @@
         "iframeHeight": 650
       },
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -903,7 +922,8 @@
       "title": "Overview",
       "description": "The dashboard overview page: KPI cards, device and traffic charts, browser share and recent sales.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react",
         "recharts"
       ],
@@ -936,8 +956,8 @@
       "title": "Faceted",
       "description": "Multi-select filter popover on the UI SDK Combobox, for data table facets.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -961,7 +981,8 @@
       "title": "File preview",
       "description": "A file tile with type icon, image thumbnail, progress and remove.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -983,8 +1004,8 @@
       "title": "Kanban",
       "description": "Drag and drop board: columns and cards reorder and move across columns.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -1076,7 +1097,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -1097,7 +1119,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1119,7 +1142,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1141,7 +1165,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority"
       ],
       "registryDependencies": [
@@ -1164,7 +1189,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -1185,7 +1211,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -1206,7 +1233,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1230,7 +1258,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "lucide-react"
       ],
@@ -1254,7 +1283,8 @@
         "lists"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -1275,7 +1305,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1298,7 +1329,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/kiranism-utils"
@@ -1319,7 +1351,8 @@
         "charts"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1341,8 +1374,8 @@
         "theming"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/segmented-control"
@@ -1363,8 +1396,8 @@
         "lists"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1386,8 +1419,8 @@
         "lists"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -1408,8 +1441,8 @@
         "dashboard"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1431,7 +1464,8 @@
         "overlays"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1456,8 +1490,8 @@
         "ai"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1481,8 +1515,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -1503,8 +1537,8 @@
         "lists"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -1525,8 +1559,8 @@
         "lists"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -1548,8 +1582,8 @@
         "components"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "utils"
@@ -1571,7 +1605,8 @@
         "form"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1630,7 +1665,7 @@
         "team"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1898,7 +1933,8 @@
       "title": "Confirmation with a bare footer",
       "description": "Place confirmation actions on the same surface as the dialog body.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "alert-dialog",
@@ -1923,7 +1959,8 @@
       "title": "Destructive confirmation",
       "description": "Require explicit confirmation before deleting a draft.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "alert-dialog",
@@ -1948,7 +1985,8 @@
       "title": "Address lookup",
       "description": "Street suggestions from a provider function you swap for Mapbox, Google or your own API.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1976,7 +2014,8 @@
       "title": "Async suggestions",
       "description": "Waits for typing to pause, cancels stale requests and says how many came back.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/autocomplete",
@@ -3052,7 +3091,7 @@
       "title": "Removable badge",
       "description": "Remove a filter badge using a named keyboard-focusable action.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3426,7 +3465,8 @@
       "title": "Animated hamburger button",
       "description": "Morph three menu lines into a close icon when pressed.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button"
@@ -3450,7 +3490,8 @@
       "title": "Button with an animated status dot",
       "description": "Show a pulsing presence indicator that respects reduced motion.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button"
@@ -3862,7 +3903,8 @@
       "title": "Like button with count",
       "description": "Toggle a reaction and update its adjacent count.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4110,7 +4152,8 @@
       "title": "Rotating plus button",
       "description": "Rotate a plus icon into a close symbol when the floating action is pressed.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4251,7 +4294,8 @@
       "title": "Star button with a count badge",
       "description": "Toggle a reaction and update its adjacent count.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4299,7 +4343,8 @@
       "title": "Appointment calendar",
       "description": "Choose a day and one available half-hour appointment slot.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "calendar",
@@ -4347,7 +4392,8 @@
       "title": "Calendar with a current month button",
       "description": "Return to the current month while keeping the selected date.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -4395,7 +4441,8 @@
       "title": "Pricing calendar",
       "description": "Show a price next to each bookable date, with accessible price announcements.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/date-picker",
@@ -4534,7 +4581,8 @@
       "title": "Range calendar with date presets",
       "description": "Apply a preset and navigate to its date while keeping the calendar editable.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -4670,7 +4718,8 @@
       "title": "Calendar with date presets",
       "description": "Apply a preset and navigate to its date while keeping the calendar editable.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -4791,7 +4840,8 @@
       "title": "Calendar with a today button",
       "description": "Return to the current month and select today.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -4839,7 +4889,8 @@
       "title": "Calendar with unavailable dates",
       "description": "Exclude past dates, weekends, and booked dates from an available range.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "calendar"
@@ -4864,7 +4915,8 @@
       "title": "Calendar with week numbers",
       "description": "Show ISO week numbers in a fixed six-row grid.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/date-picker",
@@ -5166,6 +5218,48 @@
       ]
     },
     {
+      "name": "carousel-basic",
+      "type": "registry:component",
+      "title": "Project carousel",
+      "description": "Browse project milestones one slide at a time.",
+      "registryDependencies": [
+        "carousel"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/carousel/carousel-basic.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "carousel",
+        "navigation",
+        "slides"
+      ]
+    },
+    {
+      "name": "carousel-metrics",
+      "type": "registry:component",
+      "title": "Two cards per view",
+      "description": "Show a pair of weekly metrics on each slide and loop back to the first pair.",
+      "registryDependencies": [
+        "carousel"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/carousel/carousel-metrics.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "carousel",
+        "dashboard",
+        "slides"
+      ]
+    },
+    {
       "name": "chat-attachment-composer",
       "type": "registry:component",
       "title": "Chat composer with attachments",
@@ -5195,7 +5289,8 @@
       "title": "Chat connection states",
       "description": "Switch among loading, empty, reconnecting, error, and restricted states while keeping the message draft.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/chat",
@@ -5392,7 +5487,8 @@
       "title": "Checkbox group",
       "description": "Choose several independently selectable notification channels.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "checkbox"
@@ -5416,7 +5512,8 @@
       "title": "Checkbox group with a disabled option",
       "description": "Keep a channel locked while allowing changes to the other options.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "checkbox"
@@ -5440,7 +5537,8 @@
       "title": "Checkbox group in a form",
       "description": "Submit multiple selections together and display which channels were saved.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -5465,7 +5563,8 @@
       "title": "Nested checkbox groups",
       "description": "Select all permissions or manage one branch with its own mixed-state checkbox.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "checkbox"
@@ -5489,7 +5588,8 @@
       "title": "Checkbox group with select all",
       "description": "Use one parent checkbox to select every channel, with a mixed state for a partial selection.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "checkbox"
@@ -5582,7 +5682,8 @@
       "title": "Multiple combobox with a leading icon",
       "description": "Keep a search icon before the selected chips and search field.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5608,7 +5709,8 @@
       "title": "Combobox with a clear button",
       "description": "Clear the committed selection and the input using a separate action.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5767,7 +5869,8 @@
       "title": "Multiple combobox with chips",
       "description": "Pick several fruits and remove selections from labeled chips.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5793,7 +5896,8 @@
       "title": "Multiple combobox in a form",
       "description": "Submit several selected values and validate that the form has at least one selection.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5865,7 +5969,7 @@
       "title": "Combobox with search in the popup",
       "description": "Show the selected country on a button and move the search field into the popup.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5892,8 +5996,8 @@
       "title": "Combobox with a select-style trigger",
       "description": "Open a search popup from a select-style trigger with a stacked chevron icon.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5941,7 +6045,7 @@
       "title": "Time zone combobox with popup search",
       "description": "Keep a button-sized trigger and filter offset-sorted time zones inside its popup.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6013,7 +6117,8 @@
       "title": "Grouped command palette",
       "description": "Open a command dialog with a shortcut, filter suggestions, and run a command.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -6041,8 +6146,8 @@
       "title": "Command palette with an assistant",
       "description": "Search commands or switch to a simulated question-and-answer flow.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6117,7 +6222,8 @@
       "title": "Composer with asynchronous mentions",
       "description": "Search for people by name or team, cancel older queries, and show loading feedback.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6166,7 +6272,8 @@
       "title": "Composer with continuous mentions",
       "description": "Pick individual people or tags, or hold Shift to add multiple mentions without dismissing the suggestion list.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/composer",
@@ -6194,7 +6301,8 @@
       "title": "Composer with a custom suggestion list",
       "description": "Show each person's team in a two-line suggestion and match name prefixes without accents.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/composer",
@@ -6220,7 +6328,8 @@
       "title": "Composer pinned in a drawer",
       "description": "Keep the message composer visible while the conversation scrolls inside a drawer.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/chat",
@@ -6248,7 +6357,8 @@
       "title": "Composer with inline emoji suggestions",
       "description": "Find emoji with a colon query and insert the selected character as plain text.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/composer",
@@ -6274,7 +6384,8 @@
       "title": "Composer with mention and action buttons",
       "description": "Open the mention or slash list from leading buttons or by typing the trigger.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/composer"
@@ -6321,7 +6432,8 @@
       "title": "Composer with people, teams, and actions",
       "description": "Type @ to mention a person or team, or / to insert an action.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/composer"
@@ -6368,7 +6480,8 @@
       "title": "Composer with person, team, and action chips",
       "description": "Insert people, teams, and actions as individually styled removable tokens.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6666,7 +6779,8 @@
       "title": "Basic date picker",
       "description": "Pick a single date from a button-triggered calendar.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6694,7 +6808,8 @@
       "title": "Date picker that closes on selection",
       "description": "Close the popup and return to the trigger once a date is selected.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6722,7 +6837,8 @@
       "title": "Labeled date picker with searchable navigation",
       "description": "Choose a start date after searching for a month or year.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6751,7 +6867,8 @@
       "title": "Multiple dates picker",
       "description": "Select several dates and show the first three with an overflow count.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6780,7 +6897,8 @@
       "title": "Date picker with presets",
       "description": "Pick today or a future date from presets or the calendar.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6808,7 +6926,8 @@
       "title": "Date range picker",
       "description": "Pick two dates and display the interval on the trigger.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6836,7 +6955,8 @@
       "title": "Date picker with a select-style trigger",
       "description": "Use a compact date trigger with a chevron and placeholder.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6864,7 +6984,8 @@
       "title": "Two-month date range picker",
       "description": "Open two months at once and choose a range across them.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6937,7 +7058,8 @@
       "title": "Dialog with discard confirmation",
       "description": "Ask before closing a message draft with unsaved text.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/ui-sdk-textarea",
@@ -6964,7 +7086,8 @@
       "title": "Dialog opened from a menu",
       "description": "Open a modal from an action menu and return focus to the menu trigger when it closes.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -7082,7 +7205,8 @@
       "title": "Chat drawer with a pinned composer",
       "description": "Keep the composer above the on-screen keyboard while the conversation history scrolls.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/chat",
@@ -7111,7 +7235,8 @@
       "title": "Left drawer with a swipe area",
       "description": "Drag inward from the left edge or activate its trigger to open navigation.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/drawer-surface",
@@ -7370,7 +7495,8 @@
       "title": "Drawer with snap points",
       "description": "Resize a bottom drawer between a compact preview and the viewport height.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/drawer-surface",
@@ -7469,9 +7595,12 @@
       "type": "registry:component",
       "title": "Field with autocomplete",
       "description": "Search fruit suggestions from a labeled input with a hint.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "@kiranism/autocomplete",
-        "field"
+        "@kiranism/autocomplete"
       ],
       "files": [
         {
@@ -7492,11 +7621,11 @@
       "title": "Field with a checkbox group",
       "description": "Group related choices under a shared legend and give each control a label.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
-        "checkbox",
-        "field"
+        "checkbox"
       ],
       "files": [
         {
@@ -7516,9 +7645,12 @@
       "type": "registry:component",
       "title": "Field with a checkbox",
       "description": "Click the field label or activate the control directly.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "checkbox",
-        "field"
+        "checkbox"
       ],
       "files": [
         {
@@ -7538,9 +7670,12 @@
       "type": "registry:component",
       "title": "Field with a combobox",
       "description": "Pick one fruit from a searchable and labeled combobox.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "combobox",
-        "field"
+        "combobox"
       ],
       "files": [
         {
@@ -7560,10 +7695,13 @@
       "type": "registry:component",
       "title": "Complete form with fields",
       "description": "Validate name and email, choose a role, and submit newsletter preferences.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
         "button",
         "checkbox",
-        "field",
         "input",
         "select"
       ],
@@ -7585,8 +7723,11 @@
       "type": "registry:component",
       "title": "Field with a description",
       "description": "Associate a profile visibility hint with the name input.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "input"
       ],
       "files": [
@@ -7607,8 +7748,11 @@
       "type": "registry:component",
       "title": "Disabled field",
       "description": "Show an unavailable email input with its explanation.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "input"
       ],
       "files": [
@@ -7629,8 +7773,11 @@
       "type": "registry:component",
       "title": "Field with a validation error",
       "description": "Show the invalid state and associate the error with the email input.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "input"
       ],
       "files": [
@@ -7652,11 +7799,12 @@
       "title": "Field with an input action",
       "description": "Submit a subscription from inside the email field and clear validation when it is corrected.",
       "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
-        "@kiranism/input-group-control",
-        "field"
+        "@kiranism/input-group-control"
       ],
       "files": [
         {
@@ -7677,13 +7825,13 @@
       "title": "Field with a multiple combobox",
       "description": "Select several fruits and remove selected chips from the labeled field.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
         "button",
-        "combobox",
-        "field"
+        "combobox"
       ],
       "files": [
         {
@@ -7703,9 +7851,12 @@
       "type": "registry:component",
       "title": "Field with a number input",
       "description": "Scrub the quantity label or use step buttons and read the allowed range.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "@kiranism/number-input",
-        "field"
+        "@kiranism/number-input"
       ],
       "files": [
         {
@@ -7725,8 +7876,11 @@
       "type": "registry:component",
       "title": "Field with a radio group",
       "description": "Group related choices under a shared legend and give each control a label.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "radio-group"
       ],
       "files": [
@@ -7747,9 +7901,12 @@
       "type": "registry:component",
       "title": "Required field",
       "description": "Mark a password as required and show its validation message on submit.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
         "button",
-        "field",
         "input"
       ],
       "files": [
@@ -7770,8 +7927,11 @@
       "type": "registry:component",
       "title": "Field with a select",
       "description": "Select a country through a labeled field with an optional hint.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "select"
       ],
       "files": [
@@ -7792,9 +7952,12 @@
       "type": "registry:component",
       "title": "Field with a slider",
       "description": "Label the slider and announce the optional setting and its value.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "@kiranism/slider-control",
-        "field"
+        "@kiranism/slider-control"
       ],
       "files": [
         {
@@ -7814,8 +7977,11 @@
       "type": "registry:component",
       "title": "Field with a switch",
       "description": "Click the field label or activate the control directly.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "switch"
       ],
       "files": [
@@ -7836,9 +8002,12 @@
       "type": "registry:component",
       "title": "Field with a textarea",
       "description": "Associate a bio textarea with its label and a 500-character limit.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "@kiranism/ui-sdk-textarea",
-        "field"
+        "@kiranism/ui-sdk-textarea"
       ],
       "files": [
         {
@@ -7858,8 +8027,11 @@
       "type": "registry:component",
       "title": "Field with live validity",
       "description": "Inspect the browser’s validation state as the email changes.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "field",
         "input"
       ],
       "files": [
@@ -7970,7 +8142,7 @@
       "title": "Collapsible frame with removal",
       "description": "Expand or collapse the panel and remove the frame independently.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -8324,7 +8496,8 @@
       "title": "Nested groups",
       "description": "Keep page numbers together and place previous and next beside them.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -8593,7 +8766,8 @@
       "title": "Aspect ratio presets",
       "description": "Free, square, 4:3 and 16:9, with the crop size in pixels.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/image-cropper",
@@ -8618,7 +8792,8 @@
       "title": "Avatar editor",
       "description": "A round frame you pan and zoom, saved as a 256 pixel image.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/image-cropper",
@@ -8666,7 +8841,8 @@
       "title": "Upload avatar in a dialog",
       "description": "Pick a file, crop it in a dialog, and see the new avatar in place.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/file-input",
@@ -9041,7 +9217,8 @@
       "title": "URL bar with a favorite toggle",
       "description": "Compose a protocol prefix, information popover, and favorite action around a URL field.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -9233,7 +9410,8 @@
       "title": "Input group with clear",
       "description": "Clear the field and return focus without an extra tab stop.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -9479,7 +9657,8 @@
       "title": "Input group with password strength",
       "description": "Show or hide the password and update a strength indicator.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -9689,7 +9868,8 @@
       "title": "Input group with textarea actions",
       "description": "Place an action menu, usage indicator, and send button below a draft.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -9756,6 +9936,56 @@
         "kbd",
         "keyboard",
         "help"
+      ]
+    },
+    {
+      "name": "label-input",
+      "type": "registry:component",
+      "title": "Label for a text input",
+      "description": "Focus a text input by pressing its visible label.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/label/label-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "label",
+        "form",
+        "controls"
+      ]
+    },
+    {
+      "name": "label-radio-group",
+      "type": "registry:component",
+      "title": "Label for a radio group",
+      "description": "Move focus to the selected delivery option by pressing the group label.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/label/label-radio-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "label",
+        "form",
+        "selection"
       ]
     },
     {
@@ -9881,7 +10111,8 @@
       "title": "Menu that opens on hover",
       "description": "Open a menu when the pointer rests on its trigger and keep its standard keyboard and click controls.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "button",
@@ -9993,6 +10224,48 @@
         "menu",
         "navigation",
         "controls"
+      ]
+    },
+    {
+      "name": "menubar-editor",
+      "type": "registry:component",
+      "title": "Editor menubar",
+      "description": "Choose a heading style or switch paragraph alignment from adjacent menus.",
+      "registryDependencies": [
+        "menubar"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/menubar/menubar-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "menubar",
+        "navigation",
+        "editor"
+      ]
+    },
+    {
+      "name": "menubar-view",
+      "type": "registry:component",
+      "title": "View preferences",
+      "description": "Toggle the editor preview and select a display density.",
+      "registryDependencies": [
+        "menubar"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/menubar/menubar-view.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "menubar",
+        "navigation",
+        "settings"
       ]
     },
     {
@@ -10547,7 +10820,8 @@
       "title": "Masked access code",
       "description": "Obscure entered characters in the visible code slots.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "field",
@@ -10642,7 +10916,8 @@
       "title": "Code with placeholder hints",
       "description": "Show a hint in each empty slot until it receives focus.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "field",
@@ -10690,9 +10965,12 @@
       "type": "registry:component",
       "title": "Numbered pagination",
       "description": "Jump to a numbered page or move one page at a time.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "button",
-        "pagination"
+        "button"
       ],
       "files": [
         {
@@ -10712,9 +10990,12 @@
       "type": "registry:component",
       "title": "Previous and next pagination",
       "description": "Move between pages with two buttons and preserve the first and last page boundaries.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
-        "button",
-        "pagination"
+        "button"
       ],
       "files": [
         {
@@ -10734,9 +11015,12 @@
       "type": "registry:component",
       "title": "Pagination with a range selector",
       "description": "Jump to a range of records or move through ranges with previous and next buttons.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
       "registryDependencies": [
         "button",
-        "pagination",
         "select"
       ],
       "files": [
@@ -10884,7 +11168,8 @@
       "title": "Animated shared popover",
       "description": "Move a single popover between two buttons and update its content when the anchor changes.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -10932,7 +11217,8 @@
       "title": "Split button with a selection popover",
       "description": "Confirm all, reject all, or choose which booking occurrences to act on.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -10960,7 +11246,8 @@
       "title": "Popover with close controls",
       "description": "Dismiss an informational popover from a labeled icon or a footer button.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -10986,7 +11273,7 @@
       "title": "Appearance settings",
       "description": "Density, text size and motion for one area, with a live preview.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/preferences"
@@ -11250,7 +11537,8 @@
       "title": "Color palette radio cards",
       "description": "Pick a palette from four-column swatch cards with focus and hover labels.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/palette-swatches",
@@ -11487,6 +11775,48 @@
       ]
     },
     {
+      "name": "resizable-inbox",
+      "type": "registry:component",
+      "title": "Resizable inbox",
+      "description": "Adjust the split between the message list and the selected message.",
+      "registryDependencies": [
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/resizable/resizable-inbox.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "resizable",
+        "layout",
+        "panels"
+      ]
+    },
+    {
+      "name": "resizable-vertical",
+      "type": "registry:component",
+      "title": "Collapsible output panel",
+      "description": "Resize a vertical split or collapse the output panel with Enter.",
+      "registryDependencies": [
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/resizable/resizable-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "resizable",
+        "layout",
+        "panels"
+      ]
+    },
+    {
       "name": "scheduler-calendar",
       "type": "registry:component",
       "title": "Week calendar",
@@ -11514,7 +11844,8 @@
       "title": "Scroll area with fading edges",
       "description": "Reveal edge fades only where more activity can be scrolled into view.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -11535,7 +11866,8 @@
       "title": "Horizontal scroll area",
       "description": "Browse a wide strip of report cards in a narrow viewport.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -11556,7 +11888,8 @@
       "title": "Horizontal scroll area with a gutter",
       "description": "Reserve space below the cards so the scrollbar never overlays them.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -11577,7 +11910,8 @@
       "title": "Two-axis scroll area",
       "description": "Navigate both axes of a table inside one bounded viewport.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -11598,7 +11932,8 @@
       "title": "Vertical scroll area",
       "description": "Keep a long activity list within a fixed height.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -12047,6 +12382,8 @@
       "title": "Select with option icons",
       "description": "Show each category icon in both the option and the selected value.",
       "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -12357,7 +12694,8 @@
       "title": "Scoped shortcuts",
       "description": "Inbox keys that only run while the inbox has focus, listed under their own heading next to the page-wide ones.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/shortcuts-dialog",
@@ -12785,7 +13123,8 @@
       "title": "Range slider with swapping thumbs",
       "description": "Move either thumb through its neighbor while keeping focus on the thumb being moved.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -13048,6 +13387,54 @@
         "spinner",
         "loading",
         "status"
+      ]
+    },
+    {
+      "name": "stepper-setup",
+      "type": "registry:component",
+      "title": "Workspace setup",
+      "description": "Move through three setup stages in order and keep your entries when going back.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stepper/stepper-setup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stepper",
+        "form",
+        "navigation"
+      ]
+    },
+    {
+      "name": "stepper-vertical",
+      "type": "registry:component",
+      "title": "Vertical launch checklist",
+      "description": "Jump to any release stage to read its checklist.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "registry/variations/stepper/stepper-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "variation",
+        "stepper",
+        "navigation",
+        "workflow"
       ]
     },
     {
@@ -14652,7 +15039,8 @@
       "title": "Bookmark toggle with feedback",
       "description": "Save or remove a bookmark with a tooltip and a success toast beside the toggle.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15027,7 +15415,8 @@
       "title": "Toolbar with formatting controls",
       "description": "Use alignment toggles, number-format buttons, and a font select in one toolbar.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15057,7 +15446,8 @@
       "title": "Animated shared tooltip",
       "description": "Move a single tooltip between multi-select formatting controls and update its label.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15082,7 +15472,8 @@
       "title": "Animated tooltip on a vertical button group",
       "description": "Move one side tooltip along a vertical control group and update its hint.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15222,7 +15613,8 @@
       "title": "People, records and commands",
       "description": "@ for people, # for records loaded from your API, / for commands, in one field.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/trigger-menu"
@@ -15295,7 +15687,8 @@
       "title": "Network requests",
       "description": "A page's requests with their size, and DOMContentLoaded drawn down every row.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/waterfall"
@@ -15320,7 +15713,8 @@
       "title": "Build pipeline",
       "description": "CI steps with a status and duration column, the failed step in red.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15346,7 +15740,8 @@
       "title": "Trace with details",
       "description": "Spans colored by kind; select one to see its timing beside the trace.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@kiranism/waterfall",
@@ -15372,7 +15767,8 @@
       "title": "Zoom and pan",
       "description": "Zoom into part of a long trace and move along it; bars outside shrink to the edge.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -15419,7 +15815,7 @@
       "title": "Saved layout",
       "description": "A layout kept with UI SDK storage between visits, a pinned header widget that stays put, and a reset.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.26",
         "lucide-react"
       ],
       "registryDependencies": [

@@ -52,3 +52,15 @@ import {
 Built on the UI SDK behaviours [`createTransfer`](https://ui-sdk.dev/docs/core/behaviors) and `createRovingFocus` with `spatialMove`. Drag an item to another list (a copy follows the pointer and the item waits where it will land), or focus it and press Space: Left and Right carry it to the next list, Up and Down place it, Space drops it and Escape puts it back. `onValueChange` hears each move once, and screen readers hear every step.
 
 `accepts` turns an item away from a list, like a team at its limit; that list fades while the item moves and the keyboard skips it. `TransferListMove` sends its item to another list in one press. `isItemLocked` keeps an item from being picked up.
+
+## Keyboard and accessibility
+
+Give both lists distinct names. Offer a transfer action that does not require dragging.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/transfer-list.md and check my project's UI SDK setup.
+Use the transfer-list example from https://ui.kiranism.dev/r/transfer-list.json.
+Create available and assigned lists. Transfer a person and verify each list count.
+```

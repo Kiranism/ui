@@ -12,3 +12,21 @@ description: Navigate numbered pages, previous and next pages, or selectable res
 ## Variations
 
 <Variations component="pagination" />
+
+## UI SDK props
+
+Set `pageCount` or supply `total` and `pageSize`. Pair `page` with `onPageChange` for server results.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/pagination) for the full primitive API.
+
+## Keyboard and accessibility
+
+Name the navigation landmark. Check aria-current on the selected page and the disabled state at both ends.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/pagination.md and check my project's UI SDK setup.
+Use the pagination-numbered example from https://ui.kiranism.dev/r/pagination-numbered.json.
+Add pagination for 12 report pages. Jump to page 12 and verify Next cannot advance.
+```

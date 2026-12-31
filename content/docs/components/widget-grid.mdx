@@ -50,3 +50,15 @@ const [layout, setLayout] = React.useState<WidgetLayout>({
 Built on UI SDK's [`createResize`](https://ui-sdk.dev/docs/core/behaviors). Boxes are kept in cells (`x`, `y`, `width`, `height`) on a grid of `columns` (12 by default) square cells, and `scale` is a cell's measured size, so a drag follows the pointer and the widget snaps cell by cell. The move handle and the corner are buttons: drag them, or focus one and use the arrow keys (Shift for two cells). Escape puts a drag back, and `onValueChange` hears the new layout once, on drop.
 
 A drop that would overlap another widget is refused and the widget slides back; the card shows a red ring while it would. Set `minSize` per widget (2 by 2 by default) and `locked` for widgets that stay put. Keep the layout in a cookie or your database to restore it.
+
+## Keyboard and accessibility
+
+Store `value` through `onValueChange`. Name every widget and make its move and resize controls reachable by keyboard.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/widget-grid.md and check my project's UI SDK setup.
+Use the widget-grid example from https://ui.kiranism.dev/r/widget-grid.json.
+Arrange three dashboard widgets. Resize a widget, save the layout and restore it.
+```

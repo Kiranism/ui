@@ -31,6 +31,14 @@ Open [localhost:3000](http://localhost:3000) to browse components and variations
 | `bun run build:pages`     | Exports and verifies the static site in `out/` for Pages         |
 | `bun run registry:build`  | Only the registry: `registry/__index__.tsx` + `shadcn build`    |
 | `bun run registry:index`  | Only the example index used by `<ComponentPreview />`           |
+| `bun scripts/check-sdk-coverage.ts` | Checks the installed React catalog against the docs and lead example imports |
+| `bun run test` | Runs the interaction tests and checks the SDK bridge in each variation |
+| `bun run benchmark:agent` | Measures input, switch and checkbox snapshot sizes and local action times |
+
+After `bun run build:pages`, run `bunx playwright install chromium` once, then
+`bun run benchmark:agent --all` to check every variation in an isolated browser
+context. See the [benchmark method](https://ui.kiranism.dev/docs/agents) for
+what the measurements include and how to save a report.
 
 ## Cloudflare Pages
 

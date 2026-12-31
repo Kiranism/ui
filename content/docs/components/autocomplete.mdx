@@ -46,3 +46,21 @@ import {
 Built on the UI SDK [Autocomplete](https://ui-sdk.dev/docs/components/autocomplete) and styled like shadcn/ui's [Combobox](https://ui.shadcn.com/docs/components/combobox). The difference is the value: here it's the text, and anything typed is valid, so use it for search boxes, addresses and free-form fields. Use Combobox when the value must be one of the options.
 
 `AutocompleteItemText` bolds the part that matches. Pass `items` with a function as the list's children for long or grouped lists, `useAsyncOptions` from `@ui-sdk/react/async-options` for server results, and `emptyItems` with `openOnFocus` for recent searches.
+
+## UI SDK props
+
+Use `value` and `onValueChange` for free text. Supply suggestions through `items`.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/autocomplete) for the full primitive API.
+
+## Keyboard and accessibility
+
+Keep a visible label. Arrow down to a suggestion and press Enter, then try text outside the list.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/autocomplete.md and check my project's UI SDK setup.
+Use the autocomplete example from https://ui.kiranism.dev/r/autocomplete.json.
+Suggest city names while accepting an unlisted city. Check both paths.
+```

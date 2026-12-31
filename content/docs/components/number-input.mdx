@@ -38,3 +38,21 @@ import {
 Built on the UI SDK [Number Input](https://ui-sdk.dev/docs/components/number-input). The value is a number, or `null` when empty. `format` takes `Intl.NumberFormat` options, so a currency field shows `$2,500.00` and still submits `2500`. Arrow keys step, Shift takes the large step, Home and End jump to the bounds.
 
 Pass a `locale` when the page renders on the server, so the formatted value matches before and after hydration. Name the step buttons after their field, like "Increase seats": every button on a page needs its own name for people and agents.
+
+## UI SDK props
+
+Use `min`, `max` and `step` to constrain edits. Persist the accepted number with `onValueCommit`.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/number-input) for the full primitive API.
+
+## Keyboard and accessibility
+
+Give the editor and both step buttons clear names. Test ArrowUp and ArrowDown at each limit.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/number-input.md and check my project's UI SDK setup.
+Use the number-input example from https://ui.kiranism.dev/r/number-input.json.
+Add a seat counter from one to ten. Verify both bounds using the step buttons.
+```

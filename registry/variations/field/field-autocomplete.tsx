@@ -5,8 +5,7 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import {
   Autocomplete,
   AutocompleteInput,
@@ -16,12 +15,9 @@ import {
 } from "@/registry/components/autocomplete"
 
 export default function Example() {
-  const id = useId()
-  const hintId = useId()
-
   return (
-    <Field className="max-w-sm">
-      <FieldLabel htmlFor={id}>Fruits</FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Fruits</FieldLabel>
       <Autocomplete
         items={[
           "Apple",
@@ -36,17 +32,13 @@ export default function Example() {
           "Pear",
         ]}
       >
-        <AutocompleteInput
-          id={id}
-          aria-describedby={hintId}
-          placeholder="Search fruit…"
-        />
+        <AutocompleteInput placeholder="Search fruit…" />
         <AutocompleteContent>
           <AutocompleteEmpty>No fruit found.</AutocompleteEmpty>
           <AutocompleteList />
         </AutocompleteContent>
       </Autocomplete>
-      <FieldDescription id={hintId}>
+      <FieldDescription className="text-sm text-muted-foreground">
         Select a fruit from the suggestions.
       </FieldDescription>
     </Field>

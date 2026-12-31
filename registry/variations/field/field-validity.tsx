@@ -6,11 +6,10 @@
 "use client"
 
 import { useId, useState } from "react"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { Input } from "@/components/ui/input"
 
 export default function Example() {
-  const id = useId()
   const validityId = useId()
   const [validity, setValidity] = useState({
     valid: false,
@@ -19,10 +18,9 @@ export default function Example() {
     message: "",
   })
   return (
-    <Field className="max-w-sm" data-invalid={!validity.valid}>
-      <FieldLabel htmlFor={id}>Email</FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2" invalid={!validity.valid}>
+      <FieldLabel className="text-sm font-medium">Email</FieldLabel>
       <Input
-        id={id}
         placeholder="Enter your email"
         required
         type="email"

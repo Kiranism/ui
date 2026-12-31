@@ -57,3 +57,15 @@ Built on UI SDK's [`createSpans`](https://ui-sdk.dev/docs/core/behaviors). Drag 
 From the keyboard, the arrows along a track move a focused span one `step`, the arrows across move it to the next track, <kbd>Shift</kbd> with an arrow moves its end, and <kbd>Delete</kbd> removes it. Screen readers hear each change, with the span named by `label`.
 
 Spans overlap by default, and overlapping spans sit side by side (`stackSpans`). Set `overlap={false}` for bookings and anything that needs its own time: a drag stops where it would run into a neighbour. Pass `disabled` with the ids of spans people can't change.
+
+## Keyboard and accessibility
+
+Use `min` and `max` for the schedule and `overlap` for conflicts. Name every scheduled interval and show start and end times in text.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/scheduler.md and check my project's UI SDK setup.
+Use the scheduler example from https://ui.kiranism.dev/r/scheduler.json.
+Plan three intervals without overlap. Verify that resizing cannot push an interval past the schedule.
+```

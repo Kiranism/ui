@@ -41,3 +41,21 @@ toISODate(new Date()) // "2026-11-25", from the local year, month and day
 const { year, month, day } = dateParts("2026-11-25")!
 new Date(year, month - 1, day)
 ```
+
+## UI SDK props
+
+Restrict the calendar with `min` and `max`. Use `locale` to match the surrounding form.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/date-picker) for the full primitive API.
+
+## Keyboard and accessibility
+
+Name the calendar trigger. Check that Escape closes the popup and focus returns to the field or trigger.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/date-picker.md and check my project's UI SDK setup.
+Use the date-picker example from https://ui.kiranism.dev/r/date-picker.json.
+Create a due-date picker, select a date and verify the formatted value in the field.
+```

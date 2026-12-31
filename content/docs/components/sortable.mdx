@@ -46,3 +46,15 @@ import {
 Built on UI SDK behaviours: [`createReorder`](https://ui-sdk.dev/docs/core/behaviors) moves items and [`createRovingFocus`](https://ui-sdk.dev/docs/core/behaviors) with `spatialMove` gives the list one Tab stop. A press becomes a drag after 3px, so a click stays a click, and `onValueChange` hears the new order once, on drop. From the keyboard, Space or Enter picks the focused item up, the arrows (and Home / End) move it, Space or Enter drops it and Escape puts it back. Screen readers hear each step, like "Picked up SAML single sign-on, position 2 of 5".
 
 Set `orientation="horizontal"` for a row or `"grid"` for tiles that wrap (size them with `--sortable-min`). Add `handle` and a `SortableHandle` in each item when rows hold their own controls, `preview` to drag a copy in a list that scrolls, and `isItemLocked` for items that can't be picked up (others still move past them, so keep an item that must stay first outside the list).
+
+## Keyboard and accessibility
+
+Preserve each item id across moves. Offer a keyboard path and verify focus follows the moved row.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/sortable.md and check my project's UI SDK setup.
+Use the sortable example from https://ui.kiranism.dev/r/sortable.json.
+Build a priority list. Move the last item up one place and verify the new order.
+```

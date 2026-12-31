@@ -5,18 +5,14 @@
  */
 "use client"
 
-import { useId, useState } from "react"
-import { Field, FieldLabel, FieldError } from "@/components/ui/field"
+import { Field, FieldLabel, FieldError } from "@ui-sdk/react/field"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
 export default function Example() {
-  const id = useId()
-  const errorId = useId()
-  const [missing, setMissing] = useState(false)
   return (
-    <Field className="max-w-sm" data-invalid={missing}>
-      <FieldLabel htmlFor={id}>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">
         Password{" "}
         <span aria-hidden="true" className="text-destructive">
           *
@@ -26,28 +22,15 @@ export default function Example() {
         className="grid gap-2"
         onSubmit={(event) => {
           event.preventDefault()
-          setMissing(false)
         }}
       >
-        <Input
-          id={id}
-          type="password"
-          placeholder="Enter password"
-          required
-          aria-invalid={missing || undefined}
-          aria-describedby={missing ? errorId : undefined}
-          onInvalid={() => setMissing(true)}
-          onChange={(event) => {
-            if (event.currentTarget.value) setMissing(false)
-          }}
-        />
+        <Input type="password" placeholder="Enter password" required />
         <Button type="submit">Continue</Button>
       </form>
 
-      <FieldError
-        id={errorId}
-        errors={missing ? [{ message: "Please fill out this field." }] : []}
-      />
+      <FieldError role="alert" className="text-sm text-destructive">
+        Please fill out this field.
+      </FieldError>
     </Field>
   )
 }

@@ -12,3 +12,21 @@ description: Compose labels, descriptions, and validation with UI SDK form contr
 ## Variations
 
 <Variations component="field" />
+
+## UI SDK props
+
+Set `name` on the field and `required` on its control. Use `match` on FieldError for specific validation messages.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/field) for the full primitive API.
+
+## Keyboard and accessibility
+
+Let FieldLabel and FieldDescription supply the name and hint. Check the error association after invalid submission.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/field.md and check my project's UI SDK setup.
+Use the field-description example from https://ui.kiranism.dev/r/field-description.json.
+Create a required email field. Submit an invalid address, correct it and check the error clears.
+```

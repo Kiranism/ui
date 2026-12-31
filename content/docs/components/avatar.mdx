@@ -14,3 +14,21 @@ description: Member photos, fallbacks, presence, notification counts, and overla
 <Variations component="avatar" />
 
 Sample portraits from Unsplash. The examples still show initials if a photo fails to load. [Portrait one](https://unsplash.com/photos/7jZiSQ_Jyqg) · [Portrait two](https://unsplash.com/photos/_XbueRj_pQM) · [Portrait three](https://unsplash.com/photos/OoxULYFBFFg)
+
+## UI SDK props
+
+Use `onLoadingStatusChange` to track image loading and `delay` on the fallback to avoid a flash.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/avatar) for the full primitive API.
+
+## Keyboard and accessibility
+
+Provide alt text when the image carries identity. Use empty alt text beside an identical name.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/avatar.md and check my project's UI SDK setup.
+Use the avatar-with-photo example from https://ui.kiranism.dev/r/avatar-with-photo.json.
+Show a teammate with initials as a fallback. Test a broken image and check the accessible name.
+```

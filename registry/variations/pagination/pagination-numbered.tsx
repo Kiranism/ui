@@ -5,75 +5,58 @@
  */
 "use client"
 
-import * as React from "react"
-
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Pagination,
-  PaginationContent,
+  PaginationNext,
+  PaginationPrevious,
+  PaginationList,
   PaginationItem,
-} from "@/components/ui/pagination"
-
-import { PaginationEllipsis } from "@/components/ui/pagination"
-
-const lastPage = 12
-
+  PaginationLink,
+  PaginationEllipsis,
+} from "@ui-sdk/react/pagination"
+const step = buttonVariants({
+  variant: "outline",
+  size: "sm",
+  className: "aria-disabled:opacity-50",
+})
+const link = buttonVariants({
+  variant: "ghost",
+  size: "icon-sm",
+  className: "aria-[current=page]:bg-muted",
+})
 export default function NumberedPagination() {
-  const [page, setPage] = React.useState(2)
-  const middle = Math.min(Math.max(page, 2), lastPage - 1)
-  const pages = [
-    1,
-    ...new Set(
-      [middle - 1, middle, middle + 1].filter((n) => n > 1 && n < lastPage)
-    ),
-    lastPage,
-  ]
-
+  const lastPage = 12
+  const [page, setPage] = useState(2)
   return (
-    <div className="space-y-2">
-      <Pagination aria-label="Report pages">
-        <PaginationContent className="flex-wrap justify-center">
-          <PaginationItem>
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={page === 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Previous
-            </Button>
-          </PaginationItem>
-          {pages.map((number, index) => (
-            <React.Fragment key={number}>
-              {index > 0 && number - pages[index - 1]! > 1 && (
-                <PaginationItem>
-                  <PaginationEllipsis />
-                </PaginationItem>
-              )}
-              <PaginationItem>
-                <Button
-                  size="icon-sm"
-                  variant={page === number ? "outline" : "ghost"}
-                  aria-current={page === number ? "page" : undefined}
-                  aria-label={`Page ${number}`}
-                  onClick={() => setPage(number)}
-                >
-                  {number}
-                </Button>
+    <div className="grid gap-2">
+      <Pagination
+        pageCount={lastPage}
+        page={page}
+        onPageChange={setPage}
+        aria-label="Report pages"
+        className="flex flex-wrap items-center justify-center gap-2"
+      >
+        <PaginationPrevious className={step}>Previous</PaginationPrevious>
+        <PaginationList className="flex items-center gap-0.5">
+          {({ items }) =>
+            items.map((item) => (
+              <PaginationItem key={item}>
+                {typeof item === "number" ? (
+                  <PaginationLink
+                    page={item}
+                    aria-label={`Page ${item}`}
+                    className={link}
+                  />
+                ) : (
+                  <PaginationEllipsis className="px-1" />
+                )}
               </PaginationItem>
-            </React.Fragment>
-          ))}
-          <PaginationItem>
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={page === lastPage}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </PaginationItem>
-        </PaginationContent>
+            ))
+          }
+        </PaginationList>
+        <PaginationNext className={step}>Next</PaginationNext>
       </Pagination>
       <p role="status" className="text-center text-xs text-muted-foreground">
         Page {page} of {lastPage}

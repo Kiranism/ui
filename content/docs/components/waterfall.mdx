@@ -51,3 +51,21 @@ import {
 Built on the UI SDK [Waterfall](https://ui-sdk.dev/docs/components/waterfall). Each span in `items` has a `value`, `label`, `start` and `duration` in milliseconds, and the spans it started as `children`. Render a row per span (all of them, or `visibleWaterfallRows(items, expanded)` for the open ones). It's a treegrid: arrow keys walk the spans, Right and Left expand and collapse, Enter selects, and each bar reads its start and duration.
 
 Columns come from `--waterfall-columns`; add a width for each `WaterfallCell` you add. Bars use `--waterfall-bar`, the primary color by default, so set it per row for a kind or a status. Pass `range` to zoom, `format` for times, and a fixed `locale` so the server and browser agree.
+
+## UI SDK props
+
+Supply `items` for the rows and `range` for the visible time span. Track selection with `onValueChange`.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/waterfall) for the full primitive API.
+
+## Keyboard and accessibility
+
+Name the treegrid and show durations in text. Verify focus can move between rows without a pointer.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/waterfall.md and check my project's UI SDK setup.
+Use the waterfall example from https://ui.kiranism.dev/r/waterfall.json.
+Build a request timing view. Select a row and verify the detail panel shows its duration.
+```

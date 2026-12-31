@@ -1,12 +1,14 @@
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { expect, test } from "vitest"
+import { expect, test, vi } from "vitest"
 
 import ProjectCard from "@/registry/variations/card/card-frame-header-footer"
 import FrameAction from "@/registry/variations/card/card-frame-action"
 import CollapsibleFrame from "@/registry/variations/frame/frame-collapsible"
 import SelectedTable from "@/registry/variations/table/table-framed-selection"
 import FlightTable from "@/registry/variations/table/table-card-frame-flights"
+import * as notifications from "@/components/ui/toast"
+import DelayedError from "@/registry/variations/toast/toast-anchored-error"
 import AnchoredCopy from "@/registry/variations/toast/toast-anchored-copy"
 import AnchoredError from "@/registry/variations/toast/toast-anchored-deduplicated-error"
 import CancelableToast from "@/registry/variations/toast/toast-cancelable-promise"
@@ -174,4 +176,24 @@ test("repeated anchored errors update one notification instead of stacking", asy
     name: /Button notifications/,
   })
   expect(within(region).getAllByText("Could not save draft")).toHaveLength(1)
+})
+
+test("leaving the preview cancels a pending notification", async () => {
+  const user = userEvent.setup()
+  const toaster = notifications.createToaster<unknown>()
+  const factory = vi
+    .spyOn(notifications, "createToaster")
+    .mockReturnValue(toaster)
+  const error = vi.spyOn(toaster, "error")
+  try {
+    const { unmount } = render(<DelayedError />)
+    await user.click(screen.getByRole("button", { name: "Submit" }))
+    expect(screen.getByText("Submitting…")).toBeTruthy()
+    unmount()
+    await new Promise((resolve) => setTimeout(resolve, 850))
+    expect(error).not.toHaveBeenCalled()
+  } finally {
+    error.mockRestore()
+    factory.mockRestore()
+  }
 })

@@ -5,8 +5,7 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import {
   Combobox,
   ComboboxInput,
@@ -17,12 +16,9 @@ import {
 } from "@/components/ui/combobox"
 
 export default function Example() {
-  const id = useId()
-  const hintId = useId()
-
   return (
-    <Field className="max-w-sm">
-      <FieldLabel htmlFor={id}>Fruit</FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Fruit</FieldLabel>
       <Combobox
         items={[
           "Apple",
@@ -37,12 +33,7 @@ export default function Example() {
           "Pear",
         ]}
       >
-        <ComboboxInput
-          id={id}
-          aria-describedby={hintId}
-          placeholder="Choose a fruit…"
-          showTrigger={false}
-        />
+        <ComboboxInput placeholder="Choose a fruit…" showTrigger={false} />
         <ComboboxContent>
           <ComboboxEmpty>No fruit found.</ComboboxEmpty>
           <ComboboxList>
@@ -54,7 +45,9 @@ export default function Example() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription id={hintId}>Choose one fruit.</FieldDescription>
+      <FieldDescription className="text-sm text-muted-foreground">
+        Choose one fruit.
+      </FieldDescription>
     </Field>
   )
 }

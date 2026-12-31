@@ -5,16 +5,16 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { Checkbox } from "@/components/ui/checkbox"
 
 export default function Example() {
-  const id = useId()
   return (
-    <Field orientation="horizontal" className="max-w-sm">
-      <Checkbox id={id} />
-      <FieldLabel htmlFor={id}>Accept terms and conditions</FieldLabel>
+    <Field className="flex w-full max-w-sm items-center gap-2">
+      <Checkbox />
+      <FieldLabel className="text-sm font-medium">
+        Accept terms and conditions
+      </FieldLabel>
     </Field>
   )
 }

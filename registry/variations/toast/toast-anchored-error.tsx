@@ -5,7 +5,7 @@
  */
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createToaster } from "@/components/ui/toast"
 import { AnchoredToaster } from "@/registry/components/anchored-toaster"
 import { Button } from "@/components/ui/button"
@@ -15,6 +15,8 @@ export default function Example() {
   const [toaster] = useState(() => createToaster())
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
   const [pending, setPending] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
   return (
     <div className="relative grid justify-items-center">
       <Button
@@ -24,7 +26,7 @@ export default function Example() {
         onClick={() => {
           setPending(true)
           toaster.dismiss("submission-error")
-          window.setTimeout(() => {
+          timer.current = window.setTimeout(() => {
             setPending(false)
             toaster.error({
               id: "submission-error",

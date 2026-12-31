@@ -48,3 +48,21 @@ const density = createPreference({
 Built on the UI SDK [Preferences](https://ui-sdk.dev/docs/components/preferences). It puts each preference on a `data-*` attribute of its own `display: contents` element, so children style by it with Tailwind's `in-data-[…]:` variants. On the server it renders a small script that applies saved values before the page paints, so there's no flash.
 
 Add `global: true` to put the attribute on `<html>`, `storage` to keep the choice (local, session or a cookie the server can read), and `usePreference(preference)` when a component renders differently, not just styles. `PreferenceSegmentedControl` shows and saves a preference with a [Segmented Control](/docs/components/segmented-control).
+
+## UI SDK props
+
+Pass the preference definitions through `preferences` and provide `nonce` if the site requires one for initialization.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/preferences) for the full primitive API.
+
+## Keyboard and accessibility
+
+Label the setting and expose its selected option. Verify the choice survives a reload if storage is enabled.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/preferences.md and check my project's UI SDK setup.
+Use the preferences example from https://ui.kiranism.dev/r/preferences.json.
+Add compact and comfortable density settings. Select compact and verify it persists across reloads.
+```

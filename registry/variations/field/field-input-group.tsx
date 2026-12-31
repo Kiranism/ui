@@ -5,8 +5,8 @@
  */
 "use client"
 
-import { useId, useState } from "react"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { useState } from "react"
+import { Field, FieldLabel, FieldError } from "@ui-sdk/react/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,36 +14,24 @@ import {
   InputGroupInput,
 } from "@/registry/components/input-group-control"
 import { ArrowRightIcon } from "lucide-react"
-import { FieldError } from "@/components/ui/field"
 
 export default function Example() {
-  const id = useId()
-  const errorId = useId()
-  const [error, setError] = useState(false)
   const [sent, setSent] = useState("")
   return (
-    <Field className="max-w-sm" data-invalid={error}>
-      <FieldLabel htmlFor={id}>Subscribe</FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Subscribe</FieldLabel>
       <form
         onSubmit={(event) => {
           event.preventDefault()
-          setError(false)
           setSent(String(new FormData(event.currentTarget).get("email")))
         }}
       >
         <InputGroup>
           <InputGroupInput
-            id={id}
             name="email"
             type="email"
             required
             placeholder="Your email address"
-            aria-invalid={error || undefined}
-            aria-describedby={error ? errorId : undefined}
-            onInvalid={() => setError(true)}
-            onChange={(event) => {
-              if (event.currentTarget.validity.valid) setError(false)
-            }}
           />
           <InputGroupAddon align="inline-end">
             <InputGroupButton
@@ -55,12 +43,9 @@ export default function Example() {
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <FieldError
-          id={errorId}
-          errors={
-            error ? [{ message: "Please enter a valid email address." }] : []
-          }
-        />
+        <FieldError role="alert" className="text-sm text-destructive">
+          Please enter a valid email address.
+        </FieldError>
         <output className="text-xs text-muted-foreground">
           {sent && `Subscribed: ${sent}`}
         </output>

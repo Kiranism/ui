@@ -26,3 +26,21 @@ import { Rating, RatingItem } from "@/components/rating"
 Built on the UI SDK [Rating](https://ui-sdk.dev/docs/components/rating). It's a radio group: Tab moves in, arrow keys pick the score, and each star is named like "3 stars". A pointer previews the score before you press.
 
 Stars take the text color, so set it with `className`. Use `step={0.5}` for half stars, `readOnly` to show an average like 4.3 (it fills partway), `deselectable` to let a second press clear it, and `name` with `required` in forms. Put your own icon in `RatingItem`, or a function of its state to draw each one, like numbers or faces.
+
+## UI SDK props
+
+Choose `max` and `step` for the scale and use `readOnly` for a saved rating.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/rating) for the full primitive API.
+
+## Keyboard and accessibility
+
+Name the scale and include its numeric meaning in text. Check keyboard selection.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/rating.md and check my project's UI SDK setup.
+Use the rating example from https://ui.kiranism.dev/r/rating.json.
+Create a five-point satisfaction rating. Choose four and verify the announced score.
+```

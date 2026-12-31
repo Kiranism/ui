@@ -5,24 +5,23 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldTitle, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import { Slider, SliderValue } from "@/registry/components/slider-control"
 
 export default function Example() {
-  const hint = useId()
   return (
-    <Field className="max-w-sm">
-      <FieldTitle>Brightness</FieldTitle>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Brightness</FieldLabel>
       <Slider
         defaultValue={50}
         thumbLabels={["Brightness"]}
         aria-label="Brightness"
-        aria-describedby={hint}
       >
         <SliderValue className="text-sm tabular-nums" />
       </Slider>
-      <FieldDescription id={hint}>This field is optional.</FieldDescription>
+      <FieldDescription className="text-sm text-muted-foreground">
+        This field is optional.
+      </FieldDescription>
     </Field>
   )
 }

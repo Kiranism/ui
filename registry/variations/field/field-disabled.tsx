@@ -5,25 +5,15 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import { Input } from "@/components/ui/input"
 
 export default function Example() {
-  const id = useId()
-  const hintId = useId()
-
   return (
-    <Field className="max-w-sm" data-disabled="true">
-      <FieldLabel htmlFor={id}>Email</FieldLabel>
-      <Input
-        id={id}
-        aria-describedby={hintId}
-        type="email"
-        placeholder="Enter your email"
-        disabled
-      />
-      <FieldDescription id={hintId}>
+    <Field className="grid w-full max-w-sm gap-2" disabled>
+      <FieldLabel className="text-sm font-medium">Email</FieldLabel>
+      <Input type="email" placeholder="Enter your email" disabled />
+      <FieldDescription className="text-sm text-muted-foreground">
         Only an administrator can update this email.
       </FieldDescription>
     </Field>

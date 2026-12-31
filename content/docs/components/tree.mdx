@@ -24,3 +24,21 @@ import {
 Built on UI SDK's [Tree](https://ui-sdk.dev/docs/react/components/tree). Every prop of the underlying part is passed through.
 
 When the tree renders on the server with nested branches, also pass the hierarchy as `items` (each `{ value, label, children? }`) next to your JSX, as the demo does. The tree then knows every level up front and the server and browser markup match.
+
+## UI SDK props
+
+Supply `items` or `paths` and control expansion with `expanded` and `onExpandedChange`.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/tree) for the full primitive API.
+
+## Keyboard and accessibility
+
+Label the tree. Use Up and Down between visible nodes and Right and Left to open and close a branch.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/tree.md and check my project's UI SDK setup.
+Use the tree example from https://ui.kiranism.dev/r/tree.json.
+Create a file explorer. Expand a folder, select a file and verify the path.
+```

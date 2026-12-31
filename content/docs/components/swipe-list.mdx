@@ -43,3 +43,15 @@ import {
 Built on UI SDK's [`createSwipeActions`](https://ui-sdk.dev/docs/core/behaviors). A row follows the pointer once it moves 8px more across than up or down, so the list still scrolls on a phone. Let go past half the actions and they stay open; a flick opens or closes sooner. With `onFullSwipe`, a swipe that keeps going (60% of the row, set with `fullSwipe`) runs the action; return `false` to refuse a side. One row opens at a time and a press elsewhere closes it.
 
 From the keyboard, <kbd>↑</kbd> / <kbd>↓</kbd> move between rows, <kbd>←</kbd> / <kbd>→</kbd> open a row's actions and move between them, and <kbd>Escape</kbd> closes them. Actions stay out of the Tab order and are `inert` while hidden. `start` actions sit where the row swipes from in the reading direction, so the layout follows right-to-left pages. Pass `disabled` for rows that stay put.
+
+## Keyboard and accessibility
+
+Expose actions as named buttons for people who cannot swipe. Keep focus on a useful row after a removal.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/swipe-list.md and check my project's UI SDK setup.
+Use the swipe-list example from https://ui.kiranism.dev/r/swipe-list.json.
+Build swipeable inbox rows. Archive one using its visible button and check the remaining order.
+```

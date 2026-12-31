@@ -26,3 +26,21 @@ import { DateInput } from "@/components/date-input"
 Built on the UI SDK [Date Input](https://ui-sdk.dev/docs/components/date-input). Each part of the date is its own small input: type digits and it moves on, or press the arrow keys to step a part. The value is an ISO string like `"2026-11-02"`, and stays `null` until every part is filled, so your app only sees whole dates.
 
 Set `granularity="minute"` to add the time, `min`, `max` and `unavailable` to limit the dates, and `locale` so the server and the browser render the same order. Use it for dates people know, like a birthday or an invoice date. Pair it with [Date Picker](/docs/components/date-picker) when they need to see a calendar.
+
+## UI SDK props
+
+Choose `granularity` for the smallest editable unit and `locale` for segment order.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/date-input) for the full primitive API.
+
+## Keyboard and accessibility
+
+Give the group a date label. Move across segments with Left and Right and change their values with Up and Down.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/date-input.md and check my project's UI SDK setup.
+Use the date-input example from https://ui.kiranism.dev/r/date-input.json.
+Build a start-date input and verify that changing only the month preserves the year.
+```

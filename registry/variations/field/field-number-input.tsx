@@ -5,8 +5,7 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldDescription } from "@/components/ui/field"
+import { Field, FieldDescription } from "@ui-sdk/react/field"
 import {
   NumberInput,
   NumberInputControl,
@@ -17,20 +16,19 @@ import {
 } from "@/registry/components/number-input"
 
 export default function Example() {
-  const hint = useId()
   return (
-    <Field className="max-w-sm">
+    <Field className="grid w-full max-w-sm gap-2">
       <NumberInput defaultValue={1} min={1} max={100}>
         <NumberInputScrubArea className="w-fit text-sm font-medium">
           Quantity
         </NumberInputScrubArea>
         <NumberInputGroup>
           <NumberInputDecrement aria-label="Decrease quantity" />
-          <NumberInputControl aria-label="Quantity" aria-describedby={hint} />
+          <NumberInputControl aria-label="Quantity" />
           <NumberInputIncrement aria-label="Increase quantity" />
         </NumberInputGroup>
       </NumberInput>
-      <FieldDescription id={hint}>
+      <FieldDescription className="text-sm text-muted-foreground">
         Order up to 100 units at a time.
       </FieldDescription>
     </Field>

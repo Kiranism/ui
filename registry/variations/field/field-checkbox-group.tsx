@@ -12,7 +12,7 @@ import {
   FieldLabel,
   Field,
   FieldDescription,
-} from "@/components/ui/field"
+} from "@ui-sdk/react/field"
 import { CheckboxGroup } from "@ui-sdk/react/checkbox"
 import { Checkbox } from "@/components/ui/checkbox"
 
@@ -20,8 +20,8 @@ export default function Example() {
   const legend = useId()
   const hint = useId()
   return (
-    <FieldSet className="w-full max-w-sm">
-      <FieldLegend id={legend} variant="label">
+    <FieldSet className="grid w-full max-w-sm gap-2">
+      <FieldLegend id={legend} className="mb-2 text-sm font-medium">
         Frameworks
       </FieldLegend>
       <CheckboxGroup
@@ -31,13 +31,18 @@ export default function Example() {
         className="grid gap-2"
       >
         {["React", "Vue", "Svelte"].map((option) => (
-          <Field orientation="horizontal" key={option}>
+          <Field className="flex items-center gap-2" key={option}>
             <Checkbox id={`${legend}-${option}`} value={option} />
-            <FieldLabel htmlFor={`${legend}-${option}`}>{option}</FieldLabel>
+            <FieldLabel
+              className="text-sm font-medium"
+              htmlFor={`${legend}-${option}`}
+            >
+              {option}
+            </FieldLabel>
           </Field>
         ))}
       </CheckboxGroup>
-      <FieldDescription id={hint}>
+      <FieldDescription className="text-sm text-muted-foreground" id={hint}>
         Select all frameworks you use.
       </FieldDescription>
     </FieldSet>

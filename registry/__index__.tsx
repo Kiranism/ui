@@ -160,6 +160,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "card-outer-frame-header": () => import("@/registry/variations/card/card-outer-frame-header"),
   "card-outer-frame-header-footer": () => import("@/registry/variations/card/card-outer-frame-header-footer"),
   "card-square-bottom": () => import("@/registry/variations/card/card-square-bottom"),
+  "carousel-basic": () => import("@/registry/variations/carousel/carousel-basic"),
+  "carousel-metrics": () => import("@/registry/variations/carousel/carousel-metrics"),
   "chat-attachment-composer": () => import("@/registry/variations/chat/chat-attachment-composer"),
   "chat-connection-states": () => import("@/registry/variations/chat/chat-connection-states"),
   "chat-demo": () => import("@/registry/examples/chat-demo"),
@@ -366,6 +368,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "input-with-label": () => import("@/registry/variations/input/input-with-label"),
   "kanban-demo": () => import("@/registry/examples/kanban-demo"),
   "kbd-shortcuts": () => import("@/registry/variations/kbd/kbd-shortcuts"),
+  "label-input": () => import("@/registry/variations/label/label-input"),
+  "label-radio-group": () => import("@/registry/variations/label/label-radio-group"),
   "lasso-demo": () => import("@/registry/examples/lasso-demo"),
   "lasso-seats": () => import("@/registry/variations/lasso/lasso-seats"),
   "listbox-demo": () => import("@/registry/examples/listbox-demo"),
@@ -379,6 +383,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "menu-nested": () => import("@/registry/variations/menu/menu-nested"),
   "menu-radio": () => import("@/registry/variations/menu/menu-radio"),
   "menu-switches": () => import("@/registry/variations/menu/menu-switches"),
+  "menubar-editor": () => import("@/registry/variations/menubar/menubar-editor"),
+  "menubar-view": () => import("@/registry/variations/menubar/menubar-view"),
   "meter-bounded": () => import("@/registry/variations/meter/meter-bounded"),
   "meter-demo": () => import("@/registry/examples/meter-demo"),
   "meter-formatted": () => import("@/registry/variations/meter/meter-formatted"),
@@ -455,6 +461,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "rating-sizes": () => import("@/registry/variations/rating/rating-sizes"),
   "rating-summary": () => import("@/registry/variations/rating/rating-summary"),
   "recent-sales-demo": () => import("@/registry/examples/recent-sales-demo"),
+  "resizable-inbox": () => import("@/registry/variations/resizable/resizable-inbox"),
+  "resizable-vertical": () => import("@/registry/variations/resizable/resizable-vertical"),
   "scheduler-calendar": () => import("@/registry/variations/scheduler/scheduler-calendar"),
   "scheduler-demo": () => import("@/registry/examples/scheduler-demo"),
   "scroll-area-fading-edges": () => import("@/registry/variations/scroll-area/scroll-area-fading-edges"),
@@ -531,6 +539,8 @@ export const examples: Record<string, () => Promise<ExampleModule>> = {
   "sortable-scroll": () => import("@/registry/variations/sortable/sortable-scroll"),
   "spinner-loading": () => import("@/registry/variations/spinner/spinner-loading"),
   "stat-card-demo": () => import("@/registry/examples/stat-card-demo"),
+  "stepper-setup": () => import("@/registry/variations/stepper/stepper-setup"),
+  "stepper-vertical": () => import("@/registry/variations/stepper/stepper-vertical"),
   "support-chat-demo": () => import("@/registry/examples/support-chat-demo"),
   "swipe-list-demo": () => import("@/registry/examples/swipe-list-demo"),
   "swipe-list-tasks": () => import("@/registry/variations/swipe-list/swipe-list-tasks"),
@@ -808,6 +818,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "card-outer-frame-header": { path: "registry/variations/card/card-outer-frame-header.tsx", pro: false },
   "card-outer-frame-header-footer": { path: "registry/variations/card/card-outer-frame-header-footer.tsx", pro: false },
   "card-square-bottom": { path: "registry/variations/card/card-square-bottom.tsx", pro: false },
+  "carousel-basic": { path: "registry/variations/carousel/carousel-basic.tsx", pro: false },
+  "carousel-metrics": { path: "registry/variations/carousel/carousel-metrics.tsx", pro: false },
   "chat-attachment-composer": { path: "registry/variations/chat/chat-attachment-composer.tsx", pro: false },
   "chat-connection-states": { path: "registry/variations/chat/chat-connection-states.tsx", pro: false },
   "chat-demo": { path: "registry/examples/chat-demo.tsx", pro: false },
@@ -1014,6 +1026,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "input-with-label": { path: "registry/variations/input/input-with-label.tsx", pro: false },
   "kanban-demo": { path: "registry/examples/kanban-demo.tsx", pro: false },
   "kbd-shortcuts": { path: "registry/variations/kbd/kbd-shortcuts.tsx", pro: false },
+  "label-input": { path: "registry/variations/label/label-input.tsx", pro: false },
+  "label-radio-group": { path: "registry/variations/label/label-radio-group.tsx", pro: false },
   "lasso-demo": { path: "registry/examples/lasso-demo.tsx", pro: false },
   "lasso-seats": { path: "registry/variations/lasso/lasso-seats.tsx", pro: false },
   "listbox-demo": { path: "registry/examples/listbox-demo.tsx", pro: false },
@@ -1027,6 +1041,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "menu-nested": { path: "registry/variations/menu/menu-nested.tsx", pro: false },
   "menu-radio": { path: "registry/variations/menu/menu-radio.tsx", pro: false },
   "menu-switches": { path: "registry/variations/menu/menu-switches.tsx", pro: false },
+  "menubar-editor": { path: "registry/variations/menubar/menubar-editor.tsx", pro: false },
+  "menubar-view": { path: "registry/variations/menubar/menubar-view.tsx", pro: false },
   "meter-bounded": { path: "registry/variations/meter/meter-bounded.tsx", pro: false },
   "meter-demo": { path: "registry/examples/meter-demo.tsx", pro: false },
   "meter-formatted": { path: "registry/variations/meter/meter-formatted.tsx", pro: false },
@@ -1103,6 +1119,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "rating-sizes": { path: "registry/variations/rating/rating-sizes.tsx", pro: false },
   "rating-summary": { path: "registry/variations/rating/rating-summary.tsx", pro: false },
   "recent-sales-demo": { path: "registry/examples/recent-sales-demo.tsx", pro: false },
+  "resizable-inbox": { path: "registry/variations/resizable/resizable-inbox.tsx", pro: false },
+  "resizable-vertical": { path: "registry/variations/resizable/resizable-vertical.tsx", pro: false },
   "scheduler-calendar": { path: "registry/variations/scheduler/scheduler-calendar.tsx", pro: false },
   "scheduler-demo": { path: "registry/examples/scheduler-demo.tsx", pro: false },
   "scroll-area-fading-edges": { path: "registry/variations/scroll-area/scroll-area-fading-edges.tsx", pro: false },
@@ -1179,6 +1197,8 @@ export const exampleFiles: Record<string, { path: string; pro: boolean }> = {
   "sortable-scroll": { path: "registry/variations/sortable/sortable-scroll.tsx", pro: false },
   "spinner-loading": { path: "registry/variations/spinner/spinner-loading.tsx", pro: false },
   "stat-card-demo": { path: "registry/examples/stat-card-demo.tsx", pro: false },
+  "stepper-setup": { path: "registry/variations/stepper/stepper-setup.tsx", pro: false },
+  "stepper-vertical": { path: "registry/variations/stepper/stepper-vertical.tsx", pro: false },
   "support-chat-demo": { path: "registry/examples/support-chat-demo.tsx", pro: false },
   "swipe-list-demo": { path: "registry/examples/swipe-list-demo.tsx", pro: false },
   "swipe-list-tasks": { path: "registry/variations/swipe-list/swipe-list-tasks.tsx", pro: false },
@@ -2872,6 +2892,26 @@ export const variations: Variation[] = [
     "tags": [
       "layout",
       "content"
+    ]
+  },
+  {
+    "name": "carousel-basic",
+    "title": "Project carousel",
+    "description": "Browse project milestones one slide at a time.",
+    "component": "carousel",
+    "tags": [
+      "navigation",
+      "slides"
+    ]
+  },
+  {
+    "name": "carousel-metrics",
+    "title": "Two cards per view",
+    "description": "Show a pair of weekly metrics on each slide and loop back to the first pair.",
+    "component": "carousel",
+    "tags": [
+      "dashboard",
+      "slides"
     ]
   },
   {
@@ -4836,6 +4876,26 @@ export const variations: Variation[] = [
     ]
   },
   {
+    "name": "label-input",
+    "title": "Label for a text input",
+    "description": "Focus a text input by pressing its visible label.",
+    "component": "label",
+    "tags": [
+      "form",
+      "controls"
+    ]
+  },
+  {
+    "name": "label-radio-group",
+    "title": "Label for a radio group",
+    "description": "Move focus to the selected delivery option by pressing the group label.",
+    "component": "label",
+    "tags": [
+      "form",
+      "selection"
+    ]
+  },
+  {
     "name": "lasso-seats",
     "title": "Seat map",
     "description": "Drag across a row to pick its seats; taken seats are skipped by the rectangle, clicks and keys.",
@@ -4942,6 +5002,26 @@ export const variations: Variation[] = [
       "menu",
       "navigation",
       "controls"
+    ]
+  },
+  {
+    "name": "menubar-editor",
+    "title": "Editor menubar",
+    "description": "Choose a heading style or switch paragraph alignment from adjacent menus.",
+    "component": "menubar",
+    "tags": [
+      "navigation",
+      "editor"
+    ]
+  },
+  {
+    "name": "menubar-view",
+    "title": "View preferences",
+    "description": "Toggle the editor preview and select a display density.",
+    "component": "menubar",
+    "tags": [
+      "navigation",
+      "settings"
     ]
   },
   {
@@ -5622,6 +5702,26 @@ export const variations: Variation[] = [
       "dashboard",
       "reviews",
       "read-only"
+    ]
+  },
+  {
+    "name": "resizable-inbox",
+    "title": "Resizable inbox",
+    "description": "Adjust the split between the message list and the selected message.",
+    "component": "resizable",
+    "tags": [
+      "layout",
+      "panels"
+    ]
+  },
+  {
+    "name": "resizable-vertical",
+    "title": "Collapsible output panel",
+    "description": "Resize a vertical split or collapse the output panel with Enter.",
+    "component": "resizable",
+    "tags": [
+      "layout",
+      "panels"
     ]
   },
   {
@@ -6357,6 +6457,26 @@ export const variations: Variation[] = [
     "tags": [
       "loading",
       "status"
+    ]
+  },
+  {
+    "name": "stepper-setup",
+    "title": "Workspace setup",
+    "description": "Move through three setup stages in order and keep your entries when going back.",
+    "component": "stepper",
+    "tags": [
+      "form",
+      "navigation"
+    ]
+  },
+  {
+    "name": "stepper-vertical",
+    "title": "Vertical launch checklist",
+    "description": "Jump to any release stage to read its checklist.",
+    "component": "stepper",
+    "tags": [
+      "navigation",
+      "workflow"
     ]
   },
   {

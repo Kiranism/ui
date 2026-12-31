@@ -26,3 +26,21 @@ import { TimeInput } from "@/components/time-input"
 Built on the UI SDK [Time Input](https://ui-sdk.dev/docs/components/time-input). It works like [Date Input](/docs/components/date-input), with parts for the hour, the minute and, on a 12-hour clock, AM or PM. Type P or A in the last part to switch.
 
 The value is a 24-hour string like `"14:30"` whatever the clock shows. Set `hourCycle` to force a 12 or 24 hour clock, `granularity="second"` to add seconds, and `min` and `max` to keep it within opening hours.
+
+## UI SDK props
+
+Use `granularity` for precision and `hourCycle` to choose the clock format.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/time-input) for the full primitive API.
+
+## Keyboard and accessibility
+
+Name the time field. Move between parts and use Up and Down to change the focused part.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/time-input.md and check my project's UI SDK setup.
+Use the time-input example from https://ui.kiranism.dev/r/time-input.json.
+Create a meeting time input. Change the minutes and check the hour remains unchanged.
+```

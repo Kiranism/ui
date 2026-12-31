@@ -5,7 +5,7 @@
  */
 "use client"
 
-import { useId, useState } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -14,7 +14,7 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@/components/ui/field"
+} from "@ui-sdk/react/field"
 import {
   Select,
   SelectTrigger,
@@ -40,8 +40,6 @@ const fields = [
   },
 ]
 export default function Example() {
-  const id = useId()
-  const [errors, setErrors] = useState<Record<string, boolean>>({})
   const [saved, setSaved] = useState("")
   return (
     <form
@@ -55,45 +53,23 @@ export default function Example() {
       }}
     >
       {fields.map(({ name, label, type, placeholder, message }) => (
-        <Field key={name} data-invalid={errors[name]}>
-          <FieldLabel htmlFor={`${id}-${name}`}>
+        <Field className="grid gap-2" key={name}>
+          <FieldLabel className="text-sm font-medium">
             {label}
             <span aria-hidden="true" className="text-destructive">
               *
             </span>
           </FieldLabel>
-          <Input
-            id={`${id}-${name}`}
-            name={name}
-            type={type}
-            required
-            placeholder={placeholder}
-            aria-invalid={errors[name] || undefined}
-            aria-describedby={errors[name] ? `${id}-${name}-error` : undefined}
-            onInvalid={() =>
-              setErrors((current) => ({ ...current, [name]: true }))
-            }
-            onChange={(event) => {
-              if (event.currentTarget.validity.valid)
-                setErrors((current) => ({ ...current, [name]: false }))
-            }}
-          />
-          <FieldError
-            id={`${id}-${name}-error`}
-            errors={errors[name] ? [{ message }] : []}
-          />
+          <Input name={name} type={type} required placeholder={placeholder} />
+          <FieldError role="alert" className="text-sm text-destructive">
+            {message}
+          </FieldError>
         </Field>
       ))}
-      <Field>
-        <FieldLabel id={`${id}-role-label`} htmlFor={`${id}-role`}>
-          Role
-        </FieldLabel>
+      <Field className="grid gap-2">
+        <FieldLabel className="text-sm font-medium">Role</FieldLabel>
         <Select name="role">
-          <SelectTrigger
-            id={`${id}-role`}
-            aria-labelledby={`${id}-role-label`}
-            aria-describedby={`${id}-role-hint`}
-          >
+          <SelectTrigger>
             <SelectValue placeholder="Select your role" />
           </SelectTrigger>
           <SelectContent>
@@ -106,13 +82,13 @@ export default function Example() {
             )}
           </SelectContent>
         </Select>
-        <FieldDescription id={`${id}-role-hint`}>
+        <FieldDescription className="text-sm text-muted-foreground">
           This field is optional.
         </FieldDescription>
       </Field>
-      <Field orientation="horizontal">
-        <Checkbox name="newsletter" id={`${id}-newsletter`} />
-        <FieldLabel htmlFor={`${id}-newsletter`}>
+      <Field className="flex items-center gap-2">
+        <Checkbox name="newsletter" />
+        <FieldLabel className="text-sm font-medium">
           Subscribe to newsletter
         </FieldLabel>
       </Field>

@@ -42,3 +42,15 @@ import {
 Built on UI SDK behaviours. `ChatLog` uses [`createStickToBottom`](https://ui-sdk.dev/docs/core/behaviors): it opens at the newest message and follows new ones, including an answer that grows a word at a time. Scroll up (wheel, swipe, or <kbd>Page Up</kbd> with the log focused) and it lets go and holds still; a "New messages" button appears when something arrives out of sight. Set `busy` while an answer streams so screen readers wait for all of it.
 
 `ChatComposer` sends on <kbd>Enter</kbd> through the shortcut registry, so <kbd>Shift</kbd> <kbd>Enter</kbd> adds a line and an input method's Enter never sends. Pass `history` (what the person sent, oldest first) and [`createInputHistory`](https://ui-sdk.dev/docs/core/behaviors) brings it back with <kbd>↑</kbd> and <kbd>↓</kbd> when the caret is on the first or last line, keeping what they were typing.
+
+## Keyboard and accessibility
+
+Name the conversation and distinguish the sender of each message. Avoid moving focus when new messages arrive.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/chat.md and check my project's UI SDK setup.
+Use the chat example from https://ui.kiranism.dev/r/chat.json.
+Build a chat history. Verify new messages do not pull the user away from older messages.
+```

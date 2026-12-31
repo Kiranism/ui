@@ -80,6 +80,9 @@ function derive(item: RegistryItem) {
       }
     }
   }
+  // React has a core peer dependency. Existing projects may still have an
+  // older beta, so keep both versions aligned with the manual install guide.
+  if (npm.has(pinned("@ui-sdk/react"))) npm.add(pinned("@ui-sdk/core"))
   return { npm: [...npm].sort(), registry: [...registry].sort() }
 }
 

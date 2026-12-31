@@ -31,3 +31,15 @@ useShortcut("mod+k", openSearch, { description: "Search" })
 Register shortcuts anywhere with UI SDK's [`useShortcut`](https://ui-sdk.dev/docs/hooks/shortcuts) and give each a `description`. The dialog opens on <kbd>?</kbd> (set `keys` to change it), reads `shortcuts.list()` as it opens, and groups the result by `scope`. Because the registry leaves out shortcuts that are paused, out of scope or failing their `when`, the list always matches what the keys will do. Hints are formatted per platform: <kbd>⌘K</kbd> on a Mac, <kbd>Ctrl+K</kbd> elsewhere.
 
 Pass `trigger` for a button that opens it too; it gets the matching `aria-keyshortcuts` and a title with the hint.
+
+## Keyboard and accessibility
+
+Group shortcuts by task. Use readable names for modifier keys and verify the dialog closes with Escape.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/shortcuts-dialog.md and check my project's UI SDK setup.
+Use the shortcuts-dialog example from https://ui.kiranism.dev/r/shortcuts-dialog.json.
+List editor shortcuts by category and test opening and closing the help dialog.
+```

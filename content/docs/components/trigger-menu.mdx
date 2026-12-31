@@ -35,3 +35,21 @@ import {
 Built on the UI SDK [Trigger Menu](https://ui-sdk.dev/docs/components/trigger-menu). Each trigger has a `char` and its `items`: strings, `{ value, label }` objects, groups, or a loader that gets the query and an `AbortSignal`. Choosing one replaces the trigger and the typed text with the label, like `@Ava Patel `.
 
 `TriggerMenuContent` without children lists the current trigger's items; compose `TriggerMenuItem`s yourself for avatars, icons or descriptions. Set `boundary: "start"` for commands that only work at the start, `arguments` for commands like `/status <status>` with `TriggerMenuHint` showing what's left, and `render={<input />}` on the input for a single line.
+
+## UI SDK props
+
+Pass `triggers` for the supported prefixes and use `onSelect` to apply a chosen result.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/trigger-menu) for the full primitive API.
+
+## Keyboard and accessibility
+
+Label the editor. Verify arrow navigation, Enter to select and Escape to return to typing.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/trigger-menu.md and check my project's UI SDK setup.
+Use the trigger-menu example from https://ui.kiranism.dev/r/trigger-menu.json.
+Add an at-mention menu. Search for a teammate, choose one and check the insertion point.
+```

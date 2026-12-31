@@ -32,3 +32,21 @@ import {
 Built on the UI SDK [Segmented Control](https://ui-sdk.dev/docs/components/segmented-control). It looks like a Tabs list but works like a radio group: one value, one tab stop, and arrow keys move the choice. Use it to switch a view or a setting; use [Tabs](https://ui.shadcn.com/docs/components/tabs) when each option shows its own panel.
 
 Name the control with `aria-label` or a field label, and give icon-only items an `aria-label` each.
+
+## UI SDK props
+
+Use `value` and `onValueChange` for the selected option. Set `orientation` to match the row or column.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/segmented-control) for the full primitive API.
+
+## Keyboard and accessibility
+
+Give the set a name and each icon a text equivalent. Check movement between options using arrow keys.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/segmented-control.md and check my project's UI SDK setup.
+Use the segmented-control example from https://ui.kiranism.dev/r/segmented-control.json.
+Create a week and month view selector. Switch to month and verify the active view.
+```

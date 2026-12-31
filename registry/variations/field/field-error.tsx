@@ -5,28 +5,18 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel, FieldError } from "@/components/ui/field"
+import { Field, FieldLabel, FieldError } from "@ui-sdk/react/field"
 import { Input } from "@/components/ui/input"
 
 export default function Example() {
-  const id = useId()
-  const errorId = useId()
   return (
-    <Field className="max-w-sm" data-invalid="true">
-      <FieldLabel htmlFor={id}>Email</FieldLabel>
-      <Input
-        id={id}
-        type="email"
-        defaultValue="hello"
-        aria-invalid="true"
-        aria-describedby={errorId}
-      />
+    <Field className="grid w-full max-w-sm gap-2" invalid>
+      <FieldLabel className="text-sm font-medium">Email</FieldLabel>
+      <Input type="email" defaultValue="hello" />
 
-      <FieldError
-        id={errorId}
-        errors={[{ message: "Please enter a valid email address." }]}
-      />
+      <FieldError role="alert" className="text-sm text-destructive" match>
+        Please enter a valid email address.
+      </FieldError>
     </Field>
   )
 }

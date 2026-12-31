@@ -5,11 +5,10 @@
  */
 "use client"
 
-import { useId } from "react"
 import { ComboboxChipRemove } from "@ui-sdk/react/combobox"
 import { XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import {
   Combobox,
   ComboboxContent,
@@ -24,13 +23,11 @@ import {
 } from "@/components/ui/combobox"
 
 export default function Example() {
-  const id = useId()
-  const hintId = useId()
   const anchor = useComboboxAnchor()
 
   return (
-    <Field className="max-w-sm">
-      <FieldLabel htmlFor={id}>Fruits</FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Fruits</FieldLabel>
       <Combobox
         multiple
         defaultValue={["Apple", "Strawberry"]}
@@ -74,11 +71,7 @@ export default function Example() {
               ))
             }
           </ComboboxValue>
-          <ComboboxChipsInput
-            id={id}
-            aria-describedby={hintId}
-            placeholder="Choose fruits…"
-          />
+          <ComboboxChipsInput placeholder="Choose fruits…" />
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No fruit found.</ComboboxEmpty>
@@ -91,7 +84,7 @@ export default function Example() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription id={hintId}>
+      <FieldDescription className="text-sm text-muted-foreground">
         Choose one or more fruits.
       </FieldDescription>
     </Field>

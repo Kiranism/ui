@@ -92,6 +92,11 @@
     "toast",
     "navigation",
     "otp-field",
-    "command"
+    "command",
+    "carousel",
+    "label",
+    "menubar",
+    "resizable",
+    "stepper"
   ]
 }

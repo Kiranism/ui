@@ -5,16 +5,16 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { Switch } from "@/components/ui/switch"
 
 export default function Example() {
-  const id = useId()
   return (
-    <Field orientation="horizontal" className="max-w-sm">
-      <Switch id={id} />
-      <FieldLabel htmlFor={id}>Email notifications</FieldLabel>
+    <Field className="flex w-full max-w-sm items-center gap-2">
+      <Switch />
+      <FieldLabel className="text-sm font-medium">
+        Email notifications
+      </FieldLabel>
     </Field>
   )
 }

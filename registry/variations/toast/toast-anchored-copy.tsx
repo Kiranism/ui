@@ -27,6 +27,7 @@ export default function Example() {
           if (!anchor) return
           try {
             await navigator.clipboard.writeText("https://example.com")
+            if (!anchor.isConnected) return
             setCopied(true)
             toaster.success({
               title: "Copied!",
@@ -34,6 +35,7 @@ export default function Example() {
               onDismiss: () => setCopied(false),
             })
           } catch {
+            if (!anchor.isConnected) return
             toaster.error({ title: "Could not copy the link" })
           }
         }}

@@ -22,3 +22,15 @@ import { Textarea } from "@/components/ui-sdk-textarea"
 It looks exactly like shadcn's Textarea. The difference is underneath: shadcn's `ui-sdk-nova` base renders a plain `<textarea>`, which the [agent bridge](https://ui-sdk.dev/docs/agents) can't see, while this one is UI SDK's [Textarea](https://ui-sdk.dev/docs/components/textarea). An assistant finds it by its label and fills it with `setValue`, and your `onChange` runs as it would for typing.
 
 Use it wherever an agent should be able to write: notes, replies, descriptions. Every Pro page uses it.
+
+## Keyboard and accessibility
+
+Use `value` and `onValueChange` for a draft. Label the editor and check that Enter inserts a newline.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/ui-sdk-textarea.md and check my project's UI SDK setup.
+Use the ui-sdk-textarea example from https://ui.kiranism.dev/r/ui-sdk-textarea.json.
+Create a labeled notes field. Set multiline text and confirm the snapshot matches the draft.
+```

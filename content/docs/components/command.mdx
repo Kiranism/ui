@@ -18,3 +18,21 @@ description: Open a searchable palette and run grouped commands with the keyboar
 Use a labeled dialog around the UI SDK Command. Provide `label` for each command when its visible content includes icons or shortcut hints, and handle selection through the Command's `onAction` callback.
 
 The assistant example uses a timed local response to demonstrate submission, loading, references, and returning to the search.
+
+## UI SDK props
+
+Use `query` and `onQueryChange` for filtering. Use `pages` to manage nested command sets.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/command) for the full primitive API.
+
+## Keyboard and accessibility
+
+Label the search box and give every command a unique name. Test selection with the arrows and Enter.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/command.md and check my project's UI SDK setup.
+Use the command-grouped-palette example from https://ui.kiranism.dev/r/command-grouped-palette.json.
+Create a project command palette. Search for a project, open it, and verify the selected destination.
+```

@@ -13,6 +13,14 @@ The CLI writes `"style": "ui-sdk-nova"` to `components.json`, installs `@ui-sdk/
 
 UI SDK is in beta and its APIs may change between releases. Pin `@ui-sdk/react` and `@ui-sdk/core` to the exact version in your `package.json` (no `^`) and upgrade on purpose.
 
+### Upgrade an existing project
+
+This release uses UI SDK 0.1.0-beta.26. Upgrade the React package and its core peer together before adding newer examples such as [Stepper](/docs/components/stepper).
+
+```bash
+npm install --save-exact @ui-sdk/react@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
+```
+
 ## Manual project setup
 
 Use a Next.js project with React 19 or newer, Tailwind CSS 4, and the `@/` import alias pointing to the directory that contains your `components` folder. The manual guides list the packages and local files each example needs.

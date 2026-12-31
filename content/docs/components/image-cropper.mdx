@@ -42,3 +42,21 @@ import {
 Built on the UI SDK [Image Cropper](https://ui-sdk.dev/docs/components/image-cropper). Drag the selection or move it with the arrow keys, resize it from the handles, and press R to rotate. The crop is a box in the image's own pixels: pass it to `cropImage(src, crop, { width })` to get a file you can upload.
 
 Set `mode="frame"` and `shape="circle"` for an avatar editor, where you pan and zoom the image under a fixed circle (pass `shape: "circle"` to `cropImage` too). Leave `aspectRatio` out for a free crop.
+
+## UI SDK props
+
+Pass the image URL through `src` and use `aspectRatio` to constrain the selection. Read the result with `onCropCommit`.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/image-cropper) for the full primitive API.
+
+## Keyboard and accessibility
+
+Describe the source image and expose labeled adjustment controls. Verify the crop can be changed without dragging.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/image-cropper.md and check my project's UI SDK setup.
+Use the image-cropper example from https://ui.kiranism.dev/r/image-cropper.json.
+Build a square profile-photo cropper. Change the crop and verify its aspect ratio.
+```

@@ -16,3 +16,21 @@ description: Enter, paste, or autofill a one-time code in individual character s
 ## Usage
 
 The slots share one labeled input, so people can paste the entire code, use autofill, or edit it with the keyboard. Use `maxLength` to set the length and `pattern` to restrict which characters the field accepts.
+
+## UI SDK props
+
+Match `maxLength` and `pattern` to the expected code. Use `onValueCommit` for a completed entry.
+
+See the [UI SDK React reference](https://ui-sdk.dev/docs/react/components/otp-input) for the full primitive API.
+
+## Keyboard and accessibility
+
+Give the whole input one name. Test paste and Backspace with synthetic digits and keep codes out of logs.
+
+## Try with a coding agent
+
+```text
+Read https://ui.kiranism.dev/docs/components/otp-field.md and check my project's UI SDK setup.
+Use the otp-field-with-separator example from https://ui.kiranism.dev/r/otp-field-with-separator.json.
+Build a six-digit verification input. Use a fake code to check paste and deletion without logging its contents.
+```

@@ -8,24 +8,36 @@
 import {
   Select,
   SelectContent,
-  SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ActivityIcon, ChartColumnIcon, FilesIcon } from "lucide-react"
+import { SelectItem, SelectItemIndicator } from "@ui-sdk/react/select"
+import {
+  CheckIcon,
+  ActivityIcon,
+  ChartColumnIcon,
+  FilesIcon,
+} from "lucide-react"
 
-const options = [
-  { value: "analytics", label: "Analytics", icon: ChartColumnIcon },
-  { value: "documents", label: "Documents", icon: FilesIcon },
-  { value: "activity", label: "Activity", icon: ActivityIcon },
+const icons = {
+  analytics: ChartColumnIcon,
+  documents: FilesIcon,
+  activity: ActivityIcon,
+}
+
+type Option = { value: keyof typeof icons; label: string }
+
+const options: Option[] = [
+  { value: "analytics", label: "Analytics" },
+  { value: "documents", label: "Documents" },
+  { value: "activity", label: "Activity" },
 ]
 
-type Option = (typeof options)[number]
-
 function renderOption(item: Option) {
+  const Icon = icons[item.value]
   return (
     <span className="inline-flex items-center gap-2">
-      <item.icon aria-hidden="true" />
+      <Icon aria-hidden="true" />
       {item.label}
     </span>
   )
@@ -33,16 +45,11 @@ function renderOption(item: Option) {
 
 export default function RichSelectExample() {
   return (
-    <Select<Option>
-      defaultValue={options[0]}
-      itemToValue={(item) => item.value}
-      itemToLabel={(item) => item.label}
-      isItemEqualToValue={(item, selected) => item.value === selected.value}
-    >
+    <Select items={options} defaultValue="analytics">
       <SelectTrigger className="w-56" aria-label="Report category">
         <SelectValue>
           {({ value }) => {
-            const item = value as Option | null
+            const item = options.find((option) => option.value === value)
             return item ? renderOption(item) : "Choose an option"
           }}
         </SelectValue>
@@ -53,8 +60,16 @@ export default function RichSelectExample() {
         className="max-w-(--available-width) min-w-(--anchor-width)"
       >
         {options.map((option) => (
-          <SelectItem key={option.value} value={option}>
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            label={option.label}
+            className="flex cursor-default items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-accent"
+          >
             {renderOption(option)}
+            <SelectItemIndicator>
+              <CheckIcon aria-hidden="true" className="size-4" />
+            </SelectItemIndicator>
           </SelectItem>
         ))}
       </SelectContent>

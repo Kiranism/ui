@@ -5,8 +5,7 @@
  */
 "use client"
 
-import { useId } from "react"
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Field, FieldLabel, FieldDescription } from "@ui-sdk/react/field"
 import {
   Select,
   SelectTrigger,
@@ -16,20 +15,11 @@ import {
 } from "@/components/ui/select"
 
 export default function Example() {
-  const id = useId()
-  const hintId = useId()
-  const labelId = useId()
   return (
-    <Field className="max-w-sm">
-      <FieldLabel htmlFor={id}>
-        <span id={labelId}>Country</span>
-      </FieldLabel>
+    <Field className="grid w-full max-w-sm gap-2">
+      <FieldLabel className="text-sm font-medium">Country</FieldLabel>
       <Select>
-        <SelectTrigger
-          id={id}
-          aria-labelledby={labelId}
-          aria-describedby={hintId}
-        >
+        <SelectTrigger>
           <SelectValue placeholder="Select a country" />
         </SelectTrigger>
         <SelectContent>
@@ -42,7 +32,9 @@ export default function Example() {
           )}
         </SelectContent>
       </Select>
-      <FieldDescription id={hintId}>This field is optional.</FieldDescription>
+      <FieldDescription className="text-sm text-muted-foreground">
+        This field is optional.
+      </FieldDescription>
     </Field>
   )
 }

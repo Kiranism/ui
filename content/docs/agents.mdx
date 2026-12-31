@@ -38,3 +38,30 @@ The snapshot describes the current preview. Read it again after a change before 
 - [Documentation index](/llms.txt) links to individual component guides.
 - [Combined Markdown guide](/llms-full.txt) includes the docs and links to variation source.
 - [Basic input in Markdown](/variation-preview/input-basic.md) shows an individual example. Append `.md` to a docs or variation detail URL to get its Markdown version.
+
+## How much context does Agent View use?
+
+We measured three examples in headless Chromium 151 with UI SDK 0.1.0-beta.26. Each row shows the median of ten runs in a fresh browser context, after the preview mounted. The action test checked both the rendered control and a second SDK snapshot.
+
+| Example | HTML tokens | Snapshot tokens | Read time | Action time |
+| --- | ---: | ---: | ---: | ---: |
+| [Input](/variation-preview/input-basic) | 202 | 32 | 1.3 ms | 63.6 ms |
+| [Switch](/variation-preview/switch-basic) | 506 | 26 | 2.4 ms | 64.2 ms |
+| [Checkbox](/variation-preview/checkbox-basic) | 365 | 27 | 1.3 ms | 67.4 ms |
+
+The tokenizer (`o200k_base`) counts the preview's rendered `<main>` HTML and the compact JSON returned by UI SDK. HTML includes styling classes. A browser agent using an accessibility tree will read a different representation. A snapshot can omit content outside SDK controls.
+
+Read time measures a snapshot request and response. Action time measures a separate `setValue` or `setChecked` call through the local Agent View bridge. These timings exclude page load, network requests to an AI service and model inference. Machine load affects the results. Token counts describe the two inputs in isolation. Actual requests also include prompts and tool definitions.
+
+### Reproduce the measurements
+
+From a clone of the [public registry](https://github.com/Kiranism/ui), run the [benchmark script](https://github.com/Kiranism/ui/blob/main/scripts/benchmark-agent.mjs) against a fresh static export.
+
+```bash
+bun install --frozen-lockfile
+bunx playwright install chromium
+bun run build:pages
+bun run benchmark:agent
+```
+
+Use `REPORT=results.json bun run benchmark:agent` to save individual measurements. Use `bun run benchmark:agent --all` for one snapshot check per variation. Only the three examples above run the timed actions. The script serves local build files to Chromium and blocks external requests.
