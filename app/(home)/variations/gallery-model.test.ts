@@ -1,7 +1,13 @@
 import { expect, test } from "vitest"
 import { variations } from "@/registry/__index__"
 import { readFilters, galleryHref } from "@/lib/variation-filters"
-import { categories, galleryOrder, galleryPage } from "./gallery-model"
+import { variationFacets } from "@/lib/variations"
+import {
+  categories,
+  galleryOrder,
+  galleryPage,
+  resolveComponentSearch,
+} from "./gallery-model"
 
 const catalog = galleryOrder(variations)
 const saved = new Set(["stat-card-sparkline", "color-picker-swatches"])
@@ -55,4 +61,47 @@ test("search, tags, category, and bookmarks compose and survive view changes", (
   expect(galleryHref({ ...params, page: 2 })).toBe(
     "/variations?tag=dashboard&tag=sparkline&q=weekly&category=Data&saved=1&view=list&page=2"
   )
+})
+
+test("typing any component label or slug shows exactly its entire family on one page", () => {
+  const { components } = variationFacets(variations, {})
+  for (const { value, label } of components) {
+    const expected = catalog.filter((item) => item.component === value)
+    for (const q of [label, value, value.replaceAll("-", "").toUpperCase()]) {
+      const filters = resolveComponentSearch({ q }, components)
+      const page = galleryPage(catalog, filters, saved, 1, null)
+      expect(page.visible, q).toEqual(expected)
+      expect(page.pages, q).toBe(1)
+    }
+  }
+})
+
+test("common plurals work and more specific searches still respect other filters", () => {
+  const { components } = variationFacets(variations, {})
+  for (const [q, component] of [
+    ["  TABS ", "tabs"],
+    ["buttons", "button"],
+    ["check boxes", "checkbox"],
+    ["switches", "switch"],
+  ]) {
+    expect(resolveComponentSearch({ q }, components).component).toBe(component)
+  }
+  const filters = {
+    q: "tabs",
+    saved: true,
+    tag: "navigation",
+    category: "Navigation",
+  }
+  expect(resolveComponentSearch(filters, components)).toEqual({
+    ...filters,
+    q: undefined,
+    component: "tabs",
+  })
+  for (const search of [
+    { q: "tabs vertical" },
+    { q: "icon", component: "button" },
+    { q: "card", component: "input" },
+  ]) {
+    expect(resolveComponentSearch(search, components)).toEqual(search)
+  }
 })

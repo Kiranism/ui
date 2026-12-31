@@ -145,6 +145,35 @@ export function galleryOrder(items: readonly Variation[]) {
   return [...picks, ...rounds.flat()]
 }
 
+type ComponentFacet = { value: string; label: string }
+
+// Use the same names in the picker and the gallery, including multiword
+// components typed as "DatePicker", "date-picker" or "date picker".
+export function searchKey(text: string) {
+  return text.toLowerCase().replace(/[\s_()-]+/g, "")
+}
+
+export function componentNames({ value, label }: ComponentFacet) {
+  const slug = searchKey(value)
+  const names = [slug, searchKey(label)]
+  if (slug === "tabs") names.push("tab")
+  else if (!slug.endsWith("s"))
+    names.push(slug + (/(ch|x)$/.test(slug) ? "es" : "s"))
+  return names
+}
+
+// Resolve an exact name as a family filter without replacing the text the
+// user is editing. Inside an explicit component filter keep free-text search.
+export function resolveComponentSearch(
+  filters: VariationFilters,
+  components: readonly ComponentFacet[]
+): VariationFilters {
+  if (!filters.q || filterValues(filters.component).length) return filters
+  const key = searchKey(filters.q)
+  const match = components.find((item) => componentNames(item).includes(key))
+  return match ? { ...filters, component: match.value, q: undefined } : filters
+}
+
 export function galleryPage(
   items: readonly Variation[],
   filters: VariationFilters,

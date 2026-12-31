@@ -19,7 +19,12 @@ import { cn } from "@/lib/utils"
 import { galleryHref, readFilters } from "@/lib/variation-filters"
 import { variations } from "@/registry/__index__"
 import { VariationFilterInput } from "./variation-filter-input"
-import { categories, galleryOrder, galleryPage } from "./gallery-model"
+import {
+  categories,
+  galleryOrder,
+  galleryPage,
+  resolveComponentSearch,
+} from "./gallery-model"
 import { GalleryTile } from "./gallery-tile"
 
 const ordered = galleryOrder(variations)
@@ -61,7 +66,7 @@ export function VariationGallery(
   const example = params.get("example")
   const { page, pages, total, visible } = galleryPage(
     ordered,
-    filters,
+    resolveComponentSearch(filters, facets.components),
     saved,
     Number(params.get("page")),
     example

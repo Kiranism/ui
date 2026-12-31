@@ -1,10 +1,16 @@
 "use client"
 
-import { useEffect, useOptimistic, useRef, useTransition } from "react"
+import {
+  useEffect,
+  useOptimistic,
+  useRef,
+  useState,
+  useTransition,
+} from "react"
 import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { useRouter } from "next/navigation"
 import { ComboboxChipRemove, ComboboxList } from "@ui-sdk/react/combobox"
-import { SearchIcon, TagIcon, XIcon } from "lucide-react"
+import { ComponentIcon, SearchIcon, TagIcon, XIcon } from "lucide-react"
 
 import { beginSearch, reportSearch, usage } from "@/lib/usage"
 import { Button } from "@/components/ui/button"
@@ -15,7 +21,9 @@ import {
   ComboboxChipsInput,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
   ComboboxItem,
+  ComboboxLabel,
   useComboboxAnchor,
 } from "@/components/ui/combobox"
 import {
@@ -24,11 +32,24 @@ import {
   type VariationFilters,
 } from "@/lib/variation-filters"
 
-type Facet = { value: string; label: string }
+import { componentNames, searchKey } from "./gallery-model"
+
+type Facet = { value: string; label: string; count: number }
 type Selection = { values: string[]; query: string }
 
 const componentPrefix = "component:"
 const tagPrefix = "tag:"
+
+function rankSuggestion(
+  item: { label: string; keywords?: string[] },
+  query: string
+) {
+  const key = searchKey(query)
+  const names = item.keywords ?? [searchKey(item.label)]
+  if (names.includes(key)) return 3
+  if (names.some((name) => name.startsWith(key))) return 2
+  return names.some((name) => name.includes(key)) ? 1 : 0
+}
 
 export function VariationFilterInput({
   filters,
@@ -41,6 +62,23 @@ export function VariationFilterInput({
   components: Facet[]
   tags: Facet[]
 }) {
+  const [open, setOpen] = useState(false)
+  const groups = [
+    {
+      type: "group" as const,
+      label: "Components",
+      items: components.map((item) => ({
+        ...item,
+        value: componentPrefix + item.value,
+        keywords: componentNames(item),
+      })),
+    },
+    {
+      type: "group" as const,
+      label: "Tags",
+      items: tags.map((item) => ({ ...item, value: tagPrefix + item.value })),
+    },
+  ]
   const anchor = useComboboxAnchor()
   const router = useRouter()
   const input = useRef<HTMLInputElement>(null)
@@ -72,7 +110,7 @@ export function VariationFilterInput({
   )
 
   // Wait for the latest navigation to commit before using the gallery
-  // result count. An empty tag picker does not mean the gallery is empty.
+  // result count. An empty suggestion list does not mean the gallery is empty.
   useEffect(() => {
     if (!pending && filters.q) reportSearch("gallery", hasResults)
   }, [pending, filters.q, hasResults])
@@ -100,15 +138,21 @@ export function VariationFilterInput({
     <Combobox
       multiple
       keepQuery
+      autoHighlight
+      open={open}
+      onOpenChange={setOpen}
+      items={groups}
+      filter={rankSuggestion}
       itemToLabel={labelFor}
       value={selection.values}
       query={selection.query}
-      onValueChange={(values, details) =>
+      onValueChange={(values, details) => {
+        if (details.reason === "item-press") setOpen(false)
         update({
           values,
           query: details.reason === "item-press" ? "" : selection.query,
         })
-      }
+      }}
       onQueryChange={(query, details) => {
         if (details.reason === "input-change" && !details.composing) {
           update({ ...selection, query }, 250)
@@ -130,10 +174,14 @@ export function VariationFilterInput({
             showRemove={false}
             className="h-7 max-w-full gap-1.5 rounded-md ps-2"
           >
-            <TagIcon
-              aria-hidden="true"
-              className="size-3.5 shrink-0 text-muted-foreground"
-            />
+            {value.startsWith(componentPrefix) ? (
+              <ComponentIcon
+                aria-hidden
+                className="size-3.5 text-muted-foreground"
+              />
+            ) : (
+              <TagIcon aria-hidden className="size-3.5 text-muted-foreground" />
+            )}
             <span className="truncate">{labelFor(value)}</span>
             <ComboboxChipRemove
               render={<Button variant="ghost" size="icon-xs" />}
@@ -150,8 +198,8 @@ export function VariationFilterInput({
           aria-label="Search variations"
           placeholder={
             selection.values.length
-              ? "Add a tag or search…"
-              : "Search variations or tags…"
+              ? "Add a filter or search…"
+              : "Search components, variations or tags…"
           }
           className="min-h-8 min-w-24 text-base placeholder:text-muted-foreground sm:text-sm"
         />
@@ -178,22 +226,39 @@ export function VariationFilterInput({
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
         <ComboboxEmpty>
-          No matching tags. Search results appear below.
+          No matching filters. Search results appear below.
         </ComboboxEmpty>
         <ComboboxList
-          aria-label="Variation tags"
-          className="flex max-h-[min(18rem,45dvh,var(--available-height,45dvh))] touch-pan-y scroll-py-3 flex-wrap gap-2 overflow-y-auto overscroll-contain p-3 data-empty:p-0"
+          aria-label="Components and tags"
+          className="max-h-[min(18rem,45dvh,var(--available-height,45dvh))] touch-pan-y space-y-3 overflow-y-auto overscroll-contain p-3 data-empty:p-0"
         >
-          {tags.map(({ value, label }) => (
-            <ComboboxItem
-              key={value}
-              value={tagPrefix + value}
-              label={label}
-              className="min-h-9 w-auto cursor-pointer rounded-full border px-3 data-highlighted:border-foreground/50 data-[selected]:bg-muted data-[selected]:pr-8"
-            >
-              {label}
-            </ComboboxItem>
-          ))}
+          {({ items }) =>
+            (items as typeof groups).map((group) => (
+              <ComboboxGroup key={group.label} className="flex flex-wrap gap-2">
+                <ComboboxLabel className="w-full px-1 py-0.5">
+                  {group.label}
+                </ComboboxLabel>
+                {group.items.map(({ value, label, count }) => (
+                  <ComboboxItem
+                    key={value}
+                    value={value}
+                    label={label}
+                    className="min-h-9 w-auto cursor-pointer rounded-full border px-3 data-highlighted:border-foreground/50 data-[selected]:bg-muted data-[selected]:pr-8"
+                  >
+                    {label}
+                    {value.startsWith(componentPrefix) && (
+                      <span
+                        aria-hidden
+                        className="text-xs text-muted-foreground tabular-nums"
+                      >
+                        {count}
+                      </span>
+                    )}
+                  </ComboboxItem>
+                ))}
+              </ComboboxGroup>
+            ))
+          }
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
