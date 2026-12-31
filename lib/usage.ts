@@ -52,10 +52,7 @@ type Tags = {
 type ClarityCall =
   | ["event", string]
   | ["set", string, string]
-  | [
-      "consentv2",
-      { ad_Storage: "denied"; analytics_Storage: "granted" | "denied" },
-    ]
+  | ["consentv2", { ad_Storage: "denied"; analytics_Storage: "denied" }]
 
 declare global {
   interface Window {
@@ -74,16 +71,17 @@ function send(...args: ClarityCall) {
   } catch {}
 }
 
-export function setAnalyticsConsent(granted: boolean) {
-  if (enabled === granted) return
-  enabled = granted
-  if (!granted) {
+export function setUsageEnabled(active: boolean) {
+  if (enabled === active) return
+  enabled = active
+  if (!active) {
     previousSection = "entry"
     currentPath = "entry"
     search = undefined
     selection = undefined
+    return
   }
-  if (granted && !window.clarity) {
+  if (!window.clarity) {
     const queue: NonNullable<Window["clarity"]> = (...args) => {
       if (queue.q!.length < 250) queue.q!.push(args)
     }
@@ -91,7 +89,7 @@ export function setAnalyticsConsent(granted: boolean) {
     window.clarity = queue
   }
   send("consentv2", {
-    analytics_Storage: granted ? "granted" : "denied",
+    analytics_Storage: "denied",
     ad_Storage: "denied",
   })
 }
@@ -211,8 +209,7 @@ export function selectSearchResult(
   selection = { source, component, target }
 }
 
-// Only use known sections for internal navigation. The first observed page
-// may be where the visitor opted in, so "entry" doesn't imply direct traffic.
+// Only use known sections. "entry" is the first page observed in this tab.
 function section() {
   const path = location.pathname
   if (path === "/") return "home"

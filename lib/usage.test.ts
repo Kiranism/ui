@@ -4,26 +4,26 @@ import {
   reportSearch,
   selectSearchResult,
   observeUsage,
-  setAnalyticsConsent,
+  setUsageEnabled,
   trackPage,
   usage,
 } from "./usage"
 
 afterEach(() => {
-  setAnalyticsConsent(false)
+  setUsageEnabled(false)
   delete window.clarity
   document.body.replaceChildren()
   history.replaceState(null, "", "/")
 })
 
-test("no usage before opt-in or after withdrawal", () => {
+test("usage tracking starts with both storage signals denied and stops on cleanup", () => {
   const send = vi.fn()
   window.clarity = send
   usage("agent_run")
   expect(send).not.toHaveBeenCalled()
-  setAnalyticsConsent(true)
+  setUsageEnabled(true)
   expect(send).toHaveBeenCalledWith("consentv2", {
-    analytics_Storage: "granted",
+    analytics_Storage: "denied",
     ad_Storage: "denied",
   })
   usage("agent_success", { action: "setValue" })
@@ -32,7 +32,7 @@ test("no usage before opt-in or after withdrawal", () => {
     "agent_action",
     "setValue:agent_success"
   )
-  setAnalyticsConsent(false)
+  setUsageEnabled(false)
   send.mockClear()
   usage("agent_open")
   expect(send).not.toHaveBeenCalled()
@@ -47,7 +47,7 @@ test.each([
     history.replaceState(null, "", "/variation-preview/input-basic?q=sentinel")
     const send = vi.fn()
     window.clarity = send
-    setAnalyticsConsent(true)
+    setUsageEnabled(true)
     const cleanup = observeUsage()
     try {
       trackPage()
@@ -86,7 +86,7 @@ test("blocked analytics cannot interrupt a demo", () => {
   window.clarity = () => {
     throw Error("blocked")
   }
-  setAnalyticsConsent(true)
+  setUsageEnabled(true)
   expect(() => usage("agent_run", { action: "setValue" })).not.toThrow()
 })
 
@@ -110,7 +110,7 @@ test.each([
   async (from, to, path, family, item) => {
     const send = vi.fn()
     window.clarity = send
-    setAnalyticsConsent(true)
+    setUsageEnabled(true)
     const cleanup = observeUsage()
     try {
       history.replaceState(null, "", from + "?q=private-search")
@@ -146,7 +146,7 @@ test("search telemetry reports only catalog names and settled empty results", ()
   const send = vi.fn()
   window.clarity = send
   beginSearch("gallery", "button")
-  setAnalyticsConsent(true)
+  setUsageEnabled(true)
   reportSearch("gallery", true)
   beginSearch("docs", "  Date Picker  ")
   reportSearch("docs", true)
@@ -170,7 +170,7 @@ test.each(["docs", "gallery"] as const)(
   async (source) => {
     const send = vi.fn()
     window.clarity = send
-    setAnalyticsConsent(true)
+    setUsageEnabled(true)
     const cleanup = observeUsage()
     try {
       const target =
@@ -217,14 +217,14 @@ test.each(["docs", "gallery"] as const)(
   }
 )
 
-test("a new search, unrelated navigation or withdrawn consent cancels copy attribution", async () => {
+test("a new search, unrelated navigation or stopping tracking cancels copy attribution", async () => {
   const send = vi.fn()
   window.clarity = send
-  setAnalyticsConsent(true)
+  setUsageEnabled(true)
   const cleanup = observeUsage()
   const target = "/docs/components/button"
   try {
-    for (const cancel of ["query", "navigation", "consent"]) {
+    for (const cancel of ["query", "navigation", "stop"]) {
       beginSearch("docs", "but")
       selectSearchResult("docs", target)
       if (cancel === "query") beginSearch("docs", "privateSentinel")
@@ -232,9 +232,9 @@ test("a new search, unrelated navigation or withdrawn consent cancels copy attri
         history.replaceState(null, "", "/docs/components/dialog")
         trackPage()
       }
-      if (cancel === "consent") {
-        setAnalyticsConsent(false)
-        setAnalyticsConsent(true)
+      if (cancel === "stop") {
+        setUsageEnabled(false)
+        setUsageEnabled(true)
       }
       history.replaceState(null, "", target)
       trackPage()

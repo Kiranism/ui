@@ -53,11 +53,16 @@ Leave `NEXT_PUBLIC_CLARITY_PROJECT_ID` empty to disable Clarity. To enable it:
 1. Create a [Clarity project](https://clarity.microsoft.com/) for `https://ui.kiranism.dev`.
 2. In **Settings → Masking**, select Strict and mask the URL query parameter
    `q` before enabling the tag. Gallery searches use this parameter. Keep
-   advertising integrations off.
+   advertising integrations off. In **Settings → Setup**, turn off setting
+   cookies by default to enable [Consent Mode](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode)
+   before the tag loads.
 3. Set the public project ID as `NEXT_PUBLIC_CLARITY_PROJECT_ID` for the Pages
    production build. Rebuild the site. No API key is needed.
-4. Allow analytics on the site, copy a command and inspect Smart events in
-   Clarity. Change consent at `/legal/privacy`. Embedded previews skip the tag.
+4. Copy a command and inspect Smart events in Clarity. The tag starts
+   automatically on top-level pages, except for previously saved opt-outs.
+   Both storage signals are denied. Verify cookies and network requests
+   in a fresh browser after changing the project settings. Without cookies,
+   separate page loads may count as separate sessions.
 
 Use `component_view` or `variation_view` → `cli_open` or `manual_open` →
 `copy_install` or `copy_source` as a starting funnel. A variation can go
@@ -69,9 +74,9 @@ distinguish other documentation copies.
 
 Use Clarity's referring site, channel and UTM filters for acquisition. For
 internal navigation, `view_path` records the previous and current section
-(e.g. `gallery>variation`). `entry` is the first page observed after opting
-in. `copy_path` captures the same two sections when a visitor copies source
-or an install command. These tags omit search text and page URLs.
+(e.g. `gallery>variation`). `entry` is the first page observed in the tab.
+`copy_path` captures the same two sections when a visitor copies source or
+an install command. These tags omit search text and page URLs.
 
 For confirmed command and source copies, `copied_component` groups related
 items across docs and variations, and `copied_item` identifies the exact
@@ -104,7 +109,7 @@ For example, filter by `component_searched=date-picker` or
 use `search_event=docs:button:search_result_selected`,
 `search_event=gallery:input:search_to_copy` or
 `search_event=gallery:search_no_results`. A new search, navigating away,
-reloading or withdrawing consent clears copy attribution. A selection
+reloading or stopping analytics clears copy attribution. A selection
 credits the result opened, even when the original search was a partial match.
 Tag counts represent sessions, so repeated actions in one session can share a tag.
 
