@@ -7,14 +7,15 @@ For component installation, see the [README](../README.md#install). For the loca
 Connect the public `Kiranism/ui` repository in Pages with production branch
 `main`, build command `bun run build:pages` and output directory `out`.
 Set `NEXT_PUBLIC_APP_URL=https://ui.kiranism.dev` at build time so the
-registry dependencies and install commands use the canonical domain.
+registry dependencies and source links use the canonical domain.
 Use Node 22.22.0 and Bun 1.3.3. The build exports the documentation search
 index and preview routes, including the isolated frames used by Agent View.
 
 Verify the Pages deployment before changing DNS. Add `ui.kiranism.dev` in
 Pages under Custom domains, then point just the `ui` CNAME at the assigned
 `pages.dev` hostname. Confirm that `/r/registry.json` returns JSON and try
-`npx shadcn@latest view https://ui.kiranism.dev/r/input-basic.json`.
+`npx shadcn@latest add @kiranism/input-basic --dry-run` in a UI SDK project
+without a local `@kiranism` registry mapping.
 
 ## Search and AI discovery
 

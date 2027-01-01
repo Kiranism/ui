@@ -108,30 +108,10 @@ npx shadcn@latest init --base ui-sdk
 Add the same input shown in Agent View. The CLI copies the source and installs its dependencies.
 
 ```bash
-npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
+npx shadcn@latest add @kiranism/input-basic
 ```
 
-<details>
-<summary><b>Install by name with @kiranism</b></summary>
-
-Merge this entry into the `registries` section of your existing `components.json`.
-
-```json
-{
-  "registries": {
-    "@kiranism": "https://ui.kiranism.dev/r/{name}.json"
-  }
-}
-```
-
-Preview an item, then add it to your project.
-
-```bash
-npx shadcn@latest view @kiranism/slider-price-histogram
-npx shadcn@latest add @kiranism/slider-price-histogram
-```
-
-</details>
+Use `npx shadcn@latest view @kiranism/input-basic` to inspect the files before installing. Each [variation](https://ui.kiranism.dev/variations) has its own install command.
 
 UI SDK is in beta. See the [installation guide](https://ui.kiranism.dev/docs/installation) for compatible versions, upgrades and manual setup.
 

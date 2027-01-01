@@ -2,10 +2,10 @@ import { ChevronDownIcon, TerminalIcon } from "lucide-react"
 
 import { ManualInstallation } from "@/components/docs/component-installation"
 import { CodeBlockCopyButton } from "@/components/ui/code-block"
-import { registryItemUrl } from "@/lib/site"
+import { registryInstallCommand } from "@/lib/site"
 
 export function VariationInstall({ name }: { name: string }) {
-  const command = `npx shadcn@latest add ${registryItemUrl(name)}`
+  const command = `npx ${registryInstallCommand(name)}`
 
   return (
     <div id="installation" className="min-w-0 rounded-lg border bg-background">

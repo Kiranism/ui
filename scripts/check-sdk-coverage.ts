@@ -41,7 +41,10 @@ for (const slug of catalog.pages) {
   const guide = read("content/docs/components/" + slug + ".mdx")
   const item = guide.match(/<ComponentInstallation name="([^"]+)"/)?.[1]
   assert(
-    item && guide.includes("/r/" + item + ".json"),
+    item &&
+      guide
+        .split("## Try with a coding agent")[1]
+        ?.includes(`@kiranism/${item}`),
     "Missing installable prompt for " + slug
   )
   assert(

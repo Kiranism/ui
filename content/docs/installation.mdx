@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Set up the shadcn UI SDK base, install React components by URL or namespace, or copy the source and dependencies manually.
+description: Set up the shadcn UI SDK base, install React components by name with @kiranism, or copy the source and dependencies manually.
 ---
 
 ## Prerequisites
@@ -45,29 +45,21 @@ Add the [shadcn theme variables](https://ui.shadcn.com/docs/theming) for colors 
 
 ## Install a component
 
-Pass the component URL to `shadcn add`. The CLI also installs its npm dependencies and the shadcn/ui components it builds on.
+Use the `@kiranism` namespace and the item name from the component guide. The CLI also installs the npm dependencies and shadcn/ui components the item uses.
 
-<PackageManagerCommand command="shadcn@latest add https://ui.kiranism.dev/r/stat-card.json" />
+<PackageManagerCommand command="shadcn@latest add @kiranism/stat-card" />
 
 ## Namespace [#namespace]
 
-Register the `@kiranism` namespace once in `components.json`:
+Each variation has its own name. For example, [Basic input](/variation-preview/input-basic) is `@kiranism/input-basic`. Preview the files before installing.
 
-```json title="components.json"
-{
-  "registries": {
-    "@kiranism": "https://ui.kiranism.dev/r/{name}.json"
-  }
-}
-```
+<PackageManagerCommand command="shadcn@latest view @kiranism/input-basic" />
 
-Then install components by name:
+You can also install multiple items together.
 
 <PackageManagerCommand command="shadcn@latest add @kiranism/stat-card @kiranism/area-chart-card" />
 
-The namespace also lets you browse the registry from the terminal, and lets AI assistants that use the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) find these components:
-
-<PackageManagerCommand command="shadcn@latest view @kiranism/stat-card" />
+If your CLI cannot resolve the namespace, pass the variation’s **Registry JSON** link to `shadcn add`. See the [Basic input JSON](/r/input-basic.json) for an example.
 
 ## Where files go
 

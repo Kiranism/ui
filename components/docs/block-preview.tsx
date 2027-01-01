@@ -5,7 +5,7 @@ import {
   getTargetPath,
   readRegistrySource,
 } from "@/lib/registry"
-import { registryItemUrl } from "@/lib/site"
+import { registryInstallCommand } from "@/lib/site"
 import { BlockViewer } from "@/components/docs/block-viewer"
 
 /** Iframe preview + source of a registry item, with device-width toggles. */
@@ -35,7 +35,7 @@ export async function BlockPreview({
         name={item.name}
         title={item.title}
         description={item.description}
-        command={`npx shadcn@latest add ${registryItemUrl(item.name)}`}
+        command={`npx ${registryInstallCommand(item.name)}`}
         iframeHeight={item.meta?.iframeHeight ?? 600}
         files={files}
         showHeader={showHeader}

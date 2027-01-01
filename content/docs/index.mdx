@@ -1,23 +1,23 @@
 ---
 title: UI SDK shadcn registry
-description: Add React components and variations to your project with the shadcn CLI. Install by URL, configure the @kiranism namespace or copy the source manually.
+description: Add React components and variations to your project with the shadcn CLI. Install by name with @kiranism or copy the source manually.
 ---
 
 ## What is kiranism/ui?
 
-**kiranism/ui** is an open-source UI SDK component library for React. [UI SDK](https://ui-sdk.dev) handles interactions and Tailwind CSS provides the styles. Each variation has its own registry URL, so you can install the exact example you tried and edit it in your project.
+**kiranism/ui** is an open-source UI SDK component library for React. [UI SDK](https://ui-sdk.dev) handles interactions and Tailwind CSS provides the styles. Each variation has its own registry name, so you can install the exact example you tried and edit it in your project.
 
 ## How do I add a component?
 
 In a [shadcn project using the UI SDK base](/docs/installation), run this command to add [Basic input](/variation-preview/input-basic).
 
 ```bash
-npx shadcn@latest add https://ui.kiranism.dev/r/input-basic.json
+npx shadcn@latest add @kiranism/input-basic
 ```
 
 With the default aliases, the CLI adds `components/input-basic.tsx` and resolves its shared `Input` dependency at `components/ui/input.tsx`. Append `--dry-run` to preview the changes before installing.
 
-For shorter commands, [configure the namespace](/docs/installation#namespace) once, then run `npx shadcn@latest add @kiranism/input-basic`. To copy both files yourself, open **Manual installation** on the [Basic input preview](/variation-preview/input-basic#installation).
+To copy both files yourself, open **Manual installation** on the [Basic input preview](/variation-preview/input-basic#installation).
 
 ## How do I choose a variation?
 
@@ -35,6 +35,6 @@ The registry is available under the [MIT license](https://github.com/Kiranism/ui
 ## Get started
 
 <Cards>
-  <Card title="Installation" href="/docs/installation" description="Set up UI SDK, install an example or configure the registry namespace." />
+  <Card title="Installation" href="/docs/installation" description="Set up UI SDK, inspect a registry item and install it by name." />
   <Card title="Component variations" href="/variations" description="Browse live variations by component and use case." />
 </Cards>

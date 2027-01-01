@@ -5,23 +5,14 @@ import { Step, Steps } from "fumadocs-ui/components/steps"
 import { Tab, Tabs } from "fumadocs-ui/components/tabs"
 
 import { getManualInstallation } from "@/lib/manual-installation"
-import { getRegistryItem } from "@/lib/registry"
-import { registryItemUrl, siteConfig } from "@/lib/site"
+import { registryInstallCommand } from "@/lib/site"
 import { PackageManagerCommand } from "@/components/docs/package-manager-command"
 
 type InstallationProps = { name: string; example?: string }
 
 export function ComponentInstallation({ name, example }: InstallationProps) {
-  const tabs =
-    getRegistryItem(name).type === "registry:block"
-      ? ["CLI", "Manual"]
-      : ["Manual", "CLI"]
-
   return (
-    <Tabs items={tabs}>
-      <Tab value="Manual" data-registry-item={name}>
-        <ManualInstallation name={name} example={example} />
-      </Tab>
+    <Tabs items={["CLI", "Manual"]}>
       <Tab value="CLI" data-registry-item={name}>
         <p>
           Run this command in a{" "}
@@ -30,16 +21,10 @@ export function ComponentInstallation({ name, example }: InstallationProps) {
           </Link>
           .
         </p>
-        <PackageManagerCommand
-          command={`shadcn@latest add ${registryItemUrl(name)}`}
-        />
-        <p className="text-sm text-fd-muted-foreground">
-          If you have configured the{" "}
-          <Link href="/docs/installation#namespace">
-            <code>{siteConfig.namespace}</code> namespace
-          </Link>
-          , run <code>shadcn add {`${siteConfig.namespace}/${name}`}</code>.
-        </p>
+        <PackageManagerCommand command={registryInstallCommand(name)} />
+      </Tab>
+      <Tab value="Manual" data-registry-item={name}>
+        <ManualInstallation name={name} example={example} />
       </Tab>
     </Tabs>
   )

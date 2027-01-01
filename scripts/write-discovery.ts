@@ -14,7 +14,11 @@ import {
   getTargetPath,
   readRegistrySource,
 } from "../lib/registry"
-import { registryItemUrl, siteConfig } from "../lib/site"
+import {
+  registryInstallCommand,
+  registryItemUrl,
+  siteConfig,
+} from "../lib/site"
 import { exampleFiles, variations } from "../registry/__index__"
 
 function write(path: string, text: string) {
@@ -41,7 +45,7 @@ function install(name: string) {
   const link = registryItemUrl(name)
   return [
     `Use a [shadcn project with the UI SDK base](${absolute("/docs/installation.md")}).`,
-    code("bash", `npx shadcn@latest add ${link}`),
+    code("bash", `npx ${registryInstallCommand(name)}`),
     `[Registry JSON](${link}) · Default paths: ${item.files.map((file) => getTargetPath(file)).join(", ")}`,
   ].join("\n\n")
 }

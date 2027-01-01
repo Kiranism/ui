@@ -95,6 +95,18 @@ for (const path of paths) {
     )
     const markdown = read(path + ".md")
     assert(markdown.includes(url), `Missing canonical link in ${path}.md`)
+    if (path.startsWith("/docs/components/")) {
+      const name = body.match(/data-registry-item="([^"]+)"/)?.[1]
+      assert(name, `Missing registry item on ${path}`)
+      const target = `@kiranism/${name}`
+      assert(
+        markdown.includes(`npx shadcn@latest add ${target}`) &&
+          body
+            .replace(/<[^>]+>/g, "")
+            .includes(`npx shadcn@latest add ${target}`),
+        `Mismatched CLI command in HTML or Markdown on ${path}`
+      )
+    }
     if (path.startsWith("/docs"))
       assert(index.includes(url + ".md"), `Missing guide in llms.txt: ${path}`)
     else {
@@ -102,7 +114,13 @@ for (const path of paths) {
         full.includes(url + ".md"),
         `Missing example in llms-full.txt: ${path}`
       )
-      const command = `npx shadcn@latest add ${registryItemUrl(path.split("/").at(-1)!)}`
+      const item = path.split("/").at(-1)!
+      const command = `npx shadcn@latest add @kiranism/${item}`
+      assert(
+        markdown.includes(`[Registry JSON](${registryItemUrl(item)})`) &&
+          body.includes(`href="${registryItemUrl(item)}"`),
+        `Missing registry source link on ${path}`
+      )
       assert(
         markdown.includes(command) && body.includes(command),
         `Missing install command on ${path}`
